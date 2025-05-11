@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:kccd_web/constant/colors.dart';
+import 'package:kccd_web/screens/Sponsorship%20Admin/familiesScreen.dart';
+import 'package:kccd_web/screens/Sponsorship%20Admin/sidbarScreen.dart';
+import 'package:kccd_web/screens/loginScreen.dart';
+import 'package:responsive_framework/responsive_framework.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'KCCD',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+
+          primaryColor: Colors.blueGrey.shade800,
+          scaffoldBackgroundColor: Colors.white,
+          textTheme: TextTheme(
+            bodyMedium: GoogleFonts.robotoCondensed(
+              color: Colors.black ,
+            ),//اللون الأساسي
+            titleLarge: GoogleFonts.robotoCondensed(
+              color: Colors.white ,
+            ),//العناوين الكبيرة
+            displaySmall:GoogleFonts.robotoCondensed(
+              color: ConstColors.darkBlue ,
+            ),// نص خاص بالتمييز أو الروابط
+            labelLarge: GoogleFonts.robotoCondensed(
+              color: ConstColors.orange ,
+            ), // النصوص التنبيهية أو التحذيرية
+          ),
+
+
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.amber, // لون النص داخل الأزرار
+            textStyle: TextStyle(fontFamily: "RobotoCondensed", fontWeight: FontWeight.bold), // نوع الخط
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)), // شكل الأزرار
+          ),
+        ),
+        useMaterial3: true,
+
+      ),
+      builder: (context, child) => ResponsiveBreakpoints.builder(
+        child: child!,
+        breakpoints: [
+          const Breakpoint(start: 0, end: 450, name: MOBILE),
+          const Breakpoint(start: 451, end: 800, name: TABLET),
+          const Breakpoint(start: 801, end: 1920, name: DESKTOP),
+        ],
+      ),
+
+      // home: SidebarScreen(),
+      home: LoginScreen(),
+
+    );
+  }
+}
+
