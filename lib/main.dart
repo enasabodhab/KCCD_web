@@ -20,7 +20,10 @@ class MyApp extends StatelessWidget {
       title: 'KCCD',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-
+appBarTheme: AppBarTheme(
+  // color: ConstColors.darkBlue,
+  backgroundColor: ConstColors.darkBlue,
+),
           primaryColor: Colors.blueGrey.shade800,
           scaffoldBackgroundColor: Colors.white,
           textTheme: TextTheme(
@@ -50,6 +53,7 @@ class MyApp extends StatelessWidget {
 
       ),
       builder: (context, child) => ResponsiveBreakpoints.builder(
+
         child: child!,
         breakpoints: [
           const Breakpoint(start: 0, end: 450, name: MOBILE),

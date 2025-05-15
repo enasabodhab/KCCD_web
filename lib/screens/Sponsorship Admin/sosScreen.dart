@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kccd_web/component/card_component.dart';
+import 'package:kccd_web/constant/strings.dart';
 
 import '../../component/components.dart';
 import '../../constant/colors.dart';
@@ -41,63 +43,7 @@ class _SOS_ScreenState extends State<SOS_Screen> {
           SizedBox(height: 20),
 
 
-          Expanded(
-            child: GridView.builder(
-              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
-                childAspectRatio: 1, // نسبة العرض إلى الارتفاع
-              ),
-              itemCount: 12,
-              itemBuilder: (context, index) {
-                return Stack(
-                  children: [
-                    buildSOSCard(
-
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          top: 50
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            labeledText("اسم المعيل", "محمد أحمد"),
-                            SizedBox(height: 10,),
-                            labeledText("عدد الأطفال", "3"),
-                            SizedBox(height: 10,),
-
-                            labeledText("التصنيف", "أولوية"),
-                            SizedBox(height: 10,),
-
-                            labeledText("الرصيد الإجمالي", "500 ل.س"),
-                            SizedBox(height: 10,),
-
-                          ],
-                        ),
-                      ),
-
-                    )
-
-                        .animate()
-                        .fade(delay: (100 * index).ms, duration: 300.ms)
-                        .scale(begin: Offset(0.95, 0.95)),
-                    Positioned(
-                      bottom: 25,
-                      left: 30,
-                      child: TextButton(
-                        onPressed: () {},
-                        child: Text("تفاصيل",
-                          // style: TextStyle(color:ConstColors.orange),
-                        ),
-                      ),
-                    )
-                  ],
-                );
-              },
-            ),
-          ),
-
+          ListOfFamilies(),
         ],
       ),
     );
@@ -105,7 +51,68 @@ class _SOS_ScreenState extends State<SOS_Screen> {
 
   }
 
+  Widget ListOfFamilies(){
+    return Expanded(
+      child: GridView.builder(
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          childAspectRatio: 1, // نسبة العرض إلى الارتفاع
+        ),
+        itemCount: 12,
+        itemBuilder: (context, index) {
+          return Stack(
+            children: [
+              buildCardWithOutIcon(
 
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 50
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      labeledText(ConstStrings.NameOfProvider, "محمد أحمد"),
+                      SizedBox(height: 10,),
+
+                      labeledText(ConstStrings.NumberOfChildren, "3"),
+                      SizedBox(height: 10,),
+
+                      labeledText(ConstStrings.Classification, "أولوية"),
+                      SizedBox(height: 10,),
+
+                      labeledText(ConstStrings.TotalBalance, "500 ل.س"),
+                      SizedBox(height: 10,),
+
+
+
+                    ],
+                  ),
+                ),
+
+              )
+
+                  .animate()
+                  .fade(delay: (100 * index).ms, duration: 300.ms)
+                  .scale(begin: Offset(0.95, 0.95)),
+              Positioned(
+                bottom: 25,
+                left: 30,
+                child: TextButton(
+                  onPressed: () {},
+                  child: Text(ConstStrings.Details,
+                    // style: TextStyle(color:ConstColors.orange),
+                  ),
+                ),
+              )
+            ],
+          );
+        },
+      ),
+    );
+
+  }
 
 
 
