@@ -1,0 +1,162 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminPrioritiesScreen.dart';
+import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSosScreen.dart';
+import 'package:responsive_framework/responsive_framework.dart';
+import '../../component/components.dart';
+
+
+import '../../constant/colors.dart';
+import '../../constant/strings.dart';
+import 'SponsorshipAdminFamiliesScreen.dart';
+
+class SponsorshipAdminSidebarScreen extends StatefulWidget {
+  @override
+  _SponsorshipAdminSidebarScreenState createState() => _SponsorshipAdminSidebarScreenState();
+}
+
+class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarScreen> {
+  bool isSidebarExpanded = true;
+  int selectedIndex = 0;
+  bool showFamilySubmenu = false;
+
+  final List<Widget> screens = [
+    SponsorshipAdminFamiliesScreen(),
+    SponsorshipAdminPrioritiesScreen(),
+    SponsorshipAdminSOS_Screen(),
+    Center(child: Text('التقارير')),
+    Center(child: Text('المستخدمين')),
+    Center(child: Text('الإعدادات')),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: Row(
+          children: [
+            AnimatedContainer(
+              duration: 400.ms,
+              width: isSidebarExpanded ? 250 : 70,
+              curve: Curves.easeInOut,
+              color: ConstColors.darkBlue,//Colors.blueGrey[800],
+              child: Column(
+                children: [
+                  IconButton(
+                    icon: Icon(
+                      isSidebarExpanded ? Icons.arrow_back_ios : Icons.arrow_forward_ios,
+                      color: Colors.white,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        isSidebarExpanded = !isSidebarExpanded;
+                      });
+                    },
+                  ),
+                  Expanded(
+                    child: ListView(
+                      children: [
+
+                        buildSidebarExpandableMenu(
+                          title: ConstStrings.theFamilies,
+                          icon: Icons.people,
+                          isExpanded: showFamilySubmenu,
+                          isSidebarExpanded: isSidebarExpanded,
+                          onToggle: () {
+                            setState(() {
+                              showFamilySubmenu = !showFamilySubmenu;
+                              selectedIndex = 0;
+                            });
+                          },
+                          subItems: [
+                            {
+                              'label': ConstStrings.categories,
+                              'icon': Icons.people_outline,
+                              'onTap': () {
+                                print('التصنيفات');
+                                setState(() {
+                                  selectedIndex = 0;
+                                });
+                              },
+                            },
+                            {
+                              'label':ConstStrings.priorities,
+                              'icon': Icons.people_outline,
+                              'onTap': () {
+                                print('الأولويات');
+                                setState(() {
+                                  selectedIndex = 1;
+
+                                });
+                              },
+                            },
+                            {
+                              'label': ConstStrings.SOS,
+                              'icon': Icons.people_outline,
+                              'onTap': () {
+                                print('SOS');
+                                setState(() {
+                                  selectedIndex = 2;
+                                });
+                              },
+                            },
+                          ],
+                        ),
+                        buildMenuItem(
+                          title:  ConstStrings.waitingList,
+                          selectedIndex: selectedIndex,
+                          index: 1,
+                          icon:Icons.bar_chart ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 1;
+                            });
+                          },
+                      ),
+                        buildMenuItem(
+                            title: ConstStrings.guaranteeRequests,
+                            selectedIndex: selectedIndex,
+                            index: 2,
+                            icon:Icons.people ,
+                            onToggle: () {
+                              setState(() {
+                                selectedIndex = 2;
+                              });
+                            },
+                            // ConstStrings.guaranteeRequests, 2, Icons.people
+                        ),
+                        buildMenuItem(
+                            title:  ConstStrings.submitSponsorshipRequest,
+                            selectedIndex: selectedIndex,
+                            index: 3,
+                            icon:Icons.settings ,
+                            onToggle: () {
+                              setState(() {
+                                selectedIndex = 3;
+                              });
+                            },
+                            // ConstStrings.submitSponsorshipRequest, 3, Icons.settings
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ).animate().slideX(begin: -1, duration: 600.ms),
+            ),
+            Expanded(
+              child: screens[selectedIndex]
+                  .animate()
+                  .fade(duration: 500.ms)
+                  .slideY(begin: 0.05),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+}
+

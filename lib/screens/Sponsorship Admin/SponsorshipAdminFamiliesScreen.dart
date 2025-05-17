@@ -10,14 +10,15 @@ import 'package:flutter_animate/flutter_animate.dart';
  import 'package:responsive_framework/responsive_framework.dart';
 
 import '../loginScreen.dart';
-import 'familyInformationScreen.dart';
+import 'SponsorshipAdminChildInformationScreen.dart';
+import 'SponsorshipAdminFamilyInformationScreen.dart';
 
-class FamiliesScreen extends StatefulWidget {
+class SponsorshipAdminFamiliesScreen extends StatefulWidget {
   @override
-  State<FamiliesScreen> createState() => _FamiliesScreenState();
+  State<SponsorshipAdminFamiliesScreen> createState() => _SponsorshipAdminFamiliesScreenState();
 }
 
-class _FamiliesScreenState extends State<FamiliesScreen> {
+class _SponsorshipAdminFamiliesScreenState extends State<SponsorshipAdminFamiliesScreen> {
   final TextEditingController searchController = TextEditingController();
   List<String> selectedCategories = [];
   List<String> allCategories = [ConstStrings.Children_of_the_martyrs,ConstStrings.Orphaned_children,ConstStrings.Children_of_a_divorced_mother,ConstStrings.Children_of_a_sick_father,ConstStrings.Miscellaneous];
@@ -578,7 +579,14 @@ return  Expanded(
       mainAxisSpacing: 16,
       crossAxisSpacing: 16,
       childAspectRatio: 1, // نسبة العرض إلى الارتفاع
+
+        // maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
+        // mainAxisSpacing: 10,
+        // crossAxisSpacing: 10,
+        // childAspectRatio: 1.2, // نسبة العرض إلى الارتفاع
+        mainAxisExtent: 250
     ),
+
     itemCount: 12,
     itemBuilder: (context, index) {
       return Stack(
@@ -606,7 +614,7 @@ return  Expanded(
             left: 20,
             child: TextButton(
               onPressed: () {
-                Navigat_To(context,FamilyDetailsScreen());
+                Navigat_To(context,SponsorshipAdminFamilyInformationScreen());
               },
               child: Text(ConstStrings.Details,
                 // style: TextStyle(color:ConstColors.orange),

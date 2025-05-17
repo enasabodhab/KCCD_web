@@ -73,20 +73,48 @@ class ConstStrings {
   static const String  Refusal = 'رفض';
 
   static const String  Acceptance = 'قبول';
-  // static const String  fourth = 'الرابعة';
+  static const String  FamilyInformation = 'معلومات العائلة';
+  static const String MotherName = 'اسم الأم';
+  static const String FatherName = 'اسم الأب';
+  static const String MaritalStatus = 'الحالة الاجتماعية';
+
+  static const String Kinship = 'صلة القرابة';
+  static const String  HealthCondition = 'الحالة الصحية';
+  static const String ContactAndHousingInformation = 'معلومات التواصل والسكن';
+  static const String  PlaceOfResidence = 'مكان السكن';
+  static const String  ContactNumber = 'رقم التواصل';
+
+  static const String  HousingStatus = 'حالة السكن';
+  static const String  NatureHfHousing = 'طبيعة السكن';
+  static const String   Guardian = 'الوصي';
+  static const String  children = 'الأطفال';
+
+  static const String   childName = 'اسم الطفل';
+
+  static const String  age = 'العمر';
+  static const String   classroom = 'الصف الدراسي';
+  static const String  AdmissionStatus = 'الحالة';
+  static const String  ClothingAndShoes = 'لباس وحذاء';
+
+  static const String  TrainingCourses = 'دورات تدريبية';
+  static const String  OtherDistributions = 'توزيعات أخرى';
+
+  static const String  edit = 'تعديل';
+  static const String  ChildInformation = 'معلومات الطفل ';
+
+  static const String   providedDistributions = 'التوزيعات المقدمة';
+
+  static const String    studyAllowance = 'البدل الدراسي ';
+
+  static const String  DistributionName = 'اسم التوزيعة ';
+
+  static const String   amount = 'المبلغ';
+
+  static const String    Notes = 'ملاحظات ';
 
 
 
 
 
 
-  //  strings for ConsultantProfile screen
-  static const String fullName = 'Kawthar Jaber';
-  static const String email = 'Kawthar@gmail.com';
-  static const String domain = 'Depression';
-  static const String yearsOfExperience = '5';
-  static const String languages = 'Arabic';
-  static const String country = 'Syria';
-  static const String age = '40';
-  static const String phoneNumber = '0934027991';
 }

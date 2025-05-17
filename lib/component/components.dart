@@ -3,6 +3,138 @@ import 'package:flutter/material.dart';
 
 import '../constant/colors.dart';
 
+Widget buildSidebarExpandableMenu({
+  required String title,
+  required IconData icon,
+  required bool isExpanded,
+  required bool isSidebarExpanded,
+  required VoidCallback onToggle,
+  required List<Map<String, dynamic>> subItems,
+}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onToggle,
+          splashColor: ConstColors.lightBloue.withOpacity(0.3),
+          highlightColor: ConstColors.lightBloue.withOpacity(0.1),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isNarrow = constraints.maxWidth < 200;
+
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: isNarrow
+                    ? Center(child: Icon(icon, color: Colors.white))
+                    : Row(
+                  children: [
+                    Icon(icon, color: Colors.white),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: const TextStyle(color: Colors.white),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Icon(
+                      isExpanded ? Icons.expand_less : Icons.expand_more,
+                      color: Colors.white,
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+
+      // ✅ العناصر الفرعية
+      if (isExpanded)
+        Column(
+          children: subItems.map((item) {
+            return Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: item['onTap'],
+                splashColor: ConstColors.lightBloue.withOpacity(0.3),
+                highlightColor: ConstColors.lightBloue.withOpacity(0.1),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final isNarrow = constraints.maxWidth < 200;
+
+                    return Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
+                      child: isNarrow
+                          ? Center(child: Icon(item['icon'], color: Colors.white, size: 20))
+                          : Row(
+                        children: [
+                          Icon(item['icon'], color: Colors.white, size: 20),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              item['label'],
+                              style: const TextStyle(color: Colors.white),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+    ],
+  );
+}
+
+Widget buildMenuItem({
+  required String title,
+  required int selectedIndex,
+  required  int index,
+  required IconData icon,
+  required  VoidCallback onToggle,
+}) {
+  return LayoutBuilder(
+    builder: (context, constraints) {
+      final isNarrow = constraints.maxWidth < 100;
+
+      return Material(
+        color: selectedIndex == index ? ConstColors.darkBlue : Colors.transparent,
+        child: InkWell(
+          onTap: onToggle,
+          splashColor: ConstColors.lightBloue.withOpacity(0.3),
+          highlightColor: ConstColors.lightBloue.withOpacity(0.1),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: isNarrow
+                ? Center(child: Icon(icon, color: Colors.white))
+                : Row(
+              children: [
+                Icon(icon, color: Colors.white),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(color: Colors.white),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+
 
 Widget buildSearchField({
   required TextEditingController controller,

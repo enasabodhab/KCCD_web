@@ -27,10 +27,10 @@ void showCustomDialog({
       final screenHeight = MediaQuery.of(context).size.height;
       return StatefulBuilder(
         builder: (context, setState) {
-          double dialogWidth = MediaQuery.of(context).size.width * 0.4;
+          double dialogWidth = MediaQuery.of(context).size.width * 0.5;
           double dialogHeight = MediaQuery.of(context).size.height * 0.6;
 
-          if (MediaQuery.of(context).size.width < 600) {
+          if (MediaQuery.of(context).size.width < 800) {
             dialogWidth = MediaQuery.of(context).size.width * 0.8;
             dialogHeight = MediaQuery.of(context).size.height * 0.7;
           }
@@ -123,11 +123,15 @@ void showCustomDialog({
                                           ),
                                           actions: [
                                             customButton(
-                                              size:Size(screenWidth * 0.06,screenHeight * 0.06),
-                                              fontsize:  screenWidth * 0.009,
+                                              iconColor:  Colors.white,
+                                              textColor:  Colors.white,
+                                              // size:Size(screenWidth * 0.06,screenHeight * 0.06),
+                                              // fontsize:  screenWidth * 0.009,
                                               text: "تأكيد",
                                               color: ConstColors.orange,
                                               onPressed:()=>Navigator.pop(context, tempSelected),
+                                              icon: Icons.check,
+
                                             ),
                                             TextButton(
                                               onPressed: () => Navigator.pop(context, null),
@@ -214,18 +218,25 @@ void showCustomDialog({
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           customButton(
-                            size:Size(screenWidth * 0.06,screenHeight * 0.06),
-                            fontsize:  screenWidth * 0.009,
+                            textColor:  Colors.white,
+                            iconColor:  Colors.white,
+                            // size:Size(screenWidth * 0.06,screenHeight * 0.06),
+                            // fontsize:  screenWidth * 0.009,
                             text: "تجاهل",
                             color: ConstColors.orange,
                             onPressed: () => Navigator.pop(context),
+                            icon: Icons.undo,
                           ),
                           customButton(
-                              size:Size(screenWidth * 0.06,screenHeight * 0.06),
-                              fontsize:  screenWidth * 0.009,
+                            iconColor:  Colors.white,
+                              textColor:  Colors.white,
+                              // size:Size(screenWidth * 0.06,screenHeight * 0.06),
+                              // fontsize:  screenWidth * 0.009,
                               text: "تأكيد",
                               color: ConstColors.orange,
-                              onPressed:onPressed
+                              onPressed:onPressed,
+                            icon: Icons.check,
+
                           ),
                         ],
                       ),

@@ -116,3 +116,111 @@ Widget buildCardWithOutIcon({required Widget child}) {
   );
 }
 
+Widget buildCardInformation(String title, List<Widget> children) {
+  return Card(
+    shadowColor: Colors.black,
+    elevation: 2,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    child: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        children: [
+          if (title.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(
+                  bottom: 15
+              ),
+              child: Center(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                    color:ConstColors.darkBlue,
+                  ),
+                ),
+              ),
+            ),
+          const SizedBox(height: 10),
+          ...children,
+        ],
+      ),
+    ),
+  );
+}
+
+Widget infoRowDouble(
+
+    IconData? icon1, String? label1, String? value1,
+    IconData? icon2, String? label2, String? value2,
+    BuildContext context,
+    ) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 15),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // ✅ العمود الأول
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon1, size: 20, color:ConstColors.darkBlue),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      label1!,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value1!,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(width: 32), // ✅ مسافة ثابتة بين العمودين
+
+        // ✅ العمود الثاني
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon2, size: 20, color: ConstColors.darkBlue),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      label2!,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value2!,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+

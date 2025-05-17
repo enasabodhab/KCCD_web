@@ -6,7 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../component/components.dart';
-import 'Sponsorship Admin/sidbarScreen.dart';
+import 'Sponsorship Admin/SponsorshipAdminSidbarScreen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -158,7 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
               onPressed: () {
                 Navigat_To(
                    context,
-                    SidebarScreen()
+                    SponsorshipAdminSidebarScreen()
                 );
               },
               child: Text(ConstStrings.loginTitle,

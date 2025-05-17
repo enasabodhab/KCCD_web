@@ -130,25 +130,43 @@ Widget buildCustomDropdown({
 Widget customButton({
   required String text,
   required Color color,
+  required Color textColor,
+  required Color iconColor,
+
   required VoidCallback onPressed,
-  required Size size,
-  required double fontsize,
+   IconData? icon,
+  // required Size size,
+  // required double fontsize,
 
 
 
 }) {
-  return ElevatedButton(
+  // return ElevatedButton(
+  //
+  //   style: ElevatedButton.styleFrom(
+  //     backgroundColor: color, // لون الزر
+  //     // padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
+  //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+  //     fixedSize: size,
+  //   ),
+  //   onPressed: onPressed, // الوظيفة عند النقر قابلة للتعديل
+  //   child: Text(text, style: TextStyle(color: Colors.white,
+  //   fontSize: fontsize,
+  //   )), // النص قابل للتعديل
+  // );
+  //
+  return ElevatedButton.icon(
 
     style: ElevatedButton.styleFrom(
-      backgroundColor: color, // لون الزر
-      // padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      fixedSize: size,
+
+      backgroundColor: color,
+      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 12),
     ),
-    onPressed: onPressed, // الوظيفة عند النقر قابلة للتعديل
-    child: Text(text, style: TextStyle(color: Colors.white,
-    fontSize: fontsize,
-    )), // النص قابل للتعديل
+    onPressed: onPressed,
+    icon:  Icon(icon, color: iconColor),
+    label:  Center(child: Text(text, style: TextStyle(color:textColor,
+    fontWeight: FontWeight.bold))),
   );
 }
 

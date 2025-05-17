@@ -8,13 +8,16 @@ import '../../constant/colors.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
+import 'SponsorshipAdminFamilyInformationForPrioritiesScreen.dart';
+import 'SponsorshipAdminNominatedFamilyInformationScreen.dart';
 
-class PrioritiesScreen extends StatefulWidget {
+
+class SponsorshipAdminPrioritiesScreen extends StatefulWidget {
   @override
-  State<PrioritiesScreen> createState() => _PrioritiesScreenState();
+  State<SponsorshipAdminPrioritiesScreen> createState() => _SponsorshipAdminPrioritiesScreenState();
 }
 
-class _PrioritiesScreenState extends State<PrioritiesScreen>
+class _SponsorshipAdminPrioritiesScreenState extends State<SponsorshipAdminPrioritiesScreen>
     with SingleTickerProviderStateMixin{
   TabController? _tabController;
   @override
@@ -170,9 +173,10 @@ Widget prioritie(){
           child: GridView.builder(
             gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
-              childAspectRatio: 1, // نسبة العرض إلى الارتفاع
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 1.2, // نسبة العرض إلى الارتفاع
+              mainAxisExtent: 200
             ),
             itemCount: 12,
             itemBuilder: (context, index) {
@@ -182,7 +186,7 @@ Widget prioritie(){
 
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          top: 50
+                          top: 40
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,8 +200,8 @@ Widget prioritie(){
                           labeledText(ConstStrings.Classification, "أولوية"),
                           SizedBox(height: 10,),
 
-                          labeledText(ConstStrings.TotalBalance, "500 ل.س"),
-                          SizedBox(height: 10,),
+                          // labeledText(ConstStrings.TotalBalance, "500 ل.س"),
+                          // SizedBox(height: 10,),
 
 
 
@@ -214,7 +218,10 @@ Widget prioritie(){
                     bottom: 25,
                     left: 20,
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigat_To(context, SponsorshipAdminFamilyInformationForPrioritiesScreen());
+
+                      },
                       child: Text(ConstStrings.Details,
                         // style: TextStyle(color:ConstColors.orange),
                       ),
@@ -240,10 +247,16 @@ Widget prioritie(){
         Expanded(
           child: GridView.builder(
             gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 16,
-              childAspectRatio: 1, // نسبة العرض إلى الارتفاع
+            //   maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
+            //   mainAxisSpacing: 16,
+            //   crossAxisSpacing: 16,
+            //   childAspectRatio: 1, // نسبة العرض إلى الارتفاع
+
+                maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 1.2, // نسبة العرض إلى الارتفاع
+                mainAxisExtent: 200
             ),
             itemCount: 12,
             itemBuilder: (context, index) {
@@ -253,7 +266,7 @@ Widget prioritie(){
 
                     child: Padding(
                       padding: const EdgeInsets.only(
-                          top: 20
+                          top: 40
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,35 +278,37 @@ Widget prioritie(){
                           SizedBox(height: 5,),
 
                           labeledText(ConstStrings.Classification, "أولوية"),
-                          SizedBox(height: 5,),
+                          // SizedBox(height: 5,),
 
-                          labeledText(ConstStrings.TotalBalance, "500 ل.س"),
+                          // labeledText(ConstStrings.TotalBalance, "500 ل.س"),
                           SizedBox(height: 30,),
 
-                         Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-
-                            children: [
-                              customButton(
-
-                                size:Size(buttonWidth, buttonHeight),
-                                fontsize: fontSize,
-
-                                text: ConstStrings.Refusal,
-                                color: Colors.red,
-                                onPressed:(){},
-                              ),
-                              customButton(
-                                size:Size(buttonWidth, buttonHeight),
-
-                                text: ConstStrings.Acceptance,
-                                color: Colors.green,
-                                onPressed:(){},
-                                fontsize: fontSize,
-                              ),
-                            ],
-                          ),
+                         // Row(
+                         //    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                         //
+                         //
+                         //    children: [
+                         //      customButton(
+                         //
+                         //        // size:Size(buttonWidth, buttonHeight),
+                         //        // fontsize: fontSize,
+                         //        icon: null,
+                         //
+                         //        text: ConstStrings.Refusal,
+                         //        color: Colors.red,
+                         //        onPressed:(){},
+                         //      ),
+                         //      customButton(
+                         //        // size:Size(buttonWidth, buttonHeight),
+                         //        icon: null,
+                         //
+                         //        text: ConstStrings.Acceptance,
+                         //        color: Colors.green,
+                         //        onPressed:(){},
+                         //        // fontsize: fontSize,
+                         //      ),
+                         //    ],
+                         //  ),
 
                         ],
                       ),
@@ -333,7 +348,10 @@ Widget prioritie(){
                     bottom: 25,
                     left: 20,
                     child: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigat_To(context, SponsorshipAdminNominatedFamilyInformationScreen());
+
+                      },
                       child: Text(ConstStrings.Details,
                         // style: TextStyle(color:ConstColors.orange),
                       ),
