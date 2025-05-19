@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../constant/colors.dart';
 //ازارا الفلترة
@@ -93,11 +94,13 @@ Widget buildCustomDropdown({
             hint,
             // style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 13, fontWeight: FontWeight.w500),
 
-            style: TextStyle(
+            style:  GoogleFonts.cairo(
               fontSize: 20,
               color:ConstColors.darkBlue ,
               fontWeight: FontWeight.w500,
             ),
+
+
           ),
           items: items.map((item) {
             return DropdownMenuItem(
@@ -105,9 +108,9 @@ Widget buildCustomDropdown({
               value: item,
               child: Text(
                 item,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.white,//Colors.black, // لون عناصر القائمة (مش الزر)
+                style:  GoogleFonts.cairo(
+                    fontSize: 16,
+                    color: Colors.white,//Colors.black, // لون عناصر القائمة (مش الزر)
                 ),
               ),
 
@@ -116,11 +119,12 @@ Widget buildCustomDropdown({
 
           onChanged: onChanged,
           isExpanded: false,
-          style: TextStyle(
+          style: GoogleFonts.cairo(
             fontSize: 20,
             color: hasValue ? Colors.white : ConstColors.darkBlue , // ✅ النص داخل الزر
             fontWeight: FontWeight.w500,
           ),
+
         ),
       ),
     ),

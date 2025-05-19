@@ -44,7 +44,7 @@ Widget buildDynamicChildrenTable({
     ),
   );
 }
-Widget headerCell(String text, IconData icon) {
+Widget headerCellForChildrenTable(String text, IconData icon) {
   return Container(
     width: 180,
 
@@ -63,7 +63,7 @@ Widget headerCell(String text, IconData icon) {
 }
 
 
-Widget cell(String text, {Color color = Colors.black}) {
+Widget cellForChildrenTable(String text, {Color color = Colors.black}) {
   return Container(
     width: 180,
     child: Text(

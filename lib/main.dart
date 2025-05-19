@@ -30,18 +30,43 @@ appBarTheme: AppBarTheme(
           primaryColor: Colors.blueGrey.shade800,
           scaffoldBackgroundColor: Colors.white,
           textTheme: TextTheme(
-            bodyMedium: GoogleFonts.robotoCondensed(
+            bodyMedium: GoogleFonts.cairo(
               color: Colors.black ,
             ),//اللون الأساسي
-            titleLarge: GoogleFonts.robotoCondensed(
+            titleLarge: GoogleFonts.cairo(
               color: Colors.white ,
             ),//العناوين الكبيرة
-            displaySmall:GoogleFonts.robotoCondensed(
+            displaySmall:GoogleFonts.cairo(
               color: ConstColors.darkBlue ,
             ),// نص خاص بالتمييز أو الروابط
-            labelLarge: GoogleFonts.robotoCondensed(
+            labelLarge: GoogleFonts.cairo(
               color: ConstColors.orange ,
             ), // النصوص التنبيهية أو التحذيرية
+         labelMedium:  GoogleFonts.cairo(
+           color: ConstColors.orange ,
+         ),
+            labelSmall:  GoogleFonts.cairo(
+              color: ConstColors.orange ,
+            ),
+            bodySmall:  GoogleFonts.cairo(
+              color: ConstColors.orange ,
+            ),
+            bodyLarge:  GoogleFonts.cairo(
+              color: ConstColors.orange ,
+            ),
+
+            titleSmall:  GoogleFonts.cairo(
+              color: ConstColors.orange ,
+            ),
+          displayMedium:  GoogleFonts.cairo(
+            color: ConstColors.orange ,
+          ),
+            displayLarge:  GoogleFonts.cairo(
+              color: ConstColors.orange ,
+            ),
+            titleMedium:  GoogleFonts.cairo(
+              color: ConstColors.orange ,
+            ),
           ),
 
 

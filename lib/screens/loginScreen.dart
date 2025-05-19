@@ -119,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           Text(
             ConstStrings.loginTitle,
-            style: GoogleFonts.robotoCondensed(
+            style:TextStyle(
               fontSize: 36,
               fontWeight: FontWeight.bold,
               color: ConstColors.darkBlue ,

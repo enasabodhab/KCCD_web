@@ -70,10 +70,10 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                   buildDynamicChildrenTable(
                     headers: [
 
-                      headerCell(ConstStrings.childName, Icons.person),
-                      headerCell(ConstStrings.age, Icons.badge),
-                      headerCell(ConstStrings.classroom, Icons.school),
-                      headerCell(ConstStrings.AdmissionStatus, Icons.help_outline),
+                      headerCellForChildrenTable(ConstStrings.childName, Icons.person),
+                      headerCellForChildrenTable(ConstStrings.age, Icons.badge),
+                      headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
+                      headerCellForChildrenTable(ConstStrings.AdmissionStatus, Icons.help_outline),
                       // headerCell(ConstStrings.ClothingAndShoes, Icons.checkroom),
                       // headerCell(ConstStrings.Stationery, Icons.menu_book),
                       // headerCell(ConstStrings.OtherDistributions, Icons.volunteer_activism),
@@ -110,10 +110,10 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
 
                     ],
                     rowBuilder: (child) => [
-                      cell(child['name']!),
-                      cell(child['age']!),
-                      cell(child['grade']!),
-                      cell(child['status']!,color: child['status']=='مقبول' ?Colors.green :Colors.red),
+                      cellForChildrenTable(child['name']!),
+                      cellForChildrenTable(child['age']!),
+                      cellForChildrenTable(child['grade']!),
+                      cellForChildrenTable(child['status']!,color: child['status']=='مقبول' ?Colors.green :Colors.red),
 
 
                     ],

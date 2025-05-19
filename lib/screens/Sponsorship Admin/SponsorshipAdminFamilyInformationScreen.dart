@@ -86,14 +86,14 @@ class SponsorshipAdminFamilyInformationScreen extends StatelessWidget {
                   buildDynamicChildrenTable(
                     headers: [
 
-                      headerCell(ConstStrings.childName, Icons.person),
-                      headerCell(ConstStrings.age, Icons.badge),
-                      headerCell(ConstStrings.classroom, Icons.school),
-                      headerCell(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
-                      headerCell(ConstStrings.ClothingAndShoes, Icons.checkroom),
-                      headerCell(ConstStrings.Stationery, Icons.menu_book),
-                      headerCell(ConstStrings.OtherDistributions, Icons.volunteer_activism),
-                      headerCell(ConstStrings.TrainingCourses, Icons.cast_for_education),
+                      headerCellForChildrenTable(ConstStrings.childName, Icons.person),
+                      headerCellForChildrenTable(ConstStrings.age, Icons.badge),
+                      headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
+                      headerCellForChildrenTable(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
+                      headerCellForChildrenTable(ConstStrings.ClothingAndShoes, Icons.checkroom),
+                      headerCellForChildrenTable(ConstStrings.Stationery, Icons.menu_book),
+                      headerCellForChildrenTable(ConstStrings.OtherDistributions, Icons.volunteer_activism),
+                      headerCellForChildrenTable(ConstStrings.TrainingCourses, Icons.cast_for_education),
                     ],
                     data: [
 
@@ -132,16 +132,16 @@ class SponsorshipAdminFamilyInformationScreen extends StatelessWidget {
                       },
                     ],
                     rowBuilder: (child) => [
-                      cell(child['name']!),
-                      cell(child['age']!),
-                      cell(child['grade']!),
-                      cell(child['type']!),
+                      cellForChildrenTable(child['name']!),
+                      cellForChildrenTable(child['age']!),
+                      cellForChildrenTable(child['grade']!),
+                      cellForChildrenTable(child['type']!),
 
 
-                      cell(child['clothes']!),
-                      cell(child['stationery']!),
-                      cell(child['training']!),
-                      cell(child['other']!,),
+                      cellForChildrenTable(child['clothes']!),
+                      cellForChildrenTable(child['stationery']!),
+                      cellForChildrenTable(child['training']!),
+                      cellForChildrenTable(child['other']!,),
                     ],
                   ),
 

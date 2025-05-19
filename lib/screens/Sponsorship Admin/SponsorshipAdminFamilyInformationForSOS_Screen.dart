@@ -96,10 +96,10 @@ class SponsorshipAdminFamilyInformationForSOS_Screen extends StatelessWidget {
                             buildDynamicChildrenTable(
                               headers: [
 
-                                headerCell(ConstStrings.childName, Icons.person),
-                                headerCell(ConstStrings.age, Icons.badge),
-                                headerCell(ConstStrings.classroom, Icons.school),
-                                headerCell(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
+                                headerCellForChildrenTable(ConstStrings.childName, Icons.person),
+                                headerCellForChildrenTable(ConstStrings.age, Icons.badge),
+                                headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
+                                headerCellForChildrenTable(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
 
                               ],
                               data: [
@@ -128,10 +128,10 @@ class SponsorshipAdminFamilyInformationForSOS_Screen extends StatelessWidget {
 
                               ],
                               rowBuilder: (child) => [
-                                cell(child['name']!),
-                                cell(child['age']!),
-                                cell(child['grade']!),
-                                cell(child['mony']!),
+                                cellForChildrenTable(child['name']!),
+                                cellForChildrenTable(child['age']!),
+                                cellForChildrenTable(child['grade']!),
+                                cellForChildrenTable(child['mony']!),
 
 
 
@@ -152,8 +152,8 @@ class SponsorshipAdminFamilyInformationForSOS_Screen extends StatelessWidget {
                             buildDynamicChildrenTable(
                               headers: [
 
-                                headerCell(ConstStrings.DistributionName, Icons.volunteer_activism_sharp),
-                                headerCell(ConstStrings.amount, Icons.attach_money),
+                                headerCellForChildrenTable(ConstStrings.DistributionName, Icons.volunteer_activism_sharp),
+                                headerCellForChildrenTable(ConstStrings.amount, Icons.attach_money),
                                 // headerCell(ConstStrings.Notes, Icons.note_alt_outlined),
                                 Container(
                                   width: 300,
@@ -191,8 +191,8 @@ class SponsorshipAdminFamilyInformationForSOS_Screen extends StatelessWidget {
                                 },
                               ],
                               rowBuilder: (child) => [
-                                cell(child['DistributionName']!),
-                                cell(child['amount']!),
+                                cellForChildrenTable(child['DistributionName']!),
+                                cellForChildrenTable(child['amount']!),
                                 // cell(child['Notes']!),
                                 Container(
                                   width: 300,
