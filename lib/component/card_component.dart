@@ -120,6 +120,7 @@ Widget buildCardInformation(String title, List<Widget> children) {
   return Card(
     shadowColor: Colors.black,
     elevation: 2,
+    color:  Colors.grey.shade200,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     child: Padding(
       padding: const EdgeInsets.all(16.0),

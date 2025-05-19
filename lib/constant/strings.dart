@@ -76,10 +76,10 @@ class ConstStrings {
   static const String  FamilyInformation = 'معلومات العائلة';
   static const String MotherName = 'اسم الأم';
   static const String FatherName = 'اسم الأب';
-  static const String MaritalStatus = 'الحالة الاجتماعية';
+  static const String MaritalStatus = 'الحالة الاجتماعية للأم';
 
-  static const String Kinship = 'صلة القرابة';
-  static const String  HealthCondition = 'الحالة الصحية';
+  static const String Kinship = 'صلة القرابة مع الأطفال';
+  static const String  HealthCondition = 'الحالة الصحية للأب';
   static const String ContactAndHousingInformation = 'معلومات التواصل والسكن';
   static const String  PlaceOfResidence = 'مكان السكن';
   static const String  ContactNumber = 'رقم التواصل';
@@ -112,6 +112,7 @@ class ConstStrings {
 
   static const String    Notes = 'ملاحظات ';
 
+  static const String    In_kindDonations = 'التبرعات العينية  ';
 
 
 

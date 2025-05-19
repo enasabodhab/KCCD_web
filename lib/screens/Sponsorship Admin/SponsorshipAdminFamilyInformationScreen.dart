@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kccd_web/component/components.dart';
 import 'package:kccd_web/constant/strings.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
@@ -6,6 +7,7 @@ import '../../component/button_component.dart';
 import '../../component/card_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
+import 'SponsorshipAdminEditFamilyInformationScreen.dart';
 
 class SponsorshipAdminFamilyInformationScreen extends StatelessWidget {
   const SponsorshipAdminFamilyInformationScreen({super.key});
@@ -155,12 +157,71 @@ class SponsorshipAdminFamilyInformationScreen extends StatelessWidget {
                 textColor:  Colors.white,
                 iconColor:  Colors.white,
                 color: ConstColors.orange,
-                onPressed: (){},
+                onPressed: () {
+                  Navigat_To(context, EditFamilyScreen());
+                },
                 text:ConstStrings.edit ,
                 icon: Icons.edit,
               ),
 
             )          ],
+        ),
+      ),
+    );
+  }
+  void showEditFamilyDialog(BuildContext context) {
+    final motherController = TextEditingController(text: "نسرين محمد");
+    final maritalStatusController = TextEditingController(text: "مطلقة");
+    final fatherController = TextEditingController(text: "محمد العبد الله");
+    final healthController = TextEditingController(text: "مريض");
+    final providerController = TextEditingController(text: "ربيع");
+    final kinshipController = TextEditingController(text: "عم");
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("تعديل بيانات العائلة"),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _buildEditableRow("اسم الأم", motherController),
+                _buildEditableRow("الحالة الاجتماعية", maritalStatusController),
+                _buildEditableRow("اسم الأب", fatherController),
+                _buildEditableRow("الحالة الصحية", healthController),
+                _buildEditableRow("المعيل", providerController),
+                _buildEditableRow("صلة القرابة", kinshipController),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text("إلغاء"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                // هون فيك تحفظ البيانات أو تطبعها مؤقتًا
+                print(motherController.text);
+                Navigator.pop(context);
+              },
+              child: Text("حفظ"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildEditableRow(String label, TextEditingController controller) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: TextFormField(
+        controller: controller,
+        decoration: InputDecoration(
+          labelText: label,
+          border: OutlineInputBorder(),
         ),
       ),
     );

@@ -86,7 +86,7 @@ class _SponsorshipAdminPrioritiesScreenState extends State<SponsorshipAdminPrior
 
 
               ],
-              labelColor: Colors.black,
+              labelColor: ConstColors.darkBlue,
               indicatorColor: ConstColors.darkBlue,
 
             dividerColor: Colors.white,
@@ -99,7 +99,7 @@ class _SponsorshipAdminPrioritiesScreenState extends State<SponsorshipAdminPrior
               controller: _tabController,
               children: [
                 prioritie(),
-                nominatedFamilies(screenHeight * 0.06,screenWidth * 0.06, screenWidth * 0.009,),
+                nominatedFamilies(),
               ],
             ),
           ),
@@ -237,7 +237,7 @@ Widget prioritie(){
     )
       ;
 }
-  Widget nominatedFamilies(buttonHeight,buttonWidth,fontSize){
+  Widget nominatedFamilies(){
     return Column(
       children: [
 

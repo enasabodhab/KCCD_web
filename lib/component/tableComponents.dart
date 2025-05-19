@@ -12,7 +12,7 @@ Widget buildDynamicChildrenTable({
       scrollDirection: Axis.horizontal,
       child: Column(
         children: [
-          // ✅ الترويسة
+          //  الترويسة
           Container(
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
             color: Colors.grey.shade200,
@@ -24,7 +24,7 @@ Widget buildDynamicChildrenTable({
 
           const SizedBox(height: 12),
 
-          // ✅ الصفوف
+          //  الصفوف
           Column(
             children: data.map((row) {
               return Container(

@@ -9,6 +9,7 @@ import '../../component/components.dart';
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import 'SponsorshipAdminClothingAndShoseDistributionsScreen.dart';
 import 'SponsorshipAdminFamiliesScreen.dart';
 
 class SponsorshipAdminSidebarScreen extends StatefulWidget {
@@ -20,6 +21,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
   bool isSidebarExpanded = true;
   int selectedIndex = 0;
   bool showFamilySubmenu = false;
+  bool showDistributionsSubmenu = false;
+
 
   final List<Widget> screens = [
     SponsorshipAdminFamiliesScreen(),
@@ -28,6 +31,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     Center(child: Text('التقارير')),
     Center(child: Text('المستخدمين')),
     Center(child: Text('الإعدادات')),
+    StoreCouponsScreen(),
   ];
 
   @override
@@ -67,7 +71,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           onToggle: () {
                             setState(() {
                               showFamilySubmenu = !showFamilySubmenu;
-                              selectedIndex = 0;
+                              // selectedIndex = 0;
                             });
                           },
                           subItems: [
@@ -138,6 +142,40 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                               });
                             },
                             // ConstStrings.submitSponsorshipRequest, 3, Icons.settings
+                        ),
+                        buildSidebarExpandableMenu(
+                          title: ConstStrings.In_kindDonations,
+                          icon: Icons.volunteer_activism_sharp,
+                          isExpanded: showDistributionsSubmenu,
+                          isSidebarExpanded: isSidebarExpanded,
+                          onToggle: () {
+                            setState(() {
+                              showDistributionsSubmenu = !showDistributionsSubmenu;
+                              // selectedIndex = 6;
+                            });
+                          },
+                          subItems: [
+                            {
+                              'label': ConstStrings.ClothingAndShoes,
+                              'icon': Icons.checkroom,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 6;
+                                });
+                              },
+                            },
+                            {
+                              'label':ConstStrings.Stationery,
+                              'icon': Icons.menu_book,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 1;
+
+                                });
+                              },
+                            },
+
+                          ],
                         ),
                       ],
                     ),
