@@ -119,69 +119,78 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           Text(
             ConstStrings.loginTitle,
-            style:TextStyle(
+            style: TextStyle(
               fontSize: 36,
               fontWeight: FontWeight.bold,
-              color: ConstColors.darkBlue ,
+              color: ConstColors.darkBlue,
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 40),
-          buildTextField(
-            controller: emailController,
-            label: ConstStrings.enterYourEmail,
-            icon: Icons.email,
-            validator: (val) => val!.isEmpty ? "لا يجب أن يكون البريد فارغاً" : null,
-          ),
-          const SizedBox(height: 20),
-          buildTextField(
-            controller: passwordController,
-            label: ConstStrings.enterYourPassword,
-            icon: Icons.lock,
-            obscure: isPassword,
-            suffixIcon: IconButton(
-              icon: Icon(
-                isPassword ? Icons.visibility : Icons.visibility_off,
-                color: Colors.grey,
-              ),
-              onPressed: () => setState(() => isPassword = !isPassword),
+
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: buildTextField(
+              controller: emailController,
+              label: ConstStrings.enterYourEmail,
+              icon: Icons.email,
+              validator: (val) => val!.isEmpty ? "لا يجب أن يكون البريد فارغاً" : null,
+              textAlign: TextAlign.right,
             ),
-            validator: (val) => val!.isEmpty ? "كلمة المرور قصيرة" : null,
           ),
-          // const SizedBox(height: 40),
-                    SizedBox(height: 100),
 
-      Container(
-        width: 50,
-        child: ElevatedButton(
+          const SizedBox(height: 20),
 
-              onPressed: () {
-                Navigat_To(
-                   context,
-                    SponsorshipAdminSidebarScreen()
-                );
-              },
-              child: Text(ConstStrings.loginTitle,
-              style: TextStyle(
-                color: Colors.white
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: buildTextField(
+              controller: passwordController,
+              label: ConstStrings.enterYourPassword,
+              icon: Icons.lock,
+              obscure: isPassword,
+              suffixIcon: IconButton(
+                icon: Icon(
+                  isPassword ? Icons.visibility : Icons.visibility_off,
+                  color: Colors.grey,
+                ),
+                onPressed: () => setState(() => isPassword = !isPassword),
               ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: ConstColors.orange,
-                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 50),
-                elevation: 20,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+              validator: (val) => val!.isEmpty ? "كلمة المرور قصيرة" : null,
+              textAlign: TextAlign.right,
+            ),
+          ),
+
+          const SizedBox(height: 80),
+
+          Center(
+            child: SizedBox(
+              width: 160, // تصغير عرض الزر هنا
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigat_To(context, SponsorshipAdminSidebarScreen());
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: ConstColors.orange,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  elevation: 10,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  ConstStrings.loginTitle,
+                  style: const TextStyle(color: Colors.white),
                 ),
               ),
-
             ),
-      ),
+          ),
+
           const SizedBox(height: 20),
         ],
       ),
     );
   }
+
 
 
 }

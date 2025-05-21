@@ -161,7 +161,7 @@ Widget buildTextField({
   required IconData icon,
   bool obscure = false,
   Widget? suffixIcon,
-  String? Function(String?)? validator,
+  String? Function(String?)? validator, required TextAlign textAlign,
 }) {
   return TextFormField(
     controller: controller,

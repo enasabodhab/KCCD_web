@@ -2,8 +2,10 @@
 class ConstStrings {
   static const String loginTitle = 'تسجيل الدخول';
 
-  static const String enterYourEmail = 'البريد الإلكتروني ';
+  static const String enterYourEmail = 'البريد الإلكتروني';
   static const String enterYourPassword = 'كلمة المرور';
+  static const String fullname= 'الاسم الكامل';
+
 
   static const String theFamilies = 'العائلات';
 
@@ -113,6 +115,22 @@ class ConstStrings {
   static const String    Notes = 'ملاحظات ';
 
   static const String    In_kindDonations = 'التبرعات العينية  ';
+
+  static const String SponsorshipProgram= 'برنامج الكفالة';
+  static const String Providing_support_to_students_in_need_to_complete_their_education = 'تقديم الدعم للطلبة المحتاجين لإكمال تعليمهم';
+  static const String AdultCoursesProgram='برنامج دورات الكبار';
+   static const String Providing_educational_courses_for_adults_in_various_fields='توفير دورات تعليمية للكبار في مجالات متنوعة';
+   static const String Junior_Courses_Program ='برنامج دورات الصغار';
+   static const String Training_and_qualifying_children_with_educational_and_entertainment_programs=' تدريب وتأهيل الاطفال ببرامج معرفية وترفيهية';
+   static const String Volunteer_Program='برنامج المتطوعين';
+   static const String Aims_to_involve_volunteers_in_the_association_s_activities= 'يهدف إلى أشراك المتطوعين في أنشطة الجمعية';
+   static const String Library_Program='برنامج المكتبة';
+   static const String Providing_library_and_reading_services_for_all_groups='توفير خدمات المكتبة والقراءة لكافة الفئات';
+
+
+
+
+
 
 
 
