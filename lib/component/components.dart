@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../constant/colors.dart';
 
@@ -133,6 +134,160 @@ Widget buildMenuItem({
     },
   );
 }
+
+// void showSuccessSnackbar(BuildContext context, String message) {
+//   final screenWidth = MediaQuery.of(context).size.width;
+//
+//   ScaffoldMessenger.of(context).showSnackBar(
+//     SnackBar(
+//       content: Padding(
+//         padding: const EdgeInsets.all(12),
+//         child: Row(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             const Icon(Icons.check_circle, color: ConstColors.lightBloue),
+//             const SizedBox(width: 8),
+//             Flexible(
+//               child: Text(
+//                 message,
+//                 style: GoogleFonts.cairo(
+//                   color: ConstColors.lightBloue,
+//                   fontWeight: FontWeight.bold,
+//                   fontSize: 14,
+//                 ),
+//               ),
+//             ),
+//             IconButton(
+//               icon: const Icon(Icons.close, color: ConstColors.lightBloue),
+//               onPressed: () {
+//                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
+//               },
+//               padding: EdgeInsets.zero,
+//               constraints: const BoxConstraints(),
+//               splashRadius: 16,
+//               tooltip: 'إغلاق',
+//             ),
+//           ],
+//         ),
+//       ),
+//       backgroundColor: Colors.white,
+//       behavior: SnackBarBehavior.floating,
+//       shape: RoundedRectangleBorder(
+//         borderRadius: BorderRadius.circular(12),
+//       ),
+//       margin: EdgeInsets.only(top: 20, left: 20, right: screenWidth * 0.6),
+//       duration: const Duration(seconds: 4),
+//       elevation: 10,
+//     ),
+//   );
+// }
+void showTopLeftSnackbar(BuildContext context, String message, {bool isError = false}) {
+  final overlay = Overlay.of(context);
+  late OverlayEntry overlayEntry;
+
+  overlayEntry = OverlayEntry(
+    builder: (context) => Positioned(
+      top: 40,
+      left: 20,
+      child: Material(
+        color: Colors.transparent,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,  // الخلفية بيضاء
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black26,
+                blurRadius: 6,
+                offset: Offset(0, 3),
+              ),
+            ],
+          ),
+          constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isError ? Icons.error : Icons.check_circle,
+                color: ConstColors.darkBlue,  // لون الأيقونة أزرق داكن
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  message,
+                  style: GoogleFonts.cairo(
+                    color: ConstColors.darkBlue,  // لون النص أزرق داكن
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: () => overlayEntry.remove(),
+                child: Icon(Icons.close, color: ConstColors.darkBlue, size: 20),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  overlay?.insert(overlayEntry);
+
+  Future.delayed(const Duration(seconds: 3)).then((_) {
+    overlayEntry.remove();
+  });
+}
+// void showErrorSnackbar(BuildContext context, String message) {
+//   final screenWidth = MediaQuery.of(context).size.width;
+//
+//   ScaffoldMessenger.of(context).showSnackBar(
+//     SnackBar(
+//       content: Padding(
+//         padding: const EdgeInsets.all(12),
+//         child: Row(
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             Icon(Icons.error, color: Colors.grey[600], size: 18),
+//             const SizedBox(width: 8),
+//             Flexible(
+//               child: Text(
+//                 message,
+//                 style: GoogleFonts.cairo(
+//                   color: Colors.grey[800],
+//                   fontWeight: FontWeight.bold,
+//                   fontSize: 14,
+//                 ),
+//               ),
+//             ),
+//             IconButton(
+//               icon: Icon(Icons.close, color: Colors.grey[600], size: 18),
+//               onPressed: () {
+//                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
+//               },
+//               padding: EdgeInsets.zero,
+//               constraints: const BoxConstraints(),
+//               splashRadius: 16,
+//               tooltip: 'إغلاق',
+//             ),
+//           ],
+//         ),
+//       ),
+//       backgroundColor: Colors.white,
+//       behavior: SnackBarBehavior.floating,
+//       shape: RoundedRectangleBorder(
+//         borderRadius: BorderRadius.circular(12),
+//       ),
+//       margin: EdgeInsets.only(top: 20, left: 20, right: screenWidth * 0.6),
+//       duration: const Duration(seconds: 4),
+//       elevation: 10,
+//     ),
+//   );
+// }
 
 
 

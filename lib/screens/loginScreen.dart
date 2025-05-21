@@ -6,7 +6,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../component/components.dart';
+// import '../component/dialog_component.dart' show showCustomDialog;
 import 'Sponsorship Admin/SponsorshipAdminSidbarScreen.dart';
+import 'Super Admin/SuperAdminAddAdmin1.dart';
+import 'Super Admin/SuperAdminHomeScreen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -40,9 +43,6 @@ class _LoginScreenState extends State<LoginScreen> {
             left: -100,
             child: buildCircle(screenWidth * 0.45, Colors.grey[400]!),
           ),
-
-          const SizedBox(width: 100),
-
           Center(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: isWideScreen ? 100 : 20),
@@ -155,7 +155,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 onPressed: () => setState(() => isPassword = !isPassword),
               ),
-              validator: (val) => val!.isEmpty ? "كلمة المرور قصيرة" : null,
+              validator: (val) {
+                if (val == null || val.isEmpty) return "يرجى إدخال كلمة المرور";
+                if (val.length < 6) return "كلمة المرور يجب أن تكون 6 أحرف على الأقل";
+                return null;
+              },
               textAlign: TextAlign.right,
             ),
           ),
@@ -164,10 +168,88 @@ class _LoginScreenState extends State<LoginScreen> {
 
           Center(
             child: SizedBox(
-              width: 160, // تصغير عرض الزر هنا
+              width: 160,
               child: ElevatedButton(
                 onPressed: () {
-                  Navigat_To(context, SponsorshipAdminSidebarScreen());
+                  if (formKey.currentState!.validate()) {
+                    final password = passwordController.text;
+
+                    if (password == '111111') {
+                      Navigat_To(context, SponsorshipAdminSidebarScreen());
+                    } else if (password == '222222') {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return Dialog(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            child: Container(
+                              width: 350, // ✅ عرض أصغر
+                              height: 280, // ✅ ارتفاع أصغر
+                              padding: const EdgeInsets.all(20),
+                              child: Directionality(
+                                textDirection: TextDirection.rtl,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    const Text(
+                                      "تعيين المدراء للبرامج",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: ConstColors.darkBlue,
+                                      ),
+                                    ),
+                                    const Divider(thickness: 2),
+                                    const SizedBox(height: 20),
+                                    const Text(
+                                      "  عزيزي كما نعلم أن الجمعية لها خمسة برامح وكل برنامج له مدير حيث يمكنك تعيين المدراء الان ويمكن تعينها لاحقا ، إذا أردت تعيينه الآن اضغط التالي!",
+                                      style: TextStyle(fontSize: 15),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    const Spacer(),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        ElevatedButton.icon(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                            Navigat_To(context, Superadminhomescreen());
+                                          },
+                                          icon: const Icon(Icons.undo, color: Colors.white),
+                                          label: const Text(" لاحقا", style: TextStyle(color: Colors.white)),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: ConstColors.orange,
+                                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                                          ),
+                                        ),
+                                        ElevatedButton.icon(
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                            Navigat_To(context, AddAdmin1());
+                                          },
+                                          icon: const Icon(Icons.arrow_forward, color: Colors.white),
+                                          label: const Text("التالي", style: TextStyle(color: Colors.white)),
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: ConstColors.orange,
+                                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      );
+;
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("كلمة المرور غير صحيحة")),
+                      );
+                    }
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: ConstColors.orange,
@@ -190,7 +272,4 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-
-
-
 }

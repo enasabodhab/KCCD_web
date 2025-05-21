@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/constant/colors.dart';
 
+import '../../component/components.dart';
 import '../../constant/strings.dart';
 import 'SuperAdminAddAdmin3.dart';
+import 'SuperAdminHomeScreen.dart';
 
 class AddAdmin5 extends StatefulWidget {
   @override
@@ -94,13 +96,13 @@ class _AddAdmin5State extends State<AddAdmin5> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('برنامج المكتبة',
+              Text( ConstStrings.Library_Program,
                   style: GoogleFonts.cairo(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: ConstColors.darkBlue)),
               const SizedBox(height: 6),
-              Text('هذه الصفحة لمتابعة إضافة المدير، يمكنك تعديل البيانات هنا.',
+              Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
                   style: GoogleFonts.cairo(color: Colors.grey[600])),
               const SizedBox(height: 40),
 
@@ -128,14 +130,15 @@ class _AddAdmin5State extends State<AddAdmin5> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (context) => AddAdmin5(),
-                        ),
-                      );
+                      showTopLeftSnackbar(context, "تم تعيين الذين قمت باختيارهم بنجاح");
+                      Future.delayed(const Duration(seconds: 2), () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(builder: (context) => Superadminhomescreen()),
+                        );
+                      });
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey, // لون مميز لزر التخطي
+                      backgroundColor: Colors.grey,
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -146,13 +149,12 @@ class _AddAdmin5State extends State<AddAdmin5> {
                   ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(
-                            builder: (context) => AddAdmin5(
-
-                            ),
-                          ),
-                        );
+                        showTopLeftSnackbar(context, "تم تعيين الذين قمت باختيارهم بنجاح");
+                        Future.delayed(const Duration(seconds: 2), () {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(builder: (context) => Superadminhomescreen()),
+                          );
+                        });
                       }
                     },
                     style: ElevatedButton.styleFrom(
@@ -166,6 +168,7 @@ class _AddAdmin5State extends State<AddAdmin5> {
                   ),
                 ],
               ),
+
               const SizedBox(height: 20),
             ],
           ),

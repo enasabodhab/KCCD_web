@@ -101,13 +101,13 @@ class _AddAdmin4State extends State<AddAdmin4> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('برنامج المتطوعين',
+              Text( ConstStrings.Volunteer_Program,
                   style: GoogleFonts.cairo(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: ConstColors.darkBlue)),
               const SizedBox(height: 6),
-              Text('هذه الصفحة لمتابعة إضافة المدير، يمكنك تعديل البيانات هنا.',
+              Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
                   style: GoogleFonts.cairo(color: Colors.grey[600])),
               const SizedBox(height: 40),
 

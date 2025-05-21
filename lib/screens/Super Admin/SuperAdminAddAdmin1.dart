@@ -105,7 +105,7 @@ class _AddAdmin1State extends State<AddAdmin1> {
                       fontWeight: FontWeight.bold,
                       color: ConstColors.darkBlue)),
               const SizedBox(height: 6),
-              Text('هذه الصفحة لمتابعة إضافة المدير، يمكنك تعديل البيانات هنا.',
+              Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
                   style: GoogleFonts.cairo(color: Colors.grey[600])),
               const SizedBox(height: 40),
 
