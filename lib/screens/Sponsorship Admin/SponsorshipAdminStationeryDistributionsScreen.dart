@@ -131,7 +131,7 @@ class SponsorshipAdminStationeryDistributionsScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   SizedBox(
                     width: 802,
-                    height: screenHeight *0.75,
+                    height: screenHeight *0.7,
                     child: ListView.builder(
                       itemCount: elements.length,
                       itemBuilder: (context, index) {
@@ -205,7 +205,7 @@ class SponsorshipAdminStationeryDistributionsScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   SizedBox(
                     width: 602,
-                    height: screenHeight *0.75,
+                    height: screenHeight *0.7,
                     child: ListView.builder(
                       itemCount: bags.length,
                       itemBuilder: (context, index) {

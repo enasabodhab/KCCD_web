@@ -134,7 +134,7 @@ class SponsorshipAdminClothingAndShoseDistributionsScreen extends StatelessWidge
                   const SizedBox(height: 4),
                   SizedBox(
                     width: 1062,
-                    height: screenHeight *0.75,
+                    height: screenHeight *0.7,
                     child: ListView.builder(
                       itemCount: stores.length,
                       itemBuilder: (context, index) {
@@ -210,7 +210,7 @@ class SponsorshipAdminClothingAndShoseDistributionsScreen extends StatelessWidge
                   const SizedBox(height: 4),
                   SizedBox(
                     width: 602,
-                    height: screenHeight *0.75,
+                    height: screenHeight *0.7,
                     child: ListView.builder(
                       itemCount: Coupons.length,
                       itemBuilder: (context, index) {
