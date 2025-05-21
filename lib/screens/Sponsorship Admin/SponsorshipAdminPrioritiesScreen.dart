@@ -191,7 +191,7 @@ Widget prioritie(){
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          labeledText(ConstStrings.NameOfProvider, "محمد أحمد"),
+                          labeledText(ConstStrings.Provider, "محمد أحمد"),
                           SizedBox(height: 10,),
 
                           labeledText(ConstStrings.NumberOfChildren, "3"),
@@ -271,7 +271,7 @@ Widget prioritie(){
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          labeledText(ConstStrings.NameOfProvider, "محمد أحمد"),
+                          labeledText(ConstStrings.Provider, "محمد أحمد"),
                           SizedBox(height: 5,),
 
                           labeledText(ConstStrings.NumberOfChildren, "3"),

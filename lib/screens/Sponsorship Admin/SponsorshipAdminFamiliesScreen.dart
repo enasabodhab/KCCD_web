@@ -23,6 +23,7 @@ class _SponsorshipAdminFamiliesScreenState extends State<SponsorshipAdminFamilie
   List<String> selectedCategories = [];
   List<String> allCategories = [ConstStrings.Children_of_the_martyrs,ConstStrings.Orphaned_children,ConstStrings.Children_of_a_divorced_mother,ConstStrings.Children_of_a_sick_father,ConstStrings.Miscellaneous];
 
+  String? selectedGender ;
 
   // final List<String> filters = [ "الكل"];
 
@@ -183,142 +184,235 @@ return   Row(
       tooltip: ConstStrings.Distribution,
       onSelected: (value) {
         if (value == ConstStrings.Summer_outfit) {
-          showCustomDialog(
-              // size:Size(buttonWidth, buttonHeight),
-              // fontsize: fontSize,
-              title: ConstStrings.Distribution_summer_clothing,
-              context: context,
-              fields1: [
-                {'label': ConstStrings.NumberOfAvailableCoupons,
-                  'value': '4000'},
 
-              ],
-              allCategories:allCategories ,
-              selectedCategories: selectedCategories,
-              onCategoriesSelected: (newSelected) {
-                setState(() {
-                  selectedCategories = newSelected;
-                });
-              },
-              fields2: [
-                {'label': ConstStrings.TotalNumberOfBeneficiaries,
-                  'value': '20000'},
+    showCustomDialog(
+      contentBuilder: (setStateDialog)=> [
+        infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
+        // inputField(label: "عدد الأطفال", controller: TextEditingController()),
+        categorySelector(
+          context: context,
+          allCategories:allCategories,
+          selectedCategories: selectedCategories,
 
-              ],
-              onPressed: (){}
-          );
+          onCategoriesSelected: (newSelected) {
+            setState(() {
+              selectedCategories = newSelected;
+            });
+          },      ),
+        infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
+        // infoDropdownFormField(
+        //   label: "الجنس",
+        //   options: ["ذكر", "أنثى"],
+        //   selectedValue: selectedGender,
+        //   onChanged: (value) {
+        //     setState(() {
+        //       selectedGender = value;
+        //     });
+        //   },
+        // ),
+
+      ],
+          context: context,
+          title: ConstStrings.Distribution_summer_clothing,
+    primaryButtonText: ConstStrings.Confirmation,
+    primaryButtonIcon: Icons.check,
+    primaryButtonAction: () {},
+    secondaryButtonText: ConstStrings.Ignore,
+    secondaryButtonIcon: Icons.undo,
+    secondaryButtonAction: () => Navigator.pop(context));
+
 
 
         }
         else if (value == ConstStrings.WinterClothes) {
-
           showCustomDialog(
-              // size:Size(buttonWidth, buttonHeight),
-              // fontsize: fontSize,
-              title: ConstStrings.DistributionWinterClothing,
               context: context,
-              fields1: [
-                {'label': ConstStrings.NumberOfAvailableCoupons,
-                  'value': '4000'},
+              title: ConstStrings.DistributionWinterClothing,
+              contentBuilder: (setStateDialog)=> [
+                infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
+                // inputField(label: "عدد الأطفال", controller: TextEditingController()),
+                categorySelector(
+                  context: context,
+                  allCategories:allCategories,
+                  selectedCategories: selectedCategories,
+
+                  onCategoriesSelected: (newSelected) {
+                    setState(() {
+                      selectedCategories = newSelected;
+                    });
+                  },      ),
+                infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
+                // infoDropdownFormField(
+                //   label: "الجنس",
+                //   options: ["ذكر", "أنثى"],
+                //   selectedValue: selectedGender,
+                //   onChanged: (value) {
+                //     setState(() {
+                //       selectedGender = value;
+                //     });
+                //   },
+                // ),
 
               ],
-              allCategories:allCategories ,
-              selectedCategories: selectedCategories,
-              onCategoriesSelected: (newSelected) {
-                setState(() {
-                  selectedCategories = newSelected;
-                });
-              },
-              fields2: [
-                {'label':ConstStrings.TotalNumberOfBeneficiaries,
-                  'value': '20000'},
+              primaryButtonText: ConstStrings.Confirmation,
+              primaryButtonIcon: Icons.check,
+              primaryButtonAction: () {},
+              secondaryButtonText: ConstStrings.Ignore,
+              secondaryButtonIcon: Icons.undo,
+              secondaryButtonAction: () => Navigator.pop(context));
 
-              ],
-              onPressed: (){}
-          );
+
+
 
         }
         else if (value == ConstStrings.SummerShoes) {
           showCustomDialog(
-              // size:Size(buttonWidth, buttonHeight),
-              // fontsize: fontSize,
-              title:ConstStrings.DistributionSummerShoes,
               context: context,
-              fields1: [
-                {'label': ConstStrings.NumberOfAvailableCoupons,
-                  'value': '4000'},
+              title: ConstStrings.DistributionSummerShoes,
+              contentBuilder: (setStateDialog)=> [
+                infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
+                // inputField(label: "عدد الأطفال", controller: TextEditingController()),
+                categorySelector(
+                  context: context,
+                  allCategories:allCategories,
+                  selectedCategories: selectedCategories,
+
+                  onCategoriesSelected: (newSelected) {
+                    setState(() {
+                      selectedCategories = newSelected;
+                    });
+                  },      ),
+                infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
+                // infoDropdownFormField(
+                //   label: "الجنس",
+                //   options: ["ذكر", "أنثى"],
+                //   selectedValue: selectedGender,
+                //   onChanged: (value) {
+                //     setState(() {
+                //       selectedGender = value;
+                //     });
+                //   },
+                // ),
 
               ],
-              allCategories:allCategories ,
-              selectedCategories: selectedCategories,
-              onCategoriesSelected: (newSelected) {
-                setState(() {
-                  selectedCategories = newSelected;
-                });
-              },
-              fields2: [
-                {'label': ConstStrings.TotalNumberOfBeneficiaries,
-                  'value': '20000'},
+              primaryButtonText: ConstStrings.Confirmation,
+              primaryButtonIcon: Icons.check,
+              primaryButtonAction: () {},
+              secondaryButtonText: ConstStrings.Ignore,
+              secondaryButtonIcon: Icons.undo,
+              secondaryButtonAction: () => Navigator.pop(context));
 
-              ],
-              onPressed: (){}
-          );
+
+
         }
         else if (value == ConstStrings.WinterShoes) {
           showCustomDialog(
-              // size:Size(buttonWidth, buttonHeight),
-              // fontsize: fontSize,
-              title: ConstStrings.DistributionWinterShoes,
               context: context,
-              fields1: [
-                {'label': ConstStrings.NumberOfAvailableCoupons,
-                  'value': '4000'},
+              title: ConstStrings.DistributionWinterShoes,
+              contentBuilder: (setStateDialog)=> [
+                infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
+                // inputField(label: "عدد الأطفال", controller: TextEditingController()),
+                categorySelector(
+                  context: context,
+                  allCategories:allCategories,
+                  selectedCategories: selectedCategories,
+
+                  onCategoriesSelected: (newSelected) {
+                    setState(() {
+                      selectedCategories = newSelected;
+                    });
+                  },      ),
+                infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
+                // infoDropdownFormField(
+                //   label: "الجنس",
+                //   options: ["ذكر", "أنثى"],
+                //   selectedValue: selectedGender,
+                //   onChanged: (value) {
+                //     setState(() {
+                //       selectedGender = value;
+                //     });
+                //   },
+                // ),
 
               ],
-              allCategories:allCategories ,
-              selectedCategories: selectedCategories,
-              onCategoriesSelected: (newSelected) {
-                setState(() {
-                  selectedCategories = newSelected;
-                });
-              },
-              fields2: [
-                {'label': ConstStrings.TotalNumberOfBeneficiaries,
-                  'value': '20000'},
+              primaryButtonText: ConstStrings.Confirmation,
+              primaryButtonIcon: Icons.check,
+              primaryButtonAction: () {},
+              secondaryButtonText: ConstStrings.Ignore,
+              secondaryButtonIcon: Icons.undo,
+              secondaryButtonAction: () => Navigator.pop(context));
 
-              ],
-              onPressed: (){}
-          );
+
+
         }
         else if (value == ConstStrings.Stationery) {
-
-
           showCustomDialog(
-              // size:Size(buttonWidth, buttonHeight),
-              // fontsize: fontSize,
-              title: ConstStrings.DistributionStationery,
               context: context,
-              fields1: [
-                {'label': ConstStrings.NumberOfAvailableBags,
-                  'value': '4000'},
+              title: ConstStrings.DistributionStationery,
+              contentBuilder: (setStateDialog)=> [
+                infoDisplay(label: ConstStrings.NumberOfAvailableBags, value: "400"),
+                // inputField(label: "عدد الأطفال", controller: TextEditingController()),
+                categorySelector(
+                  context: context,
+                  allCategories:allCategories,
+                  selectedCategories: selectedCategories,
+
+                  onCategoriesSelected: (newSelected) {
+                    setState(() {
+                      selectedCategories = newSelected;
+                    });
+                  },      ),
+                infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
+                // infoDropdownFormField(
+                //   label: "الجنس",
+                //   options: ["ذكر", "أنثى"],
+                //   selectedValue: selectedGender,
+                //   onChanged: (value) {
+                //     setState(() {
+                //       selectedGender = value;
+                //     });
+                //   },
+                // ),
 
               ],
-              allCategories:allCategories ,
-              selectedCategories: selectedCategories,
-              onCategoriesSelected: (newSelected) {
-                setState(() {
-                  selectedCategories = newSelected;
-                });
-              },
-              fields2: [
-                {'label': ConstStrings.TotalNumberOfBeneficiaries,
-                  'value': '20000'},
+              primaryButtonText: ConstStrings.Confirmation,
+              primaryButtonIcon: Icons.check,
+              primaryButtonAction: () {},
+              secondaryButtonText: ConstStrings.Ignore,
+              secondaryButtonIcon: Icons.undo,
+              secondaryButtonAction: () => Navigator.pop(context));
 
-              ],
-              onPressed: (){}
-          );
+
+
+
         }
         else if (value == ConstStrings.Other) {
+          showCustomDialog(
+              context: context,
+              title: '',
+              contentBuilder: (setStateDialog)=> [
+                inputField(label: ConstStrings.NameOfDistribution, controller: TextEditingController()),
+                categorySelector(
+                  context: context,
+                  allCategories:allCategories,
+                  selectedCategories: selectedCategories,
+
+                  onCategoriesSelected: (newSelected) {
+                    setState(() {
+                      selectedCategories = newSelected;
+                    });
+                  },      ),
+                inputField(label: ConstStrings.correspondingValueForDistribution, controller: TextEditingController()),
+
+
+              ],
+              primaryButtonText: ConstStrings.Confirmation,
+              primaryButtonIcon: Icons.check,
+              primaryButtonAction: () {},
+              secondaryButtonText: ConstStrings.Ignore,
+              secondaryButtonIcon: Icons.undo,
+              secondaryButtonAction: () => Navigator.pop(context));
+
 
         };
       },
@@ -384,7 +478,7 @@ return  Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                labeledText(ConstStrings.NameOfProvider, "محمد أحمد"),
+                labeledText(ConstStrings.Provider, "محمد أحمد"),
                 labeledText(ConstStrings.NumberOfChildren, "3"),
                 labeledText(ConstStrings.Classification, "أولوية"),
                 labeledText(ConstStrings.TotalBalance, "500 ل.س"),

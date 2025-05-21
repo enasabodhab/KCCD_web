@@ -51,8 +51,8 @@ class ChildDetailsScreen extends StatelessWidget {
                           infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
                               Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
                           infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
-                              Icons.heart_broken_outlined, ConstStrings.HealthCondition+" :", "مريض",context),
-                          infoRowDouble(Icons.person,ConstStrings.NameOfProvider+ " :", "ربيع",
+                              Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
+                          infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
                               Icons.people, ConstStrings.Kinship+" :", "عم",context),
 
 

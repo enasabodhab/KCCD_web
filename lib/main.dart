@@ -22,6 +22,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
 appBarTheme: AppBarTheme(
+  titleTextStyle:  GoogleFonts.cairo(
+    fontSize: 16,
+    color: Colors.white,
+  ),
   iconTheme: IconThemeData(
     color: Colors.white
   ),
@@ -41,32 +45,32 @@ appBarTheme: AppBarTheme(
               color: ConstColors.darkBlue ,
             ),// نص خاص بالتمييز أو الروابط
             labelLarge: GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              color: ConstColors.darkBlue ,
             ), // النصوص التنبيهية أو التحذيرية
          labelMedium:  GoogleFonts.cairo(
-           color: ConstColors.orange ,
+           // color: ConstColors.darkBlue ,
          ),
             labelSmall:  GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              // color: ConstColors.darkBlue ,
             ),
             bodySmall:  GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              // color: ConstColors.darkBlue ,
             ),
             bodyLarge:  GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              // color: ConstColors.darkBlue ,
             ),
 
             titleSmall:  GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              // color: ConstColors.darkBlue ,
             ),
           displayMedium:  GoogleFonts.cairo(
-            color: ConstColors.orange ,
+            // color: ConstColors.darkBlue ,
           ),
             displayLarge:  GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              // color: ConstColors.darkBlue ,
             ),
             titleMedium:  GoogleFonts.cairo(
-              color: ConstColors.orange ,
+              // color: ConstColors.darkBlue ,
             ),
           ),
 
@@ -74,7 +78,7 @@ appBarTheme: AppBarTheme(
         textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(
             foregroundColor: ConstColors.orange, // لون النص داخل الأزرار
-            textStyle: TextStyle(fontFamily: "RobotoCondensed", fontWeight: FontWeight.bold), // نوع الخط
+            textStyle: TextStyle(fontFamily: "Cairo", fontWeight: FontWeight.bold), // نوع الخط
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)), // شكل الأزرار
           ),
         ),
