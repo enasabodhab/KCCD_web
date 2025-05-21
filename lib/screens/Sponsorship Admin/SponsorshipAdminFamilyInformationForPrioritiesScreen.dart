@@ -32,15 +32,47 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                     rowSpacing: 16,
                     columnSpacing: 16,
                     children: [
+                      // ResponsiveRowColumnItem(
+                      //   rowFlex: 1,
+                      //   child: buildCardInformation(ConstStrings.FamilyInformation, [
+                      //     infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
+                      //         Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
+                      //     infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
+                      //         Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
+                      //     infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
+                      //         Icons.people, ConstStrings.Kinship+" :", "عم",context),
+                      //
+                      //
+                      //   ]),
+                      // ),
+                      // ResponsiveRowColumnItem(
+                      //   rowFlex: 1,
+                      //   child: buildCardInformation(ConstStrings.ContactAndHousingInformation, [
+                      //     infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "محمد",
+                      //         Icons.call,ConstStrings.ContactNumber+ " :", "098898989",context),
+                      //     infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
+                      //         Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "اجار",context),
+                      //     infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
+                      //         null, "", "",context),
+                      //
+                      //
+                      //   ]),
+                      // ),
                       ResponsiveRowColumnItem(
                         rowFlex: 1,
                         child: buildCardInformation(ConstStrings.FamilyInformation, [
                           infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
                               Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
+                          infoRowDouble(Icons.person, ConstStrings.healthStatuOfMother+" :", "نسرين محمد",
+                              Icons.people_alt_outlined,ConstStrings.NationalIDforMother+ " :", "234567456789",context),
                           infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
                               Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
+                          infoRowDouble(Icons.person, ConstStrings.NationalIDforFather+" :", "23456789",
+                              null," ", " ",context),
                           infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
                               Icons.people, ConstStrings.Kinship+" :", "عم",context),
+                          infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "نسرين محمد",
+                              Icons.people_alt_outlined,ConstStrings.Kinship+ " :", "مطلقة",context),
 
 
                         ]),
@@ -48,12 +80,18 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                       ResponsiveRowColumnItem(
                         rowFlex: 1,
                         child: buildCardInformation(ConstStrings.ContactAndHousingInformation, [
-                          infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "محمد",
-                              Icons.call,ConstStrings.ContactNumber+ " :", "098898989",context),
+                          SizedBox(height: 20,),
+
+                          infoRowDouble(Icons.phone, ConstStrings.landlinePhoneNumber+" :", "2345678",
+                              Icons.call,ConstStrings.mobileNumberOfGuardian+ " :", "098898989",context),
+                          SizedBox(height: 60,),
                           infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
-                              Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "اجار",context),
+                              Icons.location_on,ConstStrings.sector+ " :", "1",context),
                           infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
-                              null, "", "",context),
+                              Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "اجار",context),
+                          // infoRowDouble(Icons.location_on,ConstStrings.sector+ " :", "1",
+                          //     null, "", "",context),
+                          SizedBox(height: 100,),
 
 
                         ]),
@@ -71,6 +109,8 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                     headers: [
 
                       headerCellForChildrenTable(ConstStrings.childName, Icons.person),
+                      headerCellForChildrenTable(ConstStrings.Gender, Icons.person),
+
                       headerCellForChildrenTable(ConstStrings.age, Icons.badge),
                       headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
                       headerCellForChildrenTable(ConstStrings.AdmissionStatus, Icons.help_outline),
@@ -90,18 +130,24 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                       },
                       {
                         'name': 'احمد العبد الله',
+                        'Gender': 'احمد العبد الله',
+
                         'age': '10',
                         'grade': 'الخامس الاعدادي',
                         'status': 'مقبول',
 
                       }, {
                         'name': 'احمد العبد الله',
+                        'Gender': 'احمد العبد الله',
+
                         'age': '10',
                         'grade': 'الخامس الاعدادي',
                         'status': 'مقبول',
 
                       }, {
                         'name': 'احمد العبد الله',
+                        'Gender': 'احمد العبد الله',
+
                         'age': '10',
                         'grade': 'الخامس الاعدادي',
                         'status': 'مرفوض',
@@ -111,6 +157,8 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                     ],
                     rowBuilder: (child) => [
                       cellForChildrenTable(child['name']!),
+                      cellForChildrenTable(child['Gender']!),
+
                       cellForChildrenTable(child['age']!),
                       cellForChildrenTable(child['grade']!),
                       cellForChildrenTable(child['status']!,color: child['status']=='مقبول' ?Colors.green :Colors.red),

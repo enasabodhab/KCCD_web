@@ -496,7 +496,9 @@ return  Expanded(
             left: 20,
             child: TextButton(
               onPressed: () {
-                Navigat_To(context,SponsorshipAdminFamilyInformationScreen());
+                // Navigat_To(context,SponsorshipAdminFamilyInformationScreen());
+                Navigat_To(context,ChildDetailsScreen());
+
               },
               child: Text(ConstStrings.Details,
                 // style: TextStyle(color:ConstColors.orange),
