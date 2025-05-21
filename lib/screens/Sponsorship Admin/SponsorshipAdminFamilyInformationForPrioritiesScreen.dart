@@ -38,8 +38,8 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                           infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
                               Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
                           infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
-                              Icons.heart_broken_outlined, ConstStrings.HealthCondition+" :", "مريض",context),
-                          infoRowDouble(Icons.person,ConstStrings.NameOfProvider+ " :", "ربيع",
+                              Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
+                          infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
                               Icons.people, ConstStrings.Kinship+" :", "عم",context),
 
 
@@ -62,8 +62,8 @@ class SponsorshipAdminFamilyInformationForPrioritiesScreen extends StatelessWidg
                   ),
                   const SizedBox(height: 30),
                   const Align(
-                    alignment: Alignment.center,
-                    child: Text(ConstStrings.children, style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold,
+                    alignment: Alignment.centerRight,
+                    child: Text(ConstStrings.children, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
                         color: ConstColors.darkBlue)),
                   ),
                   const SizedBox(height: 12),

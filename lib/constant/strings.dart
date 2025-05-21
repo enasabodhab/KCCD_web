@@ -56,7 +56,7 @@ class ConstStrings {
   static const String NumberOfAvailableBags = 'عدد الحقائب المتاحة';
 
   static const String Other = 'أخرى';
-  static const String NameOfProvider = ' المعيل';
+  static const String Provider = ' المعيل';
   static const String NumberOfChildren = 'عدد الأطفال';
   static const String TotalBalance = 'الرصيد الإجمالي';
   static const String Details = 'التفاصيل';
@@ -79,7 +79,7 @@ class ConstStrings {
   static const String MaritalStatus = 'الحالة الاجتماعية للأم';
 
   static const String Kinship = 'صلة القرابة مع الأطفال';
-  static const String  HealthCondition = 'الحالة الصحية للأب';
+  static const String  healthStatuOfFather = 'الحالة الصحية للأب';
   static const String ContactAndHousingInformation = 'معلومات التواصل والسكن';
   static const String  PlaceOfResidence = 'مكان السكن';
   static const String  ContactNumber = 'رقم التواصل';
@@ -113,9 +113,98 @@ class ConstStrings {
   static const String    Notes = 'ملاحظات ';
 
   static const String    In_kindDonations = 'التبرعات العينية  ';
+  static const String  TheClothingAndShoes = 'اللباس والأحذية';
+  static const String  TotalNumberOfCoupons = 'عدد الكوبونات الكلي';
+
+  static const String  PartnerStores = 'المحلات الشريكة';
+  static const String  TheCoupons = 'الكوبونات';
+
+  static const String   TheBills = 'الفواتير';
+
+  static const String    StoreName = 'اسم المحل';
+
+  static const String  TypeOfStore = 'نوع المحل';
+
+  static const String   Gender = 'الجنس';
+
+  static const String    Add_Store = 'إضافة محل ';
+
+  static const String    Address = 'العنوان';
+  static const String    NumberOfCoupons = 'عدد الكوبونات';
+  static const String     valueOfCoupon = 'قيمة الكوبون';
+
+  static const String    TypeOfCoupon = 'نوع الكوبون';
+  static const String    CreateCoupon = 'إنشاء كوبون';
+  static const String    Savings = 'التوفير';
+
+  static const String     actualFinalValue = 'القيمة النهائية الفعلية';
+  static const String     AmountPaid = 'القيمة المدفوعة';
 
 
 
+  static const String    TotalNumberOfBags = 'عدد الحقائب الكلي';
+  static const String    TheStationery = 'القرطاسية';
+  static const String     TheElements = 'العناصر';
+
+  static const String     bags = 'الحقائب';
+  static const String    TheClass = 'الصف';
+  static const String    NumberBfBags = 'عدد الحقائب';
+
+  static const String     Price = 'السعر';
+  static const String      finalPrice = 'السعر النهائي';
+
+  static const String     PackingBag = 'تعبئة حقيبة';
+  static const String    AddNewItem = 'إضافة عنصر جديد';
+  static const String     actualPriceOfPiece = 'سعر القطعة الفعلي';
+
+  static const String      TheNumber = 'العدد';
+  static const String     Confirmation = 'تأكيد';
+
+  static const String      Ignore = 'تجاهل';
+  static const String     NameOfDistribution = 'اسم التوزيعة';
+
+  static const String      enter = 'أدخل هنا';
+  static const String       correspondingValueForDistribution = 'القيمة المقابلة للتوزيع';
+  static const String      AddRequest = 'إضافة طلب';
+  static const String       RaisedForExamination = 'رفع للكشف';
+  static const String        previous = 'السابق';
+  static const String       following = 'التالي';
+  static const String       EnterInformationOfMother  = 'أدخل معلومات الأم ';
+  static const String       EnterInformationOfFather  = 'أدخل معلومات الأب ';
+  static const String       EnterInformationOfProvider  = 'أدخل معلومات المعيل ';
+  static const String       EnterInformationOfGuardian  = 'أدخل معلومات الوصي ';
+  static const String       EnterInformationOfFamily  = 'أدخل معلومات العائلة ';
+
+  static const String   healthStatuOfMother = 'الحالة الصحية للأم ';
+  static const String       IsMotherProvider = 'هل الأم هي المعيل ';
+  static const String      IsFatherProvider = 'هل الأب هو المعيل';
+  static const String       IsMotherGuardian = 'هل الأم هي الوصي';
+  static const String        IsFatherGuardian = 'هل الأب هو الوصي';
+  static const String       NationalIDforMother = 'الرقم الوطني للأم ';
+  static const String      NationalIDforFather = 'الرقم الوطني للأب';
+
+  static const String       RelationshipOfProvider = 'صلة قرابة المعيل ';
+
+  static const String        relationshipOfGuardian = 'صلة قرابة الوصي ';
+  static const String        grandfather = 'الجد';
+  static const String       grandmother = 'الجدة ';
+  static const String        uncle  = 'العم';
+  static const String       aunt  = 'العمة ';
+  static const String       TheUncle  = 'الخال';
+  static const String       Aunt  = 'الخالة';
+  static const String       Good  = 'جيد';
+  static const String       Bad  = 'سيء';
+  static const String        Middle = 'وسط';
+  static const String       King = 'ملك ';
+  static const String        Fare  = 'أجرة';
+  static const String       Hosting  = 'استضافة ';
+  static const String       landlinePhoneNumber  = ' رقم الهاتف الأرضي للوصي';
+  static const String        mobileNumberOfGuardian  = ' رقم الموبايل للوصي';
+  static const String        sector  = 'القطاع';
+  static const String NameOfProvider = 'اسم المعيل';
+  static const String NameOfGuardian = 'اسم الوصي';
+  static const String ContactInformation = 'معلومات التواصل ';
+  static const String HousingInformation = 'معلومات السكن';
 
 
 }

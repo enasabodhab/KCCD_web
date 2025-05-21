@@ -79,7 +79,7 @@ class _SponsorshipAdminSOS_ScreenState extends State<SponsorshipAdminSOS_Screen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      labeledText(ConstStrings.NameOfProvider, "محمد أحمد"),
+                      labeledText(ConstStrings.Provider, "محمد أحمد"),
                       SizedBox(height: 10,),
 
                       labeledText(ConstStrings.NumberOfChildren, "3"),

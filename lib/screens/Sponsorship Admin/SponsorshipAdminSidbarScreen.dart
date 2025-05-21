@@ -11,6 +11,8 @@ import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import 'SponsorshipAdminClothingAndShoseDistributionsScreen.dart';
 import 'SponsorshipAdminFamiliesScreen.dart';
+import 'SponsorshipAdminGuaranteeRequestsScreen.dart';
+import 'SponsorshipAdminStationeryDistributionsScreen.dart';
 
 class SponsorshipAdminSidebarScreen extends StatefulWidget {
   @override
@@ -30,8 +32,9 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     SponsorshipAdminSOS_Screen(),
     Center(child: Text('التقارير')),
     Center(child: Text('المستخدمين')),
-    Center(child: Text('الإعدادات')),
-    StoreCouponsScreen(),
+    SponsorshipAdminGuaranteeRequestsScreen(),
+    SponsorshipAdminClothingAndShoseDistributionsScreen(),
+    SponsorshipAdminStationeryDistributionsScreen(),
   ];
 
   @override
@@ -122,11 +125,11 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                         buildMenuItem(
                             title: ConstStrings.guaranteeRequests,
                             selectedIndex: selectedIndex,
-                            index: 2,
-                            icon:Icons.people ,
+                            index: 5,
+                            icon:Icons.insert_drive_file ,
                             onToggle: () {
                               setState(() {
-                                selectedIndex = 2;
+                                selectedIndex = 5;
                               });
                             },
                             // ConstStrings.guaranteeRequests, 2, Icons.people
@@ -169,7 +172,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                               'icon': Icons.menu_book,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 1;
+                                  selectedIndex = 7;
 
                                 });
                               },

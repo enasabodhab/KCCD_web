@@ -225,3 +225,46 @@ Widget infoRowDouble(
   );
 }
 
+Widget infoRow(
+
+    IconData? icon1, String? label1, String? value1,
+    BuildContext context,
+    ) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 15),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon1, size: 20, color:ConstColors.darkBlue),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      label1!,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value1!,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
+            ],
+          ),
+        ),
+
+
+      ],
+    ),
+  );
+}

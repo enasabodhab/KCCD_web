@@ -52,8 +52,8 @@ class SponsorshipAdminFamilyInformationForSOS_Screen extends StatelessWidget {
                           infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
                               Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
                           infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
-                              Icons.heart_broken_outlined, ConstStrings.HealthCondition+" :", "مريض",context),
-                          infoRowDouble(Icons.person,ConstStrings.NameOfProvider+ " :", "ربيع",
+                              Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
+                          infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
                               Icons.people, ConstStrings.Kinship+" :", "عم",context),
 
 
@@ -75,141 +75,145 @@ class SponsorshipAdminFamilyInformationForSOS_Screen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 30),
-                  ResponsiveRowColumn(
-                    layout: MediaQuery.of(context).size.width < 1000
-                        ? ResponsiveRowColumnType.COLUMN
-                        : ResponsiveRowColumnType.ROW,
-                    rowSpacing: 16,
-                    columnSpacing: 16,
-                    children: [
-                      ResponsiveRowColumnItem(
-                        rowFlex: 1,
-                        child:   Column(
-                          children: [
-                            const Align(
-                              alignment: Alignment.center,
-                              child: Text(ConstStrings.children, style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold,
+                  const Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(ConstStrings.children, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
+                        color: ConstColors.darkBlue)),
+                  ),
+
+                  const SizedBox(height: 12),
+                  buildDynamicChildrenTable(
+                    headers: [
+
+                      headerCellForChildrenTable(ConstStrings.childName, Icons.person),
+                      headerCellForChildrenTable(ConstStrings.age, Icons.badge),
+                      headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
+                      headerCellForChildrenTable(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
+
+                    ],
+                    data: [
+
+                      {
+                        'name': 'احمد العبد الله',
+                        'age': '10',
+                        'grade': 'الخامس الاعدادي',
+                        'mony': '100.000 ل.س',
+
+                      },
+                      {
+                        'name': 'احمد العبد الله',
+                        'age': '10',
+                        'grade': 'الخامس الاعدادي',
+                        'mony': '100.000 ل.س',
+
+                      },
+                      {
+                        'name': 'احمد العبد الله',
+                        'age': '10',
+                        'grade': 'الخامس الاعدادي',
+                        'mony': '100.000 ل.س',
+
+                      },
+
+                    ],
+                    rowBuilder: (child) => [
+                      cellForChildrenTable(child['name']!),
+                      cellForChildrenTable(child['age']!),
+                      cellForChildrenTable(child['grade']!),
+                      cellForChildrenTable(child['mony']!),
+
+
+
+                    ],
+                  ),
+                  const SizedBox(height: 30),
+
+                  const Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(ConstStrings.providedDistributions, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
+                        color: ConstColors.darkBlue)),
+                  ),
+                  buildDynamicChildrenTable(
+                    headers: [
+
+                      headerCellForChildrenTable(ConstStrings.DistributionName, Icons.volunteer_activism_sharp),
+                      headerCellForChildrenTable(ConstStrings.amount, Icons.attach_money),
+                      // headerCell(ConstStrings.Notes, Icons.note_alt_outlined),
+                      Container(
+                        width: 300,
+
+                        child: Center(
+                          child: Row(
+                            children: [
+                              Icon(Icons.note_alt_outlined, size: 16,
+                                color: ConstColors.orange,),
+                              SizedBox(width: 4),
+                              Text(ConstStrings.Notes, style: TextStyle(fontWeight: FontWeight.bold,
                                   color: ConstColors.darkBlue)),
-                            ),
-
-                            const SizedBox(height: 12),
-                            buildDynamicChildrenTable(
-                              headers: [
-
-                                headerCellForChildrenTable(ConstStrings.childName, Icons.person),
-                                headerCellForChildrenTable(ConstStrings.age, Icons.badge),
-                                headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
-                                headerCellForChildrenTable(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
-
-                              ],
-                              data: [
-
-                                {
-                                  'name': 'احمد العبد الله',
-                                  'age': '10',
-                                  'grade': 'الخامس الاعدادي',
-                                  'mony': '100.000 ل.س',
-
-                                },
-                                {
-                                  'name': 'احمد العبد الله',
-                                  'age': '10',
-                                  'grade': 'الخامس الاعدادي',
-                                  'mony': '100.000 ل.س',
-
-                                },
-                                {
-                                  'name': 'احمد العبد الله',
-                                  'age': '10',
-                                  'grade': 'الخامس الاعدادي',
-                                  'mony': '100.000 ل.س',
-
-                                },
-
-                              ],
-                              rowBuilder: (child) => [
-                                cellForChildrenTable(child['name']!),
-                                cellForChildrenTable(child['age']!),
-                                cellForChildrenTable(child['grade']!),
-                                cellForChildrenTable(child['mony']!),
-
-
-
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      ResponsiveRowColumnItem(
-                        rowFlex: 1,
-                        child:       Column(
-                          children: [
-                            const Align(
-                              alignment: Alignment.center,
-                              child: Text(ConstStrings.providedDistributions, style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold,
-                                  color: ConstColors.darkBlue)),
-                            ),
-                            buildDynamicChildrenTable(
-                              headers: [
-
-                                headerCellForChildrenTable(ConstStrings.DistributionName, Icons.volunteer_activism_sharp),
-                                headerCellForChildrenTable(ConstStrings.amount, Icons.attach_money),
-                                // headerCell(ConstStrings.Notes, Icons.note_alt_outlined),
-                                Container(
-                                  width: 300,
-
-                                  child: Center(
-                                    child: Row(
-                                      children: [
-                                        Icon(Icons.note_alt_outlined, size: 16,
-                                          color: ConstColors.orange,),
-                                        SizedBox(width: 4),
-                                        Text(ConstStrings.Notes, style: TextStyle(fontWeight: FontWeight.bold,
-                                            color: ConstColors.darkBlue)),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                              data: [
-                                {
-                                  'DistributionName': 'احمد العبد الله',
-                                  'amount': '10',
-                                  'Notes': 'Icons.note_alt_outlinedIc_outlinedالخامس الاعدادي',
-
-                                },
-                                {
-                                  'DistributionName': 'احمد العبد الله',
-                                  'amount': '10',
-                                  'Notes': 'Icons.note_alt_os.note_alt_outlinedالخامس الاعدادي',
-
-                                }, {
-                                  'DistributionName': 'احمد العبد الله',
-                                  'amount': '10',
-                                  'Notes': 'Icons.notedIcons.note_alt_outlinedالخامس الاعدادي',
-
-                                },
-                              ],
-                              rowBuilder: (child) => [
-                                cellForChildrenTable(child['DistributionName']!),
-                                cellForChildrenTable(child['amount']!),
-                                // cell(child['Notes']!),
-                                Container(
-                                  width: 300,
-                                  child: Text(
-                                    child['Notes']!,
-                                    style: TextStyle(color: Colors.black),
-                                  ),
-                                ),
-
-
-                              ],
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ],
+                    data: [
+                      {
+                        'DistributionName': 'احمد العبد الله',
+                        'amount': '10',
+                        'Notes': 'Icons.note_alt_outlinedIc_outlinedالخامس الاعدادي',
+
+                      },
+                      {
+                        'DistributionName': 'احمد العبد الله',
+                        'amount': '10',
+                        'Notes': 'Icons.note_alt_os.note_alt_outlinedالخامس الاعدادي',
+
+                      }, {
+                        'DistributionName': 'احمد العبد الله',
+                        'amount': '10',
+                        'Notes': 'Icons.notedIcons.note_alt_outlinedالخامس الاعدادي',
+
+                      },
+                    ],
+                    rowBuilder: (child) => [
+                      cellForChildrenTable(child['DistributionName']!),
+                      cellForChildrenTable(child['amount']!),
+                      // cell(child['Notes']!),
+                      Container(
+                        width: 300,
+                        child: Text(
+                          child['Notes']!,
+                          style: TextStyle(color: Colors.black),
+                        ),
+                      ),
+
+
+                    ],
                   ),
+                  // ResponsiveRowColumn(
+                  //   layout: MediaQuery.of(context).size.width < 1000
+                  //       ? ResponsiveRowColumnType.COLUMN
+                  //       : ResponsiveRowColumnType.ROW,
+                  //   rowSpacing: 16,
+                  //   columnSpacing: 16,
+                  //   children: [
+                  //     ResponsiveRowColumnItem(
+                  //       rowFlex: 1,
+                  //       child:   Column(
+                  //         children: [
+                  //
+                  //         ],
+                  //       ),
+                  //     ),
+                  //     ResponsiveRowColumnItem(
+                  //       rowFlex: 1,
+                  //       child:       Column(
+                  //         children: [
+                  //
+                  //         ],
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
 
                   // const Align(
                   //   alignment: Alignment.center,
