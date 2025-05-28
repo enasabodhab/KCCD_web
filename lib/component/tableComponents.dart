@@ -122,3 +122,75 @@ class CustomTableCell extends StatelessWidget {
     );
   }
 }
+// Widget inputFormField({
+//   required String label,
+//   required TextEditingController controller,
+//   String? hint,
+//   String? Function(String?)? validator,
+// }) {
+//   return Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       Text(label, style: const TextStyle(fontSize: 16)),
+//       const SizedBox(height: 6),
+//       Container(
+//         decoration: BoxDecoration(
+//           color: ConstColors.white,
+//           border: Border.all(color: ConstColors.darkBlue),
+//           borderRadius: BorderRadius.circular(8),
+//         ),
+//         padding: const EdgeInsets.symmetric(horizontal: 8),
+//         child: TextFormField(
+//           controller: controller,
+//           validator: validator,
+//           decoration: InputDecoration(
+//             hintText: hint,
+//             border: InputBorder.none,
+//           ),
+//         ),
+//       ),
+//       const SizedBox(height: 20),
+//     ],
+//   );
+// }
+//
+//
+//
+// Widget buildInputRow(IconData icon, String label, Widget input) {
+//   return Padding(
+//     padding: const EdgeInsets.symmetric(vertical: 8.0),
+//     child: Row(
+//       children: [
+//         Icon(icon, color: ConstColors.darkBlue),
+//         const SizedBox(width: 8),
+//         Expanded(child: Text(label)),
+//         const SizedBox(width: 8),
+//         Expanded(child: input),
+//       ],
+//     ),
+//   );
+// }
+//
+// Widget buildDropdownRow(IconData icon, String label, String currentValue, List<String> options, Function(String?) onChanged) {
+//   return buildInputRow(
+//     icon,
+//     label,
+//     DropdownButtonFormField<String>(
+//       value: currentValue,
+//       onChanged: onChanged,
+//       items: options.map((opt) => DropdownMenuItem(value: opt, child: Text(opt))).toList(),
+//       decoration: const InputDecoration(border: OutlineInputBorder()),
+//     ),
+//   );
+// }
+//
+// Widget buildTextFieldRow(IconData icon, String label, String initialValue) {
+//   return buildInputRow(
+//     icon,
+//     label,
+//     TextFormField(
+//       initialValue: initialValue,
+//       decoration: const InputDecoration(border: OutlineInputBorder()),
+//     ),
+//   );
+// }
