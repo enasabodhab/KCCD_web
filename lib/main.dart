@@ -3,6 +3,7 @@ import 'package:kccd_web/constant/colors.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminFamiliesScreen.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSidbarScreen.dart';
 import 'package:kccd_web/screens/Super%20Admin/SuperAdminAddAdmin1.dart';
+import 'package:kccd_web/screens/Super%20Admin/SuperAdminGetAllAdmin.dart' show AdminManagementScreen;
 import 'package:kccd_web/screens/Super%20Admin/SuperAdminHomeScreen.dart';
 import 'package:kccd_web/screens/loginScreen.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -97,7 +98,7 @@ appBarTheme: AppBarTheme(
       ),
 
       // home: SidebarScreen(),
-      home: Superadminhomescreen(),
+      home:Superadminhomescreen(),
 
     );
   }

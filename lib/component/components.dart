@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../constant/colors.dart';
+import 'button_component.dart';
 
 Widget buildSidebarExpandableMenu({
   required String title,
@@ -633,3 +634,201 @@ void Navigat_To(context, Widget)=> Navigator.push(
 //     },
 //   );
 // }
+
+Widget buildTextFormField({
+  required TextEditingController controller,
+  required String label,
+  TextInputType? keyboardType,
+  bool obscureText = false,
+  bool isPasswordVisible = false,
+  VoidCallback? onTogglePasswordVisibility,
+}) {
+  IconData? prefixIcon;
+  if (label == 'البريد الإلكتروني') {
+    prefixIcon = Icons.email_outlined;
+  } else if (label == 'كلمة المرور') {
+    prefixIcon = Icons.lock_outline;
+  } else if (label == 'الاسم الكامل') {
+    prefixIcon = Icons.person_outline;
+  }
+
+  return TextFormField(
+    controller: controller,
+    keyboardType: keyboardType,
+    obscureText: label == 'كلمة المرور' ? !isPasswordVisible : obscureText,
+    style: const TextStyle(
+      color: Colors.grey,
+      fontSize: 14,
+    ),
+    validator: (value) {
+      if (value == null || value.isEmpty) {
+        return 'الرجاء إدخال $label';
+      }
+      if (label == 'البريد الإلكتروني' &&
+          !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+        return 'الرجاء إدخال بريد إلكتروني صحيح';
+      }
+      return null;
+    },
+    decoration: InputDecoration(
+      labelText: label,
+      labelStyle: GoogleFonts.cairo(fontSize: 13),
+      prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: Colors.grey) : null,
+      suffixIcon: label == 'كلمة المرور'
+          ? IconButton(
+        icon: Icon(
+          isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+          color: Colors.grey,
+        ),
+        onPressed: onTogglePasswordVisibility,
+      )
+          : null,
+      filled: true,
+      fillColor: ConstColors.darkWhite,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey.shade400),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey.shade400),
+      ),
+    ),
+  );
+}
+
+Widget programSelectorField({
+  required BuildContext context,
+  required String? selectedProgram,
+  required TextEditingController controller,
+  required List<String> allPrograms,
+  required Function(String) onProgramSelected,
+}) {
+  return GestureDetector(
+    onTap: () async {
+      String? tempSelected = selectedProgram;
+
+      final result = await showDialog<String>(
+        context: context,
+        builder: (context) {
+          return StatefulBuilder(
+            builder: (context, setStateDialog) {
+              return Directionality(
+                textDirection: TextDirection.rtl,
+                child: AlertDialog(
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  title: const Text(
+                    "اختر البرنامج",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  ),
+                  content: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: allPrograms.map((program) {
+                        return RadioListTile<String>(
+                          value: program,
+                          groupValue: tempSelected,
+                          title: Text(program, style: const TextStyle(fontSize: 15)),
+                          contentPadding: EdgeInsets.zero,
+                          activeColor: Colors.green, // ✅ لون مميز للعنصر المختار
+                          onChanged: (value) {
+                            setStateDialog(() {
+                              tempSelected = value;
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                  actions: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            onPressed: () => Navigator.pop(context, null),
+                            style: TextButton.styleFrom(
+                              foregroundColor: ConstColors.darkBlue,
+                            ),
+                            child: const Text(
+                              "إلغاء",
+                              style: TextStyle(fontSize: 14),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 15), // مسافة متساوية بين الزرين
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              Navigator.pop(context, tempSelected);
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: ConstColors.darkBlue,
+                              foregroundColor: Colors.white, // ✅ يجعل الأيقونة والنص أبيض
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
+                            icon: const Icon(Icons.check, color: Colors.white), // ✅ لون الأيقونة أبيض
+                            label: const Text(
+                              "تأكيد",
+                              style: TextStyle(fontSize: 14, color: Colors.white), // ✅ لون النص أبيض
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+
+                ),
+              );
+            },
+          );
+        },
+      );
+
+      if (result != null) {
+        onProgramSelected(result);
+      }
+    },
+    child: AbsorbPointer(
+      child: TextFormField(
+        controller: controller,
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'يرجى اختيار اسم البرنامج';
+          }
+          return null;
+        },
+        style: const TextStyle(
+          color: Colors.grey,
+          fontSize: 14,
+        ),
+        decoration: InputDecoration(
+          labelText: 'اسم البرنامج',
+          labelStyle: GoogleFonts.cairo(fontSize: 13),
+          prefixIcon: const Icon(Icons.school_outlined, color: Colors.grey),
+          suffixIcon: const Icon(Icons.arrow_drop_down, color: Colors.grey),
+          filled: true,
+          fillColor: ConstColors.darkWhite,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: Colors.grey.shade400),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: Colors.grey.shade400),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+

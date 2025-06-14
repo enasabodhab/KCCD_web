@@ -39,6 +39,8 @@ dependencies:
   responsive_framework:
   flutter_animate:
   font_awesome_flutter:
+  flutter_staggered_animations: ^1.1.1
+
 
 dev_dependencies:
   flutter_test:

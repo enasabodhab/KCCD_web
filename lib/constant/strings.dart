@@ -129,6 +129,7 @@ class ConstStrings {
    static const String Providing_library_and_reading_services_for_all_groups='توفير خدمات المكتبة والقراءة لكافة الفئات';
    static const String Please_enter_the_administrator_s_name_email_address_and_password='من فضلك قم بإدخال الاسم والايميل وكلمة المرور للمدير';
    static const String AllPrograms = 'برامج الجمعية';
+   static const String AllAdmins = 'إدارة مديري البرامج';
 
 
 
