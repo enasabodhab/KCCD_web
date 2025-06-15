@@ -9,6 +9,7 @@ import '../../component/components.dart';
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import 'SponsorshipAdminChecklistScreen.dart';
 import 'SponsorshipAdminClothingAndShoseDistributionsScreen.dart';
 import 'SponsorshipAdminFamiliesScreen.dart';
 import 'SponsorshipAdminGuaranteeRequestsScreen.dart';
@@ -30,8 +31,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     SponsorshipAdminFamiliesScreen(),
     SponsorshipAdminPrioritiesScreen(),
     SponsorshipAdminSOS_Screen(),
-    Center(child: Text('التقارير')),
-    Center(child: Text('المستخدمين')),
+    SponsorshipAdminChecklistScreen(),
     SponsorshipAdminGuaranteeRequestsScreen(),
     SponsorshipAdminClothingAndShoseDistributionsScreen(),
     SponsorshipAdminStationeryDistributionsScreen(),
@@ -120,38 +120,27 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                         buildMenuItem(
                           title:  ConstStrings.waitingList,
                           selectedIndex: selectedIndex,
-                          index: 1,
-                          icon:Icons.bar_chart ,
+                          index: 3,
+                          icon:Icons.list_alt ,
                           onToggle: () {
                             setState(() {
-                              selectedIndex = 1;
+                              selectedIndex = 3;
                             });
                           },
                       ),
                         buildMenuItem(
                             title: ConstStrings.guaranteeRequests,
                             selectedIndex: selectedIndex,
-                            index: 5,
+                            index: 4,
                             icon:Icons.insert_drive_file ,
                             onToggle: () {
                               setState(() {
-                                selectedIndex = 5;
+                                selectedIndex = 4;
                               });
                             },
                             // ConstStrings.guaranteeRequests, 2, Icons.people
                         ),
-                        buildMenuItem(
-                            title:  ConstStrings.submitSponsorshipRequest,
-                            selectedIndex: selectedIndex,
-                            index: 3,
-                            icon:Icons.settings ,
-                            onToggle: () {
-                              setState(() {
-                                selectedIndex = 3;
-                              });
-                            },
-                            // ConstStrings.submitSponsorshipRequest, 3, Icons.settings
-                        ),
+
                         buildSidebarExpandableMenu(
                           title: ConstStrings.In_kindDonations,
                           icon: Icons.volunteer_activism_sharp,
@@ -169,7 +158,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                               'icon': Icons.checkroom,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 6;
+                                  selectedIndex = 5;
                                 });
                               },
                             },
@@ -178,7 +167,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                               'icon': Icons.menu_book,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 7;
+                                  selectedIndex = 6;
 
                                 });
                               },

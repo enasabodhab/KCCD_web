@@ -432,6 +432,7 @@ void showCustomDialog({
   required VoidCallback secondaryButtonAction,
 }) {
   final screenWidth = MediaQuery.of(context).size.width;
+  final formKey = GlobalKey<FormState>();
 
   showDialog(
     context: context,
@@ -447,57 +448,61 @@ void showCustomDialog({
             padding: const EdgeInsets.all(20),
             child: StatefulBuilder(
               builder: (context, setStateDialog) {
-                return Column(
-                  children: [
-                    // ✅ العنوان
-                    Column(
-                      children: [
-                        Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: ConstColors.darkBlue,
+                return Form(
+                  key: formKey,
+
+                  child: Column(
+                    children: [
+                      // ✅ العنوان
+                      Column(
+                        children: [
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: ConstColors.darkBlue,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Container(height: 2, color: ConstColors.darkBlue),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-
-                    // ✅ المحتوى
-                    Expanded(
-                      child: ListView(
-                        children: contentBuilder(setStateDialog),
+                          const SizedBox(height: 4),
+                          Container(height: 2, color: ConstColors.darkBlue),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 20),
 
-                    const SizedBox(height: 20),
+                      // ✅ المحتوى
+                      Expanded(
+                        child: ListView(
+                          children: contentBuilder(setStateDialog),
+                        ),
+                      ),
 
-                    // ✅ الأزرار
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        customButton(
-                          textColor: Colors.white,
-                          iconColor: Colors.white,
-                          text: secondaryButtonText,
-                          color: ConstColors.orange,
-                          onPressed: secondaryButtonAction,
-                          icon: secondaryButtonIcon,
-                        ),
-                        customButton(
-                          textColor: Colors.white,
-                          iconColor: Colors.white,
-                          text: primaryButtonText,
-                          color: ConstColors.orange,
-                          onPressed: primaryButtonAction,
-                          icon: primaryButtonIcon,
-                        ),
-                      ],
-                    ),
-                  ],
+                      const SizedBox(height: 20),
+
+                      // ✅ الأزرار
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          customButton(
+                            textColor: Colors.white,
+                            iconColor: Colors.white,
+                            text: secondaryButtonText,
+                            color: ConstColors.orange,
+                            onPressed: secondaryButtonAction,
+                            icon: secondaryButtonIcon,
+                          ),
+                          customButton(
+                            textColor: Colors.white,
+                            iconColor: Colors.white,
+                            text: primaryButtonText,
+                            color: ConstColors.orange,
+                            onPressed: primaryButtonAction,
+                            icon: primaryButtonIcon,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
@@ -937,3 +942,85 @@ Widget yesNoSelector({
     ],
   );
 }
+Widget yesNoSelectorFormField({
+  required String label,
+  required String? selectedValue,
+  required Function(String) onChanged,
+  String? Function(String?)? validator,
+}) {
+  return FormField<String>(
+    validator: validator,
+    initialValue: selectedValue,
+    builder: (state) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.black87,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: ["نعم", "لا"].map((option) {
+              final isSelected = selectedValue == option;
+              return GestureDetector(
+                onTap: () {
+                  onChanged(option);
+                  state.didChange(option);
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(left: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: isSelected ? ConstColors.darkBlue : Colors.white,
+                    border: Border.all(color: ConstColors.darkBlue),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        option,
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: isSelected ? Colors.white : ConstColors.darkBlue,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      if (isSelected) ...[
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.check,
+                          size: 20,
+                          color: Colors.white,
+                          weight: 700, // إظهار الأيقونة بشكل "أثخن"
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          if (state.hasError)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                state.errorText!,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Colors.red,
+                ),
+              ),
+            ),
+          const SizedBox(height: 20),
+        ],
+      );
+    },
+  );
+}
+

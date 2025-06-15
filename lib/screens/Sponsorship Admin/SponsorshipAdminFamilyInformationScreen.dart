@@ -137,19 +137,7 @@ class SponsorshipAdminFamilyInformationScreen extends StatelessWidget {
 
                         'other': '100.000 ل.س',
                       },
-                      {
-                        'name': 'احمد احمد',
-                        'Gender': 'احمد العبد الله',
 
-                        'age': '10',
-                        'grade': 'الخامس الاعدادي',
-                        'type': 'داخلية',
-                        'clothes': '100.000 ل.س',
-                        'stationery': '100.000 ل.س',
-                        'training': '100.000 ل.س',
-
-                        'other': '100.000 ل.س',
-                      },
                     ],
                     rowBuilder: (child) => [
                       cellForChildrenTable(child['name']!),
@@ -180,70 +168,60 @@ class SponsorshipAdminFamilyInformationScreen extends StatelessWidget {
                 iconColor:  Colors.white,
                 color: ConstColors.orange,
                 onPressed: () {
-                  Navigat_To(context, EditFamilyScreen());
+                  // Navigat_To(context,
+                  //     SponsorshipAdminEditFamilyInformationScreen()
+                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => SponsorshipAdminEditFamilyInformationScreen(
+                        familyData: {
+                          ConstStrings.MotherName: "أم محمد",
+                          ConstStrings.MaritalStatus: "أرملة",
+                          ConstStrings.NationalIDforMother: "123456789",
+                          ConstStrings.FatherName: "محمد أحمد",
+                          ConstStrings.Provider: "الابن الأكبر",
+                          // ConstStrings.MotherName,
+                          // ConstStrings.MaritalStatus,
+                          // ConstStrings.healthStatuOfMother,
+                          // ConstStrings.NationalIDforMother,
+                          // ConstStrings.FatherName,
+                          // ConstStrings.healthStatuOfFather,
+                          // ConstStrings.NationalIDforFather,
+                          // ConstStrings.Provider,
+                          // ConstStrings.Kinship,
+                          // ConstStrings.Guardian,
+                          // ConstStrings.landlinePhoneNumber,
+                          // ConstStrings.mobileNumberOfGuardian,
+                          // ConstStrings.PlaceOfResidence,
+                          // ConstStrings.sector,
+                          // ConstStrings.HousingStatus,
+                          // ConstStrings.NatureHfHousing,
+                        },
+                        childrenData: [
+                          [
+                            "أحمد", "ذكر", "10", "الصف الرابع", "كفالة يتيم", "نعم", "نعم", "لا", "دورة حاسوب"
+                          ],
+                          [
+                            "أحمد", "ذكر", "10", "الصف الرابع", "كفالة يتيم", "نعم", "نعم", "لا", "دورة حاسوب"
+                          ],  [
+                            "أحمد", "ذكر", "10", "الصف الرابع", "كفالة يتيم", "نعم", "نعم", "لا", "دورة حاسوب"
+                          ],
+                          [
+                            "أحمد", "ذكر", "10", "الصف الرابع", "كفالة يتيم", "نعم", "نعم", "لا", "دورة حاسوب"
+                          ],
+                          // طفل ثاني (إن وجد)
+                        ],
+                      ),
+                    ),
+                  );
+
                 },
                 text:ConstStrings.edit ,
                 icon: Icons.edit,
               ),
 
             )          ],
-        ),
-      ),
-    );
-  }
-  void showEditFamilyDialog(BuildContext context) {
-    final motherController = TextEditingController(text: "نسرين محمد");
-    final maritalStatusController = TextEditingController(text: "مطلقة");
-    final fatherController = TextEditingController(text: "محمد العبد الله");
-    final healthController = TextEditingController(text: "مريض");
-    final providerController = TextEditingController(text: "ربيع");
-    final kinshipController = TextEditingController(text: "عم");
-
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text("تعديل بيانات العائلة"),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildEditableRow("اسم الأم", motherController),
-                _buildEditableRow("الحالة الاجتماعية", maritalStatusController),
-                _buildEditableRow("اسم الأب", fatherController),
-                _buildEditableRow("الحالة الصحية", healthController),
-                _buildEditableRow("المعيل", providerController),
-                _buildEditableRow("صلة القرابة", kinshipController),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text("إلغاء"),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                // هون فيك تحفظ البيانات أو تطبعها مؤقتًا
-                print(motherController.text);
-                Navigator.pop(context);
-              },
-              child: Text("حفظ"),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildEditableRow(String label, TextEditingController controller) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: TextFormField(
-        controller: controller,
-        decoration: InputDecoration(
-          labelText: label,
-          border: OutlineInputBorder(),
         ),
       ),
     );

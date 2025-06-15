@@ -121,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Flexible(
                       child: ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: 500),
-                        child: _buildLoginForm(),
+                        child: my_buildLoginForm(),
                       ),
                     ),
                   ],
@@ -152,7 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: 40),
                     ConstrainedBox(
                       constraints: BoxConstraints(maxWidth: 400),
-                      child: _buildLoginForm(),
+                      child: my_buildLoginForm(),
                     ),
                   ],
                 ),
@@ -175,7 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget _buildLoginForm() {
+  Widget my_buildLoginForm() {
     return Card(
       elevation: 8,
       shape: RoundedRectangleBorder(
