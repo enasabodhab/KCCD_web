@@ -8,6 +8,16 @@ import 'SuperAdminAddAdmin3.dart';
 import 'SuperAdminHomeScreen.dart';
 
 class AddAdmin5 extends StatefulWidget {
+  final VoidCallback onFinish;
+  final VoidCallback onBack;
+  final VoidCallback onCancel;
+  const AddAdmin5({
+    Key? key,
+    required this.onFinish,
+    required this.onBack,
+    required this.onCancel,
+  }) : super(key: key);
+
   @override
   State<AddAdmin5> createState() => _AddAdmin5State();
 }
@@ -20,6 +30,7 @@ class _AddAdmin5State extends State<AddAdmin5> {
   late TextEditingController passwordController;
 
   bool _isPasswordVisible = false;
+  bool isPasswordVisible = false;
 
   @override
   void initState() {
@@ -44,46 +55,46 @@ class _AddAdmin5State extends State<AddAdmin5> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isWideScreen = screenWidth >= 800;
 
-    return Scaffold(
-      backgroundColor: ConstColors.gray,
-      body: Center(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 1800),
-          decoration: BoxDecoration(
-            color: ConstColors.white,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.shade300,
-                offset: const Offset(0, 4),
-                blurRadius: 12,
-              ),
-            ],
-          ),
-          child: isWideScreen
-              ? Row(
-            textDirection: TextDirection.rtl,
-            children: [
-              Expanded(
-                  flex: 2,
-                  child: buildStepsSection(backgroundColor: Colors.green)),
-              Expanded(flex: 3, child: buildFormSection()),
-            ],
-          )
-              : SingleChildScrollView(
-            child: Directionality(
+    return
+       Material(
+         child: Center(
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 1800),
+            decoration: BoxDecoration(
+              color: ConstColors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.shade300,
+                  offset: const Offset(0, 4),
+                  blurRadius: 12,
+                ),
+              ],
+            ),
+            child: isWideScreen
+                ? Row(
               textDirection: TextDirection.rtl,
-              child: Column(
-                children: [
-                  buildStepsSection(backgroundColor: Colors.green),
-                  buildFormSection(),
-                ],
+              children: [
+                Expanded(
+                    flex: 2,
+                    child: buildStepsSection(backgroundColor: Colors.green)),
+                Expanded(flex: 3, child: buildFormSection()),
+              ],
+            )
+                : SingleChildScrollView(
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: Column(
+                  children: [
+                    buildStepsSection(backgroundColor: Colors.green),
+                    buildFormSection(),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ),
-    );
+               ),
+       );
   }
 
   Widget buildFormSection() {
@@ -91,159 +102,84 @@ class _AddAdmin5State extends State<AddAdmin5> {
       textDirection: TextDirection.rtl,
       child: Padding(
         padding: const EdgeInsets.only(left: 200, right: 60, top: 120),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text( ConstStrings.Library_Program,
-                  style: GoogleFonts.cairo(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      color: ConstColors.darkBlue)),
-              const SizedBox(height: 6),
-              Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
-                  style: GoogleFonts.cairo(color: Colors.grey[600])),
-              const SizedBox(height: 40),
+        child: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(ConstStrings.SponsorshipProgram,
+                    style: GoogleFonts.cairo(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: ConstColors.darkBlue)),
+                const SizedBox(height: 6),
+                Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
+                    style: GoogleFonts.cairo(color: Colors.grey[600])),
+                const SizedBox(height: 40),
 
-              buildTextFormField(
-                controller: nameController,
-                label:ConstStrings.fullname ,
-                keyboardType: TextInputType.name,
-              ),
-              const SizedBox(height: 20),
-              buildTextFormField(
-                controller: emailController,
-                label: ConstStrings.enterYourEmail,
-                keyboardType: TextInputType.emailAddress,
-              ),
-              const SizedBox(height: 20),
-              buildTextFormField(
-                controller: passwordController,
-                label: ConstStrings.enterYourPassword,
-                obscureText: true,
-              ),
-              const SizedBox(height: 30),
+                buildTextFormField(
+                  controller: nameController,
+                  label: ConstStrings.fullname,
+                  keyboardType: TextInputType.name,
+                ),
+                const SizedBox(height: 20),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      showTopLeftSnackbar(context, "تم تعيين الذين قمت باختيارهم بنجاح");
-                      Future.delayed(const Duration(seconds: 2), () {
-                        Navigator.of(context).pushReplacement(
-                          MaterialPageRoute(builder: (context) => Superadminhomescreen()),
-                        );
-                      });
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey,
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                buildTextFormField(
+                  controller: emailController,
+                  label: ConstStrings.enterYourEmail,
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                const SizedBox(height: 20),
+
+                buildTextFormField(
+                  controller: passwordController,
+                  label: ConstStrings.enterYourPassword,
+                  obscureText: true,
+                  isPasswordVisible: isPasswordVisible,
+                  onTogglePasswordVisibility: () {
+                    setState(() {
+                      isPasswordVisible = !isPasswordVisible;
+                    });
+                  },
+                ),
+                const SizedBox(height: 30),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+
+                    ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                         // زر حفظ
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: ConstColors.orange,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 30, vertical: 15),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
+                      child: const Text('تم',
+                          style: TextStyle(color: Colors.white)),
                     ),
-                    child: const Text('تخطي', style: TextStyle(color: Colors.white)),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        showTopLeftSnackbar(context, "تم تعيين الذين قمت باختيارهم بنجاح");
-                        Future.delayed(const Duration(seconds: 2), () {
-                          Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(builder: (context) => Superadminhomescreen()),
-                          );
-                        });
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: ConstColors.orange,
-                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    child: const Text('التالي', style: TextStyle(color: Colors.white)),
-                  ),
-                ],
-              ),
+                  ],
+                ),
 
-              const SizedBox(height: 20),
-            ],
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
+
         ),
       ),
     );
   }
 
-  Widget buildTextFormField({
-    required TextEditingController controller,
-    required String label,
-    TextInputType? keyboardType,
-    bool obscureText = false,
-  }) {
-    IconData? prefixIcon;
-    if (label == 'البريد الإلكتروني') {
-      prefixIcon = Icons.email_outlined;
-    } else if (label == 'كلمة المرور') {
-      prefixIcon = Icons.lock_outline;
-    } else if (label == 'الاسم الكامل') {
-      prefixIcon = Icons.person_outline;
-    }
 
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      obscureText: label == 'كلمة المرور' ? !_isPasswordVisible : obscureText,
-      style: const TextStyle(
-        color: Colors.grey,
-        fontSize: 14,
-      ),
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'الرجاء إدخال $label';
-        }
-        if (label == 'البريد الإلكتروني' &&
-            !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-          return 'الرجاء إدخال بريد إلكتروني صحيح';
-        }
-        return null;
-      },
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: GoogleFonts.cairo(fontSize: 13),
-        prefixIcon:
-        prefixIcon != null ? Icon(prefixIcon, color: Colors.grey) : null,
-        suffixIcon: label == 'كلمة المرور'
-            ? IconButton(
-          icon: Icon(
-            _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
-            color: Colors.grey,
-          ),
-          onPressed: () {
-            setState(() {
-              _isPasswordVisible = !_isPasswordVisible;
-            });
-          },
-        )
-            : null,
-        filled: true,
-        fillColor: ConstColors.darkWhite,
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey.shade400),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey.shade400),
-        ),
-      ),
-    );
   }
 
   Widget buildStepsSection({required Color backgroundColor}) {
@@ -335,4 +271,4 @@ class _AddAdmin5State extends State<AddAdmin5> {
       ],
     );
   }
-}
+

@@ -132,7 +132,7 @@ Widget buildCustomDropdown({
 }
 
 Widget customButton({
-  required String text,
+   String? text,
   required Color color,
   required Color textColor,
   required Color iconColor,
@@ -169,7 +169,7 @@ Widget customButton({
     ),
     onPressed: onPressed,
     icon:  Icon(icon, color: iconColor),
-    label:  Center(child: Text(text, style: TextStyle(color:textColor,
+    label:  Center(child: Text(text!, style: TextStyle(color:textColor,
     fontWeight: FontWeight.bold))),
   );
 }

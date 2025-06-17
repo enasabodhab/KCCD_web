@@ -51,16 +51,22 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
               color: ConstColors.darkBlue,//Colors.blueGrey[800],
               child: Column(
                 children: [
-                  IconButton(
-                    icon: Icon(
-                      isSidebarExpanded ? Icons.arrow_back_ios : Icons.arrow_forward_ios,
-                      color: Colors.white,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16.0),
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                        icon: Icon(
+                          isSidebarExpanded ? Icons.arrow_back_ios : Icons.arrow_forward_ios,
+                          color: Colors.white,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            isSidebarExpanded = !isSidebarExpanded;
+                          });
+                        },
+                      ),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        isSidebarExpanded = !isSidebarExpanded;
-                      });
-                    },
                   ),
                   Expanded(
                     child: ListView(
