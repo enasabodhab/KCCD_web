@@ -40,6 +40,10 @@ dependencies:
   flutter_animate:
   font_awesome_flutter:
   flutter_staggered_animations: ^1.1.1
+  dio:
+  flutter_bloc:
+  shared_preferences:
+  conditional_builder_null_safety:
 
 
 dev_dependencies:
