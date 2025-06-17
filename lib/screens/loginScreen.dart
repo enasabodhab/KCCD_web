@@ -28,7 +28,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isWideScreen = screenWidth >= 800;
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(
