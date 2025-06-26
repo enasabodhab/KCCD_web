@@ -39,8 +39,12 @@ dependencies:
   responsive_framework:
   flutter_animate:
   font_awesome_flutter:
-  flutter_staggered_animations: ^1.1.1
-
+  flutter_staggered_animations:
+  dio:
+  flutter_bloc:
+  shared_preferences:
+  conditional_builder_null_safety:
+  flutter_datetime_picker_plus:
 
 dev_dependencies:
   flutter_test:

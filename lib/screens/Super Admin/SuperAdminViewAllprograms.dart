@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../constant/colors.dart';
+import 'ProgramDetailsScreen.dart';
 
 class SuperadminviewallProgram extends StatefulWidget {
   const SuperadminviewallProgram({Key? key}) : super(key: key);
@@ -115,7 +116,15 @@ class ProgramCard extends StatelessWidget {
       color: Colors.white,
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: () {},
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ProgramDetailsScreen(program: program),
+            ),
+          );
+        },
+
         splashColor: program.color.withOpacity(0.1),
         highlightColor: program.color.withOpacity(0.05),
         child: Padding(
