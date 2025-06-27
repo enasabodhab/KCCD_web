@@ -9,6 +9,7 @@ import '../../component/components.dart';
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import 'VolunteerAdminRequestsScreen.dart';
 import 'VolunteerAdminViewAllVolunteerScreen.dart';
 
 
@@ -26,8 +27,9 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
 
   final List<Widget> screens = [
     VolunteerAdminViewAllVolunteerScreen(),
-
+    VolunteerAdminRequestsScreen(), // ✅ هذه هي شاشة طلبات التطوع
   ];
+
 
   @override
   Widget build(BuildContext context) {
@@ -43,37 +45,54 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
               color: ConstColors.darkBlue,//Colors.blueGrey[800],
               child: Column(
                 children: [
-                  IconButton(
-                    icon: Icon(
-                      isSidebarExpanded ? Icons.arrow_back_ios : Icons.arrow_forward_ios,
-                      color: Colors.white,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16.0),
+                    child: Align(
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                        icon: Icon(
+                          isSidebarExpanded
+                              ? Icons.arrow_back_ios
+                              : Icons.arrow_forward_ios,
+                          color: Colors.white,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            isSidebarExpanded = !isSidebarExpanded;
+                          });
+                        },
+                      ),
                     ),
-                    onPressed: () {
-                      setState(() {
-                        isSidebarExpanded = !isSidebarExpanded;
-                      });
-                    },
                   ),
                   Expanded(
                     child: ListView(
                       children: [
-
-
                         buildMenuItem(
-                          title:  "المتطوعين",
+                          title: "المتطوعين",
                           selectedIndex: selectedIndex,
                           index: 0,
-                          icon:Icons.people_alt ,
+                          icon: Icons.people_alt,
                           onToggle: () {
                             setState(() {
                               selectedIndex = 0;
                             });
                           },
                         ),
-
+                        buildMenuItem(
+                          title: "طلبات التطوع",
+                          selectedIndex: selectedIndex,
+                          index: 1,
+                          icon: Icons.assignment_turned_in_outlined,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 1;
+                            });
+                          },
+                        ),
                       ],
                     ),
                   ),
+
                 ],
               ).animate().slideX(begin: -1, duration: 600.ms),
             ),

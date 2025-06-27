@@ -39,6 +39,11 @@ class _VolunteerAdminViewAllVolunteerScreenState extends State<VolunteerAdminVie
   String? selectedFamilySize ;
   String? selectedFilter;
 
+  @override
+  void initState() {
+    super.initState();
+    selectedFilter = ConstStrings.Everyone; // تعيين التاب الافتراضي إلى "الكل"
+  }
 
   // bool isSelected(String filter) => selectedFilters.contains(filter);
 
@@ -415,11 +420,7 @@ class _VolunteerAdminViewAllVolunteerScreenState extends State<VolunteerAdminVie
 
             };
           },
-          icon: Icon(
-            Icons.add,
-            size: 30,
-            color:ConstColors.darkBlue,
-          ),
+
           itemBuilder: (BuildContext context) => [
             PopupMenuItem(
               value: ConstStrings.Summer_outfit,
