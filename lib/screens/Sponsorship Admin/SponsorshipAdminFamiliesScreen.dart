@@ -497,7 +497,7 @@ return  Expanded(
             child: TextButton(
               onPressed: () {
                 Navigat_To(context,SponsorshipAdminFamilyInformationScreen());
-                // Navigat_To(context,ChildDetailsScreen());
+                // Navigat_To(context,SponsorshipAdminChildInformationScreen());
 
               },
               child: Text(ConstStrings.Details,

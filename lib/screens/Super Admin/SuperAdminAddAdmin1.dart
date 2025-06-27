@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/constant/colors.dart';
 
+import '../../bloc/AddAdmin cubit/AddAdmin_cubit.dart';
+import '../../bloc/AddAdmin cubit/AddAdmin_state.dart';
 import '../../component/components.dart';
 import '../../constant/strings.dart';
 import 'SuperAdminAddAdmin1.dart';
 import 'SuperAdminAddAdmin2.dart';
 import 'SuperAdminAddAdmin3.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddAdmin1 extends StatefulWidget {
   final VoidCallback onNext;
@@ -97,98 +100,153 @@ class _AddAdmin1State extends State<AddAdmin1> {
   }
 
   Widget buildFormSection() {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Padding(
-        padding: const EdgeInsets.only(left: 200, right: 60, top: 120),
-        child: SingleChildScrollView(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(ConstStrings.SponsorshipProgram,
-                    style: GoogleFonts.cairo(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: ConstColors.darkBlue)),
-                const SizedBox(height: 6),
-                Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
-                    style: GoogleFonts.cairo(color: Colors.grey[600])),
-                const SizedBox(height: 40),
+    return BlocProvider(
+      create: (context) => AddAdminCubit(),
 
-                buildTextFormField(
-                  controller: nameController,
-                  label: ConstStrings.fullname,
-                  keyboardType: TextInputType.name,
-                ),
-                const SizedBox(height: 20),
+      child: BlocConsumer<AddAdminCubit,AddAdminState>(
+        listener:(context, state)  {
+          if(state is AddAdminSuccessState){
+            widget.onNext(); // زر حفظ
 
-                buildTextFormField(
-                  controller: emailController,
-                  label: ConstStrings.enterYourEmail,
-                  keyboardType: TextInputType.emailAddress,
-                ),
-                const SizedBox(height: 20),
+            final model = AddAdminCubit.get(context).addAdminModel;
+            if (model != null) {
+              showTopLeftSnackbar(context, model.message);
+              print(model.message);
+            }
 
-                buildTextFormField(
-                  controller: passwordController,
-                  label: ConstStrings.enterYourPassword,
-                  obscureText: true,
-                  isPasswordVisible: isPasswordVisible,
-                  onTogglePasswordVisibility: () {
-                    setState(() {
-                      isPasswordVisible = !isPasswordVisible;
-                    });
-                  },
-                ),
-                const SizedBox(height: 30),
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        widget.onNext(); // زر تجاهل
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.grey,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+
+          }
+          else if (state is AddAdminErrorState){
+            print('error');
+
+            print('error');
+            print('error: ${state.error}');
+            //
+            // final model = AddAdminCubit.get(context).addAdminModel;
+            // if (model != null) {
+            //   showTopLeftSnackbar(context, model.message);
+            //   print(model.message);
+            // }
+
+            // if (state.errorModel?.errors?.email != null) {
+            //   print('تفاصيل البريد: ${state.errorModel!.errors!.email.first}');
+            // }
+            // if (state. != null) {
+            //   print('تفاصيل البريد: ${state.errorModel!.message}');
+            //   showTopLeftSnackbar(context,
+            //       'Failed to add addmin: ${state.errorModel!.message}');
+            //
+            // }
+            showTopLeftSnackbar(context,
+                'فشل في الإضافة: ${state.error}');
+
+
+          }
+
+        },
+        builder: (context, state) {
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 200, right: 60, top: 120),
+              child: SingleChildScrollView(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(ConstStrings.SponsorshipProgram,
+                          style: GoogleFonts.cairo(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: ConstColors.darkBlue)),
+                      const SizedBox(height: 6),
+                      Text(ConstStrings.Please_enter_the_administrator_s_name_email_address_and_password,
+                          style: GoogleFonts.cairo(color: Colors.grey[600])),
+                      const SizedBox(height: 40),
+
+                      buildTextFormField(
+                        controller: nameController,
+                        label: ConstStrings.fullname,
+                        keyboardType: TextInputType.name,
                       ),
-                      child: const Text('تجاهل',
-                          style: TextStyle(color: Colors.white)),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          widget.onNext(); // زر حفظ
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ConstColors.orange,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 30, vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                      const SizedBox(height: 20),
+
+                      buildTextFormField(
+                        controller: emailController,
+                        label: ConstStrings.enterYourEmail,
+                        keyboardType: TextInputType.emailAddress,
                       ),
-                      child: const Text('حفظ',
-                          style: TextStyle(color: Colors.white)),
-                    ),
-                  ],
+                      const SizedBox(height: 20),
+
+                      buildTextFormField(
+                        controller: passwordController,
+                        label: ConstStrings.enterYourPassword,
+                        obscureText: true,
+                        isPasswordVisible: isPasswordVisible,
+                        onTogglePasswordVisibility: () {
+                          setState(() {
+                            isPasswordVisible = !isPasswordVisible;
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 30),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {
+                              widget.onNext(); // زر تجاهل
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.grey,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 15),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: const Text('تجاهل',
+                                style: TextStyle(color: Colors.white)),
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                // widget.onNext(); // زر حفظ
+                                AddAdminCubit.get(context).AddAdmin(
+                                    FullName: nameController.text,
+                                    email: emailController.text,
+                                    password: passwordController.text,
+                                    program_id: 2);
+
+                            }
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: ConstColors.orange,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 30, vertical: 15),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: const Text('حفظ',
+                                style: TextStyle(color: Colors.white)),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 20),
+                    ],
+                  ),
                 ),
 
-                const SizedBox(height: 20),
-              ],
+
+              ),
             ),
-          ),
-
-
-        ),
+          );
+        },
       ),
     );
   }

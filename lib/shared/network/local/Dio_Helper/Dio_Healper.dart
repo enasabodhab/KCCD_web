@@ -8,6 +8,8 @@ class DioHelper {
     dio = Dio(BaseOptions(
       baseUrl: BaseUrl ,
       receiveDataWhenStatusError: true,
+      connectTimeout: const Duration(seconds: 50),
+      receiveTimeout: const Duration(seconds: 30),
     ));
   }
 
@@ -36,7 +38,7 @@ class DioHelper {
     dio!.options.headers = {
       'Authorization': ' Bearer ${token}',
       // 'Content-Type': 'application/json',
-      'Content-Type': data is FormData ? 'multipart/form-data' : 'application/json', // Set correct content type
+      'Content-Type': data is FormData ? 'multipart/form-data' : 'application/json',
 
       'lang': lang,
 

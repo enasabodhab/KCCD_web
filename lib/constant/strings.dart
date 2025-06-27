@@ -80,7 +80,9 @@ class ConstStrings {
   static const String FatherName = 'اسم الأب';
   static const String MaritalStatus = 'الحالة الاجتماعية للأم';
 
-  static const String Kinship = 'صلة القرابة مع الأطفال';
+  static const String ProviderKinship = 'صلة القرابة مع الأطفال';
+  static const String GuardianKinship = 'صلة القرابة مع الأطفال';
+
   static const String  healthStatuOfFather = 'الحالة الصحية للأب';
   static const String ContactAndHousingInformation = 'معلومات التواصل والسكن';
   static const String  PlaceOfResidence = 'مكان السكن';
@@ -231,7 +233,21 @@ class ConstStrings {
   static const String NameOfGuardian = 'اسم الوصي';
   static const String ContactInformation = 'معلومات التواصل ';
   static const String HousingInformation = 'معلومات السكن';
+  static const String ProviderAndGuardianInformation = 'معلومات المعيل و الوصي';
+  static const String VolunteerTasks = 'مهام المتطوعين';
+  static const String volunteers = 'المتطوعين';
+  static const String PersonalInformation = 'المعلومات الشخصية';
+  static const String QualificationsAndExperience = 'المؤهلات والخبرات ';
+  static const String Tasks = 'المهام';
+  static const String EducationalQualifications = 'المؤهلات الدراسية';
+  static const String Experiences = 'الخبرات';
+  static const String Skills = 'المهارات';
+  static const String TaskNumber = 'رقم المهمة';
+  static const String TaskDescription = 'وصف المهمة ';
+  static const String TaskStatus = 'حالة المهمة';
 
 
 
 }
+
+

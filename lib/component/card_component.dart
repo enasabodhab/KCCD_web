@@ -125,7 +125,9 @@ Widget buildCardInformation(String title, List<Widget> children) {
     child: Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+
           if (title.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(

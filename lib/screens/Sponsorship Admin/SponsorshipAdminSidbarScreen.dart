@@ -14,6 +14,8 @@ import 'SponsorshipAdminClothingAndShoseDistributionsScreen.dart';
 import 'SponsorshipAdminFamiliesScreen.dart';
 import 'SponsorshipAdminGuaranteeRequestsScreen.dart';
 import 'SponsorshipAdminStationeryDistributionsScreen.dart';
+import 'SponsorshipAdminTasksVolunteerScreen.dart';
+import 'SponsorshipAdminViewVolunteerScreen.dart';
 
 class SponsorshipAdminSidebarScreen extends StatefulWidget {
   @override
@@ -35,6 +37,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     SponsorshipAdminGuaranteeRequestsScreen(),
     SponsorshipAdminClothingAndShoseDistributionsScreen(),
     SponsorshipAdminStationeryDistributionsScreen(),
+    SponsorshipAdminViewVolunteerScreen(),
+    SponsorshipAdminTasksVolunteerScreen(),
   ];
 
   @override
@@ -174,6 +178,30 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             },
 
                           ],
+                        ),
+                        buildMenuItem(
+                          title: ConstStrings.volunteers,
+                          selectedIndex: selectedIndex,
+                          index: 7,
+                          icon:Icons.people_alt ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 7;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
+                        ),
+                        buildMenuItem(
+                          title: ConstStrings.VolunteerTasks,
+                          selectedIndex: selectedIndex,
+                          index: 8,
+                          icon:Icons.task_outlined ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 8;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
                         ),
                       ],
                     ),

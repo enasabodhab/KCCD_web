@@ -192,6 +192,8 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocConsumer<LoginCubit,LoginState>(
       listener: (context, state)  {
         if (state is LoginSuccessState){
+          showTopLeftSnackbar(context, state.loginModel.message);
+
           print(state.loginModel.message);
           saveThing.token=state.loginModel.token;
 
@@ -206,13 +208,14 @@ class _LoginScreenState extends State<LoginScreen> {
           }
 
         }else  if (state is LoginErrorState){
-          print('error');
-          print('error');
-          print('error');
-          print('error');
+          print("Error message :"+state.error);
+          // print('error');
+          // print('error');
+          // print('error');
           // print(state.loginModel.message);
           // print(state.loginModel.message);
           // print(state.loginModel.message);
+          showTopLeftSnackbar(context,state.error);
 
 
         }

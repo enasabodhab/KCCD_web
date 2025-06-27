@@ -6,6 +6,7 @@ import '../../component/button_component.dart';
 import '../../component/card_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
+import 'SponsorshipAdminEditFamilyInformationForChecklistScreen.dart';
 
 class SponsorshipAdminFamilyInformationForChecklistScreen extends StatelessWidget {
   const SponsorshipAdminFamilyInformationForChecklistScreen({super.key});
@@ -46,69 +47,64 @@ class SponsorshipAdminFamilyInformationForChecklistScreen extends StatelessWidge
                     rowSpacing: 16,
                     columnSpacing: 16,
                     children: [
-                      // ResponsiveRowColumnItem(
-                      //   rowFlex: 1,
-                      //   child: buildCardInformation(ConstStrings.FamilyInformation, [
-                      //     infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
-                      //         Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
-                      //     infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
-                      //         Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
-                      //     infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
-                      //         Icons.people, ConstStrings.Kinship+" :", "عم",context),
-                      //
-                      //
-                      //   ]),
-                      // ),
-                      // ResponsiveRowColumnItem(
-                      //   rowFlex: 1,
-                      //   child: buildCardInformation(ConstStrings.ContactAndHousingInformation, [
-                      //     infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "محمد",
-                      //         Icons.call,ConstStrings.ContactNumber+ " :", "098898989",context),
-                      //     infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
-                      //         Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "اجار",context),
-                      //     infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
-                      //         null, "", "",context),
-                      //
-                      //
-                      //   ]),
-                      // ),
                       ResponsiveRowColumnItem(
                         rowFlex: 1,
-                        child: buildCardInformation(ConstStrings.FamilyInformation, [
-                          infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "نسرين محمد",
-                              Icons.people_alt_outlined,ConstStrings.MaritalStatus+ " :", "مطلقة",context),
-                          infoRowDouble(Icons.person, ConstStrings.healthStatuOfMother+" :", "نسرين محمد",
-                              Icons.people_alt_outlined,ConstStrings.NationalIDforMother+ " :", "234567456789",context),
-                          infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
-                              Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "مريض",context),
-                          infoRowDouble(Icons.person, ConstStrings.NationalIDforFather+" :", "23456789",
-                              null," ", " ",context),
-                          infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "ربيع",
-                              Icons.people, ConstStrings.Kinship+" :", "عم",context),
-                          infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "نسرين محمد",
-                              Icons.people_alt_outlined,ConstStrings.Kinship+ " :", "مطلقة",context),
+                        child: Column(
+                          children: [
+                            buildCardInformation(ConstStrings.FamilyInformation, [
+                              infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "رانيا الطير",
+                                  Icons.family_restroom,ConstStrings.MaritalStatus+ " :", "أرملة",context),
+                              infoRowDouble(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother+" :", "جيدة",
+                                  Icons.numbers,ConstStrings.NationalIDforMother+ " :", "0987654321",context),
+                              infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
+                                  Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "جيدة",context),
+                              infoRowDouble(Icons.numbers, ConstStrings.NationalIDforFather+" :", "1234567890",
+                                  null," ", " ",context),
 
 
-                        ]),
+                            ]),
+                            buildCardInformation(ConstStrings.ProviderAndGuardianInformation, [
+
+                              infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "أحمد العبد الله",
+                                  Icons.people_alt_outlined, ConstStrings.ProviderKinship+" :", "عم",context),
+                              infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "أحمد العبد الله",
+                                  Icons.people_alt_outlined,ConstStrings.ProviderKinship+ " :", "عم",context),
+
+
+                            ]),
+                          ],
+                        ),
                       ),
                       ResponsiveRowColumnItem(
                         rowFlex: 1,
-                        child: buildCardInformation(ConstStrings.ContactAndHousingInformation, [
-                          SizedBox(height: 20,),
+                        child: Column(
+                          children: [
+                            buildCardInformation(ConstStrings.HousingInformation, [
+                              SizedBox(height: 20,),
 
-                          infoRowDouble(Icons.phone, ConstStrings.landlinePhoneNumber+" :", "2345678",
-                              Icons.call,ConstStrings.mobileNumberOfGuardian+ " :", "098898989",context),
-                          SizedBox(height: 60,),
-                          infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
-                              Icons.location_on,ConstStrings.sector+ " :", "1",context),
-                          infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
-                              Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "اجار",context),
-                          // infoRowDouble(Icons.location_on,ConstStrings.sector+ " :", "1",
-                          //     null, "", "",context),
-                          SizedBox(height: 100,),
+                              // infoRowDouble(Icons.phone, ConstStrings.landlinePhoneNumber+" :", "2345678",
+                              //     Icons.call,ConstStrings.mobileNumberOfGuardian+ " :", "098898989",context),
+                              // SizedBox(height: 60,),
+                              infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
+                                  Icons.location_on,ConstStrings.sector+ " :", "2",context),
+                              infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
+                                  Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "إيجار",context),
+                              // infoRowDouble(Icons.location_on,ConstStrings.sector+ " :", "1",
+                              //     null, "", "",context),
+                              SizedBox(height: 90,),
 
 
-                        ]),
+                            ]),
+                            buildCardInformation(ConstStrings.ContactInformation, [
+                              SizedBox(height: 20,),
+
+                              infoRowDouble(Icons.phone, ConstStrings.landlinePhoneNumber+" :", "12345",
+                                  Icons.call,ConstStrings.mobileNumberOfGuardian+ " :", "09876543",context),
+                              SizedBox(height: 40,),
+
+                            ]),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -128,47 +124,43 @@ class SponsorshipAdminFamilyInformationForChecklistScreen extends StatelessWidge
 
                       headerCellForChildrenTable(ConstStrings.age, Icons.badge),
                       headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
-                      // headerCellForChildrenTable(ConstStrings.Type_of_sponsorship, Icons.volunteer_activism_outlined),
 
                     ],
-                    data: [
+                      data: [
 
-                      {
-                        'name': 'احمد العبد الله',
-                        'Gender': 'احمد العبد الله',
 
-                        'age': '10',
-                        'grade': 'الخامس الاعدادي',
-                        // 'mony': '100.000 ل.س',
+                        {
+                          'name': 'أحمد',
+                          'Gender': 'ذكر',
 
-                      },
-                      {
-                        'name': 'احمد العبد الله',
-                        'Gender': 'احمد العبد الله',
+                          'age': '10',
+                          'grade': 'الصف الرابع',
 
-                        'age': '10',
-                        'grade': 'الخامس الاعدادي',
-                        // 'mony': '100.000 ل.س',
+                        },
+                        {
+                          'name': 'أحمد',
+                          'Gender': 'ذكر',
 
-                      },
-                      {
-                        'name': 'احمد العبد الله',
-                        'Gender': 'احمد العبد الله',
+                          'age': '10',
+                          'grade': 'الصف الرابع',
 
-                        'age': '10',
-                        'grade': 'الخامس الاعدادي',
-                        // 'mony': '100.000 ل.س',
+                        },
+                        {
+                          'name': 'أحمد',
+                          'Gender': 'ذكر',
 
-                      },
+                          'age': '10',
+                          'grade': 'الصف الرابع',
 
-                    ],
-                    rowBuilder: (child) => [
+                        },
+
+                      ],
+                      rowBuilder: (child) => [
                       cellForChildrenTable(child['name']!),
                       cellForChildrenTable(child['Gender']!),
 
                       cellForChildrenTable(child['age']!),
                       cellForChildrenTable(child['grade']!),
-                      // cellForChildrenTable(child['mony']!),
 
 
 
@@ -189,7 +181,9 @@ class SponsorshipAdminFamilyInformationForChecklistScreen extends StatelessWidge
                 textColor:  Colors.white,
                 iconColor:  Colors.white,
                 color: ConstColors.lightBloue,
-                onPressed: (){},
+                onPressed: (){
+
+                },
                 text:' تم التحقق من العائلة  ' ,
                 icon: Icons.check,
               ),
@@ -202,7 +196,50 @@ class SponsorshipAdminFamilyInformationForChecklistScreen extends StatelessWidge
                 textColor:  Colors.white,
                 iconColor:  Colors.white,
                 color: ConstColors.orange,
-                onPressed: (){},
+                onPressed: (){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => SponsorshipAdminEditFamilyInformationForChecklistScreen(
+                        familyData: {
+
+                          ConstStrings.MotherName: "رانيا الطير",
+                          ConstStrings.MaritalStatus: "أرملة",
+                          ConstStrings.healthStatuOfMother: "جيدة",
+                          ConstStrings.NationalIDforMother: "0987654321",
+                          ConstStrings.FatherName: "محمد العبد الله",
+                          ConstStrings.healthStatuOfFather: "جيدة",
+                          ConstStrings.NationalIDforFather: "1234567890",
+                          ConstStrings.Provider: "أحمد العبد الله",
+                          ConstStrings.ProviderKinship: "عم",
+                          ConstStrings.Guardian: "أحمد العبد الله",
+
+                          ConstStrings.GuardianKinship: "عم",
+
+                          ConstStrings.landlinePhoneNumber: "12345",
+                          ConstStrings.mobileNumberOfGuardian: "09876543",
+                          ConstStrings.PlaceOfResidence: "الكسوة - الشارع العام",
+                          ConstStrings.sector: "2",
+                          ConstStrings.HousingStatus: "جيدة",
+                          ConstStrings.NatureHfHousing:  "إيجار",
+                        },
+                        childrenData: [
+                          [
+                            "أحمد", "ذكر", "10", "الصف الرابع",
+                          ],
+                          [
+                            "أحمد", "ذكر", "10", "الصف الرابع",
+                          ],
+                          [
+                            "أحمد", "ذكر", "10", "الصف الرابع",
+                          ],
+
+                        ],
+                      ),
+                    ),
+                  );
+
+                },
                 text:"تعديل معلومات العائلة" ,
                 icon: Icons.edit,
               ),
