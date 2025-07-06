@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 
 import '../../end_point.dart';
@@ -49,6 +51,26 @@ class DioHelper {
       data: data,
     );
   }
+  // static Future<Response> postData({
+  //   required String url,
+  //   Map<String, dynamic>? qury,
+  //   dynamic data, // تدعم FormData أو Map
+  //   dynamic token,
+  //   String lang = 'en',
+  // }) async {
+  //   dio!.options.headers = {
+  //     'Authorization': 'Bearer $token',
+  //     'Content-Type': data is FormData ? 'multipart/form-data' : 'application/json',
+  //     'lang': lang,
+  //   };
+  //
+  //   return await dio!.post(
+  //     url,
+  //     queryParameters: qury,
+  //     data: data is FormData ? data : jsonEncode(data),
+  //   );
+  // }
+
 
   static Future<Response> putData(
       {required String url,

@@ -139,7 +139,7 @@ class _AddAdmin1State extends State<AddAdmin1> {
             //
             // }
             showTopLeftSnackbar(context,
-                'فشل في الإضافة: ${state.error}');
+                '${state.error}', isError: true);
 
 
           }

@@ -142,7 +142,7 @@ class _AddAdmin2State extends State<AddAdmin2> {
             //
             // }
             showTopLeftSnackbar(context,
-                'Failed to add addmin: ${state.error}');
+                ' ${state.error}', isError: true);
 
 
           }

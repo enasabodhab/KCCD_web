@@ -245,6 +245,20 @@ class ConstStrings {
   static const String TaskNumber = 'رقم المهمة';
   static const String TaskDescription = 'وصف المهمة ';
   static const String TaskStatus = 'حالة المهمة';
+  static const String TaskName = 'اسم المهمة';
+  static const String AddTask = 'إضافة مهمة';
+
+  static const String DeleteTask = 'حذف المهمة';
+   static const String volunteerName = 'اسم المتطوع';
+  static const String  volunteersParticipatingInTask = 'المتطوعين المشاركين بالمهمة';
+  static const String completedVolunteerTasks = 'المهام التطوعية المنجزة ';
+  static const String ViewDetails = 'عرض التفاصيل ...';
+  static const String program = 'البرنامج';
+  static const String PendingRequests = 'الطلبات المعلقة';
+  static const String RejectedRequests = 'الطلبات المرفوضة ';
+
+
+
 
 
 

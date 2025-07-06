@@ -2,10 +2,13 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:kccd_web/Save_thing.dart';
 import '../../bloc/AddAdmin cubit/AddAdmin_cubit.dart';
 import '../../bloc/AddAdmin cubit/AddAdmin_state.dart';
 import '../../bloc/GetAllAdmins cubit/GetAllAdmins_cubit.dart';
 import '../../bloc/GetAllAdmins cubit/GetAllAdmins_state.dart';
+import '../../bloc/UpdateAdminInformation cubit/UpdateAdminInformation_cubit.dart';
+import '../../bloc/UpdateAdminInformation cubit/UpdateAdminInformation_state.dart';
 import '../../component/button_component.dart';
 import '../../component/components.dart';
 import '../../component/dialog_component.dart';
@@ -61,7 +64,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                         child: Column(
                           children: [
                             SizedBox(
-                              width: 700,
+                              width: 800,
                               child: buildCustomTableHeader(
                                 [
                                   CustomTableCell(text: "الاسم", textColor: ConstColors.darkBlue),
@@ -76,7 +79,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                             ),
                             const SizedBox(height: 7),
                             SizedBox(
-                              width: 700,
+                              width: 800,
                               height: screenHeight * 0.74,
                               child:ConditionalBuilder(
                                 condition: state is! AllAdminsLoadingState,
@@ -89,7 +92,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                         children: [
                                           Center(
                                             child: Text(
-                                              'There are no Admins yet',
+                                              'لا يوجد مدارء لعرضهم ',
                                               style:TextStyle(fontFamily: "Cairo",
                                                 fontWeight: FontWeight.bold,
                                               color: Colors.grey),
@@ -109,18 +112,123 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                         CustomTableCell(text: manager.email?? ""),
                                         CustomTableCell(text: manager.program.ProgramName ?? ""),
                                         // CustomTableCell(text: manager['status'] ?? ""),
-                                        CustomTableCell(
-                                          child: Tooltip(
-                                            message:'تعديل معلومات المدير',
+                                        BlocProvider(
+                                          create: (context) => UpdateAdminInformationCubit(),
 
-                                            child: IconButton(
-                                              icon: const Icon(Icons.edit, color: ConstColors.darkBlue),
-                                              onPressed: () {
-                                                // عملية الحذف
-                                              },
-                                            ),
+                                          child: BlocConsumer<UpdateAdminInformationCubit,UpdateAdminInformationState>(
+                                            listener:(context, state)  {
+                                              if(state is UpdateAdminInformationSuccessState){
+                                                Navigator.of(context).pop(); // إغلاق النافذة
+                                                AllAdminsCubit.get(context).getAllAdmins();
+
+                                                final model = UpdateAdminInformationCubit.get(context).updateAdminInformationModel;
+                                                if (model != null) {
+                                                  showTopLeftSnackbar(context, model.message);
+                                                  print(model.message);
+                                                }
+
+
+
+                                              }else if (state is UpdateAdminInformationErrorState){
+                                                print('error');
+
+                                                print('error');
+                                                print('error: ${state.error}');
+                                                showTopLeftSnackbar(context,
+                                                    '${state.error}', isError: true);
+
+
+                                              }
+
+                                            },
+                                    builder:(context, state){
+                                              return  CustomTableCell(
+                                                child: Tooltip(
+                                                  message:' تعديل مدير البرنامج',
+
+                                                  child: IconButton(
+                                                    icon: const Icon(Icons.edit, color: ConstColors.darkBlue),
+                                                    onPressed: () {
+                                                      final _formKey = GlobalKey<FormState>();
+                                                      final nameController = TextEditingController(text: manager.FullName);
+                                                      final emailController = TextEditingController(text: manager.email);
+                                                      final passwordController = TextEditingController();
+
+                                                      showCustomDialog(
+                                                        context: context,
+                                                        title: "  تعديل مدير البرنامج",
+                                                        contentBuilder: (setStateDialog) {
+                                                          return [
+                                                            SingleChildScrollView(
+                                                              child: Form(
+                                                                key: _formKey,
+                                                                child: Column(
+                                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                                  children: [
+                                                                    const SizedBox(height: 6),
+                                                                    Text(
+                                                                      "يرجى إدخال البيانات الجديدة لمدير البرنامج: اسم المدير، بريده الإلكتروني، وكلمة المرور  .",
+                                                                      style: TextStyle(color: Colors.grey[600]),
+                                                                    ),
+                                                                    const SizedBox(height: 40),
+
+
+                                                                    buildTextFormField(
+                                                                      controller: nameController,
+                                                                      label: "الاسم الكامل",
+                                                                      keyboardType: TextInputType.name,
+                                                                    ),
+                                                                    const SizedBox(height: 20),
+                                                                    buildTextFormField(
+                                                                      controller: emailController,
+                                                                      label: "البريد الإلكتروني",
+                                                                      keyboardType: TextInputType.emailAddress,
+                                                                    ),
+                                                                    const SizedBox(height: 20),
+                                                                    buildTextFormField(
+                                                                      controller: passwordController,
+                                                                      label: "كلمة المرور",
+                                                                      obscureText: true,
+                                                                    ),
+                                                                    const SizedBox(height: 30),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ];
+                                                        },
+
+                                                        primaryButtonText: "حفظ",
+                                                        primaryButtonIcon: Icons.save,
+
+                                                        primaryButtonAction: () {
+                                                          saveThing.admin_Id=manager.id;
+                                                          if (_formKey.currentState!.validate()) {
+                                                            // Navigator.of(context).pop(); // إغلاق النافذة
+
+                                                            UpdateAdminInformationCubit.get(context).updateAdminInformation(
+                                                                 FullName: nameController.text,
+                                                              email: emailController.text,
+                                                              password: passwordController.text,);
+
+                                                          }
+                                                        },
+
+                                                        secondaryButtonText: "تجاهل",
+                                                        secondaryButtonIcon: Icons.cancel,
+                                                        secondaryButtonAction: () {
+                                                          Navigator.of(context).pop(); // إغلاق النافذة فقط
+                                                        },
+                                                      );
+                                                    },
+
+                                                  ),
+                                                ),
+                                                isIcon: true,
+                                              );
+                                    },
+
                                           ),
-                                          isIcon: true,
                                         ),
                                         CustomTableCell(
                                           child: Tooltip(
@@ -173,7 +281,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                             print('error');
                             print('error: ${state.error}');
                             showTopLeftSnackbar(context,
-                                'Failed to add addmin: ${state.error}');
+                                '${state.error}', isError: true);
 
 
                           }
@@ -254,6 +362,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
 
                                   primaryButtonText: "حفظ",
                                   primaryButtonIcon: Icons.save,
+
                                   primaryButtonAction: () {
                                     if (_formKey.currentState!.validate()) {
                                       // Navigator.of(context).pop(); // إغلاق النافذة

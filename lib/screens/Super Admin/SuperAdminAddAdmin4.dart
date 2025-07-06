@@ -120,24 +120,8 @@ class _AddAdmin4State extends State<AddAdmin4> {
 
             print('error');
             print('error: ${state.error}');
-            //
-            // final model = AddAdminCubit.get(context).addAdminModel;
-            // if (model != null) {
-            //   showTopLeftSnackbar(context, model.message);
-            //   print(model.message);
-            // }
-
-            // if (state.errorModel?.errors?.email != null) {
-            //   print('تفاصيل البريد: ${state.errorModel!.errors!.email.first}');
-            // }
-            // if (state. != null) {
-            //   print('تفاصيل البريد: ${state.errorModel!.message}');
-            //   showTopLeftSnackbar(context,
-            //       'Failed to add addmin: ${state.errorModel!.message}');
-            //
-            // }
             showTopLeftSnackbar(context,
-                'Failed to add addmin: ${state.error}');
+                ' ${state.error}', isError: true);
 
 
           }

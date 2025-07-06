@@ -270,3 +270,107 @@ Widget infoRow(
     ),
   );
 }
+
+Widget buildInfoCard({
+  required String title,
+  required IconData icon,
+  required List<Widget> children,
+}) {
+  return Card(
+    elevation: 4,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: ConstColors.orange),
+              const SizedBox(width: 8),
+              Expanded(  // أو Flexible بدل Expanded
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: ConstColors.darkBlue,
+                  ),
+                  overflow: TextOverflow.ellipsis,  // لمنع الانفجار لو النص طويل
+                ),
+              ),
+            ],
+          ),
+
+          const Divider(height: 20),
+          ...children,
+        ],
+      ),
+    ),
+  );
+}
+
+// Widget buildInfoRow(IconData icon, String label, String value) {
+//   return Padding(
+//     padding: const EdgeInsets.only(bottom: 12),
+//     child: Row(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Icon(icon, size: 20, color: ConstColors.darkBlue),
+//         const SizedBox(width: 8),
+//         Expanded(
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               Text(
+//                 label,
+//                 style: const TextStyle(
+//                   fontWeight: FontWeight.bold,
+//                   color: Colors.grey,
+//                 ),
+//               ),
+//               const SizedBox(height: 4),
+//               Text(
+//                 value,
+//                 style: const TextStyle(fontSize: 15),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ],
+//     ),
+//   );
+// }
+Widget buildInfoRow(IconData icon, String label, String value) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 20, color: ConstColors.darkBlue),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.grey,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: const TextStyle(fontSize: 15),
+                softWrap: true,
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}

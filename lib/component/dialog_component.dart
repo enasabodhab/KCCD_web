@@ -427,9 +427,14 @@ void showCustomDialog({
   required String primaryButtonText,
   required IconData primaryButtonIcon,
   required VoidCallback primaryButtonAction,
-  required String secondaryButtonText,
-  required IconData secondaryButtonIcon,
-  required VoidCallback secondaryButtonAction,
+   String? secondaryButtonText,
+   IconData? secondaryButtonIcon,
+   VoidCallback? secondaryButtonAction,
+
+
+  // 🆕 وسيطين للحجم
+  double? customWidth,
+  double? customHeight,
 }) {
   final screenWidth = MediaQuery.of(context).size.width;
   final formKey = GlobalKey<FormState>();
@@ -443,9 +448,9 @@ void showCustomDialog({
         child: Directionality(
           textDirection: TextDirection.rtl,
           child: Container(
-            width: screenWidth < 800 ? screenWidth * 0.8 : screenWidth * 0.5,
-            height: screenWidth < 800 ? 500 : 600,
-            padding: const EdgeInsets.all(20),
+            // ✅ استخدم القيمة المرسلة إذا موجودة، وإلا استخدم الافتراضية
+            width: customWidth ?? (screenWidth < 800 ? screenWidth * 0.8 : screenWidth * 0.5),
+            height: customHeight ?? (screenWidth < 800 ? 500 : 600),   padding: const EdgeInsets.all(20),
             child: StatefulBuilder(
               builder: (context, setStateDialog) {
                 return Form(
@@ -480,17 +485,39 @@ void showCustomDialog({
                       const SizedBox(height: 20),
 
                       // ✅ الأزرار
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //   children: [
+                      //     customButton(
+                      //       textColor: Colors.white,
+                      //       iconColor: Colors.white,
+                      //       text: secondaryButtonText,
+                      //       color: ConstColors.orange,
+                      //       onPressed: secondaryButtonAction!,
+                      //       icon: secondaryButtonIcon,
+                      //     ),
+                      //     customButton(
+                      //       textColor: Colors.white,
+                      //       iconColor: Colors.white,
+                      //       text: primaryButtonText,
+                      //       color: ConstColors.orange,
+                      //       onPressed: primaryButtonAction,
+                      //       icon: primaryButtonIcon,
+                      //     ),
+                      //   ],
+                      // ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          customButton(
-                            textColor: Colors.white,
-                            iconColor: Colors.white,
-                            text: secondaryButtonText,
-                            color: ConstColors.orange,
-                            onPressed: secondaryButtonAction,
-                            icon: secondaryButtonIcon,
-                          ),
+                          if (secondaryButtonText != null && secondaryButtonAction != null)
+                            customButton(
+                              textColor: Colors.white,
+                              iconColor: Colors.white,
+                              text: secondaryButtonText!,
+                              color: ConstColors.orange,
+                              onPressed: secondaryButtonAction!,
+                              icon: secondaryButtonIcon,
+                            ),
                           customButton(
                             textColor: Colors.white,
                             iconColor: Colors.white,
@@ -501,6 +528,7 @@ void showCustomDialog({
                           ),
                         ],
                       ),
+
                     ],
                   ),
                 );
@@ -1024,3 +1052,154 @@ Widget yesNoSelectorFormField({
   );
 }
 
+
+void showVolunteerSelectionDialog({
+  required BuildContext context,
+  required List<String> allVolunteers,
+  required Function(List<String>) onSelected,
+}) {
+  List<String> selectedVolunteers = [];
+  TextEditingController searchController = TextEditingController();
+  bool allSelected = false;
+
+  final double screenWidth = MediaQuery.of(context).size.width;
+
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      return Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        backgroundColor: ConstColors.gray,
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Container(
+            width: screenWidth < 800 ? screenWidth * 0.8 : screenWidth * 0.5,
+            height: screenWidth < 800 ? 500 : 600,
+            padding: const EdgeInsets.all(20),
+            child: StatefulBuilder(
+              builder: (context, setState) {
+                return Column(
+                  children: [
+                    // ✅ العنوان
+                    Column(
+                      children: [
+                        const Text(
+                          " اختر متطوعين لإنجاز المهمة",
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: ConstColors.darkBlue,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Container(height: 2, color: ConstColors.darkBlue),
+                      ],
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    // ✅ البحث + تحديد الكل
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: searchController,
+                            decoration: InputDecoration(
+                              hintText: "ابحث عن متطوع",
+                              prefixIcon: const Icon(Icons.search),
+                              filled: true,
+                              fillColor: ConstColors.darkWhite,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              if (allSelected) {
+                                selectedVolunteers.clear();
+                              } else {
+                                selectedVolunteers = List.from(allVolunteers);
+                              }
+                              allSelected = !allSelected;
+                            });
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: ConstColors.lightBloue,
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          child: Text(
+                            allSelected ? "إلغاء تحديد الكل" : "تحديد الكل",
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // ✅ قائمة المتطوعين
+                    Expanded(
+                      child: ListView(
+                        children: allVolunteers.map((volunteer) {
+                          return CheckboxListTile(
+                            value: selectedVolunteers.contains(volunteer),
+                            onChanged: (val) {
+                              setState(() {
+                                if (val == true) {
+                                  selectedVolunteers.add(volunteer);
+                                } else {
+                                  selectedVolunteers.remove(volunteer);
+                                }
+                              });
+                            },
+                            title: Text(volunteer),
+                            controlAffinity: ListTileControlAffinity.leading,
+                          );
+                        }).toList(),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // ✅ الأزرار السفلية
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        customButton(
+                          textColor: Colors.white,
+                          iconColor: Colors.white,
+                          text: "تجاهل",
+                          icon: Icons.cancel,
+                          color: ConstColors.orange,
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                        customButton(
+                          textColor: Colors.white,
+                          iconColor: Colors.white,
+                          text: "تم",
+                          icon: Icons.done,
+                          color: ConstColors.orange,
+                          onPressed: () {
+                            Navigator.pop(context);
+                            onSelected(selectedVolunteers);
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}

@@ -45,6 +45,9 @@ dependencies:
   shared_preferences:
   conditional_builder_null_safety:
   flutter_datetime_picker_plus:
+  multiselect_formfield: ^0.1.7
+  url_launcher: ^6.3.1
+  provider:
 
 dev_dependencies:
   flutter_test:

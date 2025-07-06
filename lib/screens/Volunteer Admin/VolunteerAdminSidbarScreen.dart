@@ -1,14 +1,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminPrioritiesScreen.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSosScreen.dart';
 import 'package:responsive_framework/responsive_framework.dart';
+import '../../bloc/GetAllVolunteerRequests cubit/GetAllVolunteerRequests_cubit.dart';
 import '../../component/components.dart';
 
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import '../Sponsorship Admin/SponsorshipAdminTasksVolunteerScreen.dart';
 import 'VolunteerAdminRequestsScreen.dart';
 import 'VolunteerAdminViewAllVolunteerScreen.dart';
 
@@ -27,7 +30,12 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
 
   final List<Widget> screens = [
     VolunteerAdminViewAllVolunteerScreen(),
-    VolunteerAdminRequestsScreen(), // ✅ هذه هي شاشة طلبات التطوع
+    BlocProvider(
+      create:(context) => GetAllVolunteerRequestsCubit(),
+      child: VolunteerAdminRequestsScreen(),
+    ), // ✅ هذه هي شاشة طلبات التطوع
+    SponsorshipAdminTasksVolunteerScreen(),
+
   ];
 
 
@@ -88,6 +96,18 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
                               selectedIndex = 1;
                             });
                           },
+                        ),
+                        buildMenuItem(
+                          title: ConstStrings.VolunteerTasks,
+                          selectedIndex: selectedIndex,
+                          index: 2,
+                          icon:Icons.task_outlined ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 2;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
                         ),
                       ],
                     ),

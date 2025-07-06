@@ -14,7 +14,6 @@ class AddAdminCubit extends Cubit<AddAdminState>{
   AddAdminCubit() : super(AddAdminInitialState());
   static AddAdminCubit get(context)=> BlocProvider.of(context);
   AddAdminModel? addAdminModel;
-  AddAdminModel? addAdminModel2;
 
 
   void AddAdmin({

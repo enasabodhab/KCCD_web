@@ -2,19 +2,30 @@
 import 'package:flutter/material.dart';
 
 import '../../component/button_component.dart';
+import '../../component/components.dart';
+import '../../component/dialog_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import 'SponsorshipAdminTaskDetailsScreen.dart';
 
 class SponsorshipAdminTasksVolunteerScreen extends StatelessWidget {
+  final List<String> allPrograms = [
+    "برنامج المتطوعين",
+    "برنامج كفالة طالب علم فقير",
+    "برنامج دورات الكبار",
+    "برنامج دورات الصغار",
+    "برنامج المكتبة",
+  ];
+
   final List<Map<String, String>> stores =  List.generate(
     50,
         (index) => {
-      "name": "محل رقم ${index+1}",
-      "type": "لباس",
-      "gender": "ذكر/أنثى",
-      "age": "كل الأعمار",
-      "address": "الشارع العام",
+      "name": "توجيه دورة  ",
+      // "type": "لباس",
+      "gender": "تسجيل حضور الطلاب الموجودين بالقاعات",
+      // "age": "كل الأعمار",
+      // "address": "الشارع العام",
     },
   );
   final List<Map<String, String>> Coupons =  List.generate(
@@ -67,38 +78,152 @@ class SponsorshipAdminTasksVolunteerScreen extends StatelessWidget {
             //   )
             // ],
           ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          body: Stack(
             children: [
-              SizedBox(
-                width: 600,
-                child: TabBar(
-                  labelColor: ConstColors.darkBlue,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 600,
+                    child: TabBar(
+                      labelColor: ConstColors.darkBlue,
 
-                  indicatorColor: ConstColors.darkBlue,
+                      indicatorColor: ConstColors.darkBlue,
 
-                  dividerColor: Colors.white,
-                  tabs: const [
-                    Tab(text:'المهام المعلقة'),
-                    Tab(text:'المهام قيد التنفيذ'),
-                    Tab(text: 'المهام المنفذة'),
-                    Tab(text: 'المهام الملغاة'),
+                      dividerColor: Colors.white,
+                      tabs: const [
+                        Tab(text:'المهام المعلقة'),
+                        Tab(text:'المهام قيد التنفيذ'),
+                        Tab(text: 'المهام المنفذة'),
+                        Tab(text: 'المهام الملغاة'),
 
-                  ],
-                ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        buildPendingTasksTab(context),
+                        buildTasksInProgressTab(context),
+                        buildExecutedTasksTab(context),
+                        buildCanceledTasksTab(context),
+
+
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    buildStoreTab(context),
-                    buildCouponsTab(context),
-                    buildBillsTab(context),
-                    buildBillsTab(context),
+              Positioned(
+                bottom: 16,
+                left: 16,
+                child: customButton(
+                  textColor:  Colors.white,
+                  iconColor:  Colors.white,
+                  color: ConstColors.orange,
+                  onPressed: () {
+                    final _formKey = GlobalKey<FormState>();
+                    final TaskNameController = TextEditingController();
+                    final TaskDescriptionController = TextEditingController();
+                    final volunteersController = TextEditingController();
 
 
-                  ],
+
+                    showCustomDialog(
+                      context: context,
+                      title: "إضافة مهمة جديدة",
+                      contentBuilder: (setStateDialog) {
+                        return [
+                          SingleChildScrollView(
+                            child: Form(
+                              key: _formKey,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    "يرجى إدخال اسم المهمة ووصفها واختيار المتطوعين لإنجازها.",
+                                    style: TextStyle(color: Colors.grey[600]),
+                                  ),
+                                  const SizedBox(height: 40),
+
+                                  const SizedBox(height: 20),
+                                  buildTextFormField(
+                                    prefixIcon: Icons.task_outlined,
+                                    controller: TaskNameController,
+                                    label:ConstStrings.TaskName,
+                                    keyboardType: TextInputType.text,
+
+                                  ),
+                                  const SizedBox(height: 20),
+                                  buildTextFormField(
+                                    prefixIcon: Icons.task_outlined,
+
+                                    controller: TaskDescriptionController,
+                                    label: ConstStrings.TaskDescription,
+                                    keyboardType: TextInputType.text,
+                                  ),
+                                  const SizedBox(height: 20),
+                                  // buildTextFormField(
+                                  //   prefixIcon: Icons.people_outline,
+                                  //
+                                  //   controller: TaskDescriptionController,
+                                  //   label: "اختر المتطوعين  ",
+                                  //   keyboardType: TextInputType.text,
+                                  // ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      showVolunteerSelectionDialog(
+                                        context: context,
+                                        allVolunteers: [ "ليلى", "محمد", "سارة", "خالد", "ليلى", "محمد", "سارة", "خالد","أحمد", "ليلى", "محمد", "سارة", "خالد"], // استبدلها لاحقًا بالبيانات من API
+                                        onSelected: (selected) {
+                                          setStateDialog(() {
+                                            volunteersController.text = "تم اختيار ${selected.length} متطوع${selected.length == 1 ? '' : 'ين'}";
+                                            // volunteersController.text = selected.join(", ");
+
+                                          });
+                                        },
+                                      );
+                                    },
+                                    child: AbsorbPointer(
+                                      child: buildTextFormField(
+                                        prefixIcon: Icons.people_outline,
+                                        controller: volunteersController,
+                                        label: "اختر المتطوعين",
+                                      ),
+                                    ),
+                                  ),
+
+
+                                  const SizedBox(height: 30),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ];
+                      },
+
+                      primaryButtonText: "حفظ",
+                      primaryButtonIcon: Icons.save,
+                      primaryButtonAction: () {
+                        if (_formKey.currentState!.validate()) {
+
+                        }
+                      },
+
+                      secondaryButtonText: "تجاهل",
+                      secondaryButtonIcon: Icons.cancel,
+                      secondaryButtonAction: () {
+                        Navigator.of(context).pop(); // إغلاق النافذة فقط
+                      },
+                    );
+                  },
+                  text:ConstStrings.AddTask ,
+                  icon: Icons.add,
                 ),
+
               ),
+
             ],
           ),
         ),
@@ -106,7 +231,7 @@ class SponsorshipAdminTasksVolunteerScreen extends StatelessWidget {
     );
   }
 
-  Widget buildStoreTab(BuildContext context) {
+  Widget buildPendingTasksTab(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Stack(
@@ -120,24 +245,36 @@ class SponsorshipAdminTasksVolunteerScreen extends StatelessWidget {
 
               children: [
                 // _buildTableHeader(),
-                buildCustomTableHeader(
-                  [
-                    CustomTableCell(text: ConstStrings.StoreName ,
-                      textColor: ConstColors.darkBlue,),
-                    CustomTableCell(text:ConstStrings.TypeOfStore,
-                      textColor: ConstColors.darkBlue,),
-                    CustomTableCell(text: ConstStrings.Gender,
-                      textColor: ConstColors.darkBlue,),
-                    CustomTableCell(text: ConstStrings.age,
-                      textColor: ConstColors.darkBlue,),
-                    CustomTableCell(text: ConstStrings.Address,
-                      textColor: ConstColors.darkBlue,),
-                    CustomTableCell(text: "", isIcon: true), // للحذف
-                  ],
+                SizedBox(
+                  width: 770,
+                  child: buildCustomTableHeader(
+                    [
+                      CustomTableCell(text: ConstStrings.TaskName ,
+                        textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text:ConstStrings.TaskDescription,
+                      //   textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text: '',
+                      //   textColor: ConstColors.darkBlue,),
+                      Container(
+                        width: 300,
+                        padding: const EdgeInsets.all(12),
+                        alignment: Alignment.centerRight,
+                        child:
+                            Text(
+                              ConstStrings.TaskDescription,
+                              style:  TextStyle(fontSize: 14,
+                                color: ConstColors.darkBlue  ,
+
+                              ),
+                            ),
+                      ),
+                      CustomTableCell(text: "", isIcon: true), // للحذف
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 4),
                 SizedBox(
-                  width: 1062,
+                  width: 770,
                   height: screenHeight *0.76,
                   child: ListView.builder(
                     itemCount: stores.length,
@@ -147,15 +284,48 @@ class SponsorshipAdminTasksVolunteerScreen extends StatelessWidget {
                       return buildCustomTableRow(
                         cells: [
                           CustomTableCell(text: store['name'] ?? ""),
-                          CustomTableCell(text: store['type'] ?? ""),
-                          CustomTableCell(text: store['gender'] ?? ""),
-                          CustomTableCell(text: store['age'] ?? ""),
-                          CustomTableCell(text: store['address'] ?? ""),
-                          CustomTableCell(
-                            child: IconButton(
-                              icon: const Icon(Icons.delete, color: Colors.red),
-                              onPressed: () {
-                              },
+                          // CustomTableCell(text: store['type'] ?? ""),
+                          // CustomTableCell(text: store['gender'] ?? ""),
+                          Container(
+                            width: 300,
+                            padding: const EdgeInsets.all(12),
+                            alignment: Alignment.centerRight,
+                            child:
+                            Text(
+                              store['gender'] ?? "",
+                              style:  TextStyle(fontSize: 14,
+                                color: Colors.black  ,
+
+                              ),
+                            ),
+                          ),
+                          Container(
+                            width: 200,
+                            padding: const EdgeInsets.all(12),
+                            alignment: Alignment.center,
+                            child:TextButton(
+                                onPressed:() {
+                                  Navigat_To(context, TaskDetailsScreen());
+
+
+                                } ,
+                                child:   Text(
+                                  ConstStrings.ViewDetails,
+                                  style:  TextStyle(fontSize: 14,
+                                    color: ConstColors.orange  ,
+                                      fontWeight: FontWeight.normal,
+                                  ),
+                                ),)
+
+                          ),
+                        CustomTableCell(
+                            child: Tooltip(
+                              message: ConstStrings.DeleteTask,
+                              child: IconButton(
+                                icon: const Icon(Icons.delete, color: Colors.red),
+                                onPressed: () {
+                                },
+                              ),
                             ),
                             isIcon: true,
                           ),
@@ -171,154 +341,347 @@ class SponsorshipAdminTasksVolunteerScreen extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
-          bottom: 16,
-          left: 16,
-          child: customButton(
-            textColor:  Colors.white,
-            iconColor:  Colors.white,
-            color: ConstColors.orange,
-            onPressed: (){},
-            text:ConstStrings.Add_Store ,
-            icon: Icons.add,
-          ),
-
-        ),
       ],
     );
   }
-  Widget buildCouponsTab(BuildContext context) {
+  Widget buildTasksInProgressTab(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Stack(
       children: [
 
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Column(
-                children: [
-                  buildCustomTableHeader(
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 1),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+
+              children: [
+                // _buildTableHeader(),
+                SizedBox(
+                  width: 770,
+                  child: buildCustomTableHeader(
                     [
-                      CustomTableCell(text: ConstStrings.NumberOfCoupons ,
+                      CustomTableCell(text: ConstStrings.TaskName ,
                         textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text:ConstStrings.valueOfCoupon,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.TypeOfCoupon,
-                        textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text:ConstStrings.TaskDescription,
+                      //   textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text: '',
+                      //   textColor: ConstColors.darkBlue,),
+                      Container(
+                        width: 300,
+                        padding: const EdgeInsets.all(12),
+                        alignment: Alignment.centerRight,
+                        child:
+                        Text(
+                          ConstStrings.TaskDescription,
+                          style:  TextStyle(fontSize: 14,
+                            color: ConstColors.darkBlue  ,
+
+                          ),
+                        ),
+                      ),
+                      CustomTableCell(text: "", isIcon: true), // للحذف
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  SizedBox(
-                    width: 602,
-                    height: screenHeight *0.7,
-                    child: ListView.builder(
-                      itemCount: Coupons.length,
-                      itemBuilder: (context, index) {
-                        final Coupon  = Coupons[index];
+                ),
+                const SizedBox(height: 4),
+                SizedBox(
+                  width: 770,
+                  height: screenHeight *0.76,
+                  child: ListView.builder(
+                    itemCount: stores.length,
+                    itemBuilder: (context, index) {
+                      final store = stores[index];
 
-                        return buildCustomTableRow(
-                          cells: [
-                            CustomTableCell(text: Coupon ['NumberOfCoupons'] ?? ""),
-                            CustomTableCell(text: Coupon ['valueOfCoupon'] ?? ""),
-                            CustomTableCell(text: Coupon ['TypeOfCoupon'] ?? ""),
+                      return buildCustomTableRow(
+                        cells: [
+                          CustomTableCell(text: store['name'] ?? ""),
+                          // CustomTableCell(text: store['type'] ?? ""),
+                          // CustomTableCell(text: store['gender'] ?? ""),
+                          Container(
+                            width: 300,
+                            padding: const EdgeInsets.all(12),
+                            alignment: Alignment.centerRight,
+                            child:
+                            Text(
+                              store['gender'] ?? "",
+                              style:  TextStyle(fontSize: 14,
+                                color: Colors.black  ,
 
-                          ],
-                        )
-                        ;
+                              ),
+                            ),
+                          ),
+                          Container(
+                              width: 200,
+                              padding: const EdgeInsets.all(12),
+                              alignment: Alignment.center,
+                              child:TextButton(
+                                onPressed:() {
+                                  Navigat_To(context, TaskDetailsScreen());
 
-                      },
-                    ),
+
+                                } ,
+                                child:   Text(
+                                  ConstStrings.ViewDetails,
+                                  style:  TextStyle(fontSize: 14,
+                                    color: ConstColors.orange  ,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),)
+
+                          ),
+                          CustomTableCell(
+                            child: Tooltip(
+                              message: ConstStrings.DeleteTask,
+                              child: IconButton(
+                                icon: const Icon(Icons.delete, color: Colors.red),
+                                onPressed: () {
+                                },
+                              ),
+                            ),
+                            isIcon: true,
+                          ),
+                        ],
+                      )
+                      ;
+
+                    },
                   ),
+                ),
 
-                ],
-              ),
+              ],
             ),
           ),
-        ),
-        Positioned(
-          bottom: 16,
-          left: 16,
-          child: customButton(
-            textColor:  Colors.white,
-            iconColor:  Colors.white,
-            color: ConstColors.orange,
-            onPressed: (){},
-            text:ConstStrings.CreateCoupon ,
-            icon: Icons.add,
-          ),
-
         ),
       ],
     );
   }
-  Widget buildBillsTab(BuildContext context) {
+  Widget buildExecutedTasksTab(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Stack(
       children: [
 
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Column(
-                children: [
-                  buildCustomTableHeader(
-                    [
-                      CustomTableCell(text: ConstStrings.StoreName,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text:ConstStrings.NumberOfCoupons,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.valueOfCoupon,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.actualFinalValue,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.AmountPaid,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.Savings,
-                        textColor: ConstColors.darkBlue,),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 1),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
 
+              children: [
+                // _buildTableHeader(),
+                SizedBox(
+                  width: 770,
+                  child: buildCustomTableHeader(
+                    [
+                      CustomTableCell(text: ConstStrings.TaskName ,
+                        textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text:ConstStrings.TaskDescription,
+                      //   textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text: '',
+                      //   textColor: ConstColors.darkBlue,),
+                      Container(
+                        width: 300,
+                        padding: const EdgeInsets.all(12),
+                        alignment: Alignment.centerRight,
+                        child:
+                        Text(
+                          ConstStrings.TaskDescription,
+                          style:  TextStyle(fontSize: 14,
+                            color: ConstColors.darkBlue  ,
+
+                          ),
+                        ),
+                      ),
+                      CustomTableCell(text: "", isIcon: true), // للحذف
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  SizedBox(
-                    width: 1202,
-                    height: screenHeight *0.7,
-                    child: ListView.builder(
-                      itemCount: bills.length,
-                      itemBuilder: (context, index) {
-                        final bill = bills[index];
+                ),
+                const SizedBox(height: 4),
+                SizedBox(
+                  width: 770,
+                  height: screenHeight *0.76,
+                  child: ListView.builder(
+                    itemCount: stores.length,
+                    itemBuilder: (context, index) {
+                      final store = stores[index];
 
-                        return buildCustomTableRow(
-                          cells: [
-                            CustomTableCell(text: bill['StoreName'] ?? ""),
-                            CustomTableCell(text:  bill['NumberOfCoupons'] ?? ""),
-                            CustomTableCell(text: bill['valueOfCoupon'] ?? ""),
-                            CustomTableCell(text: bill['actualfinalvalue'] ?? ""),
-                            CustomTableCell(text: bill['amountpaid'] ?? ""),
-                            CustomTableCell(text: bill['Savings'] ?? ""),
+                      return buildCustomTableRow(
+                        cells: [
+                          CustomTableCell(text: store['name'] ?? ""),
+                          // CustomTableCell(text: store['type'] ?? ""),
+                          // CustomTableCell(text: store['gender'] ?? ""),
+                          Container(
+                            width: 300,
+                            padding: const EdgeInsets.all(12),
+                            alignment: Alignment.centerRight,
+                            child:
+                            Text(
+                              store['gender'] ?? "",
+                              style:  TextStyle(fontSize: 14,
+                                color: Colors.black  ,
 
-                          ],
-                        )
-                        ;
+                              ),
+                            ),
+                          ),
+                          Container(
+                              width: 200,
+                              padding: const EdgeInsets.all(12),
+                              alignment: Alignment.center,
+                              child:TextButton(
+                                onPressed:() {
+                                  Navigat_To(context, TaskDetailsScreen());
 
-                      },
-                    ),
+
+                                } ,
+                                child:   Text(
+                                  ConstStrings.ViewDetails,
+                                  style:  TextStyle(fontSize: 14,
+                                    color: ConstColors.orange  ,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),)
+
+                          ),
+                          CustomTableCell(
+                            child: Tooltip(
+                              message: ConstStrings.DeleteTask,
+                              child: IconButton(
+                                icon: const Icon(Icons.delete, color: Colors.red),
+                                onPressed: () {
+                                },
+                              ),
+                            ),
+                            isIcon: true,
+                          ),
+                        ],
+                      )
+                      ;
+
+                    },
                   ),
+                ),
 
-                ],
-              ),
+              ],
             ),
           ),
         ),
-
       ],
     );
   }
+  Widget buildCanceledTasksTab(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    return Stack(
+      children: [
+
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 1),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+
+              children: [
+                // _buildTableHeader(),
+                SizedBox(
+                  width: 710,
+                  child: buildCustomTableHeader(
+                    [
+                      CustomTableCell(text: ConstStrings.TaskName ,
+                        textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text:ConstStrings.TaskDescription,
+                      //   textColor: ConstColors.darkBlue,),
+                      // CustomTableCell(text: '',
+                      //   textColor: ConstColors.darkBlue,),
+                      Container(
+                        width: 300,
+                        padding: const EdgeInsets.all(12),
+                        alignment: Alignment.centerRight,
+                        child:
+                        Text(
+                          ConstStrings.TaskDescription,
+                          style:  TextStyle(fontSize: 14,
+                            color: ConstColors.darkBlue  ,
+
+                          ),
+                        ),
+                      ),
+                      // CustomTableCell(text: "", isIcon: true), // للحذف
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                SizedBox(
+                  width: 710,
+                  height: screenHeight *0.76,
+                  child: ListView.builder(
+                    itemCount: stores.length,
+                    itemBuilder: (context, index) {
+                      final store = stores[index];
+
+                      return buildCustomTableRow(
+                        cells: [
+                          CustomTableCell(text: store['name'] ?? ""),
+                          // CustomTableCell(text: store['type'] ?? ""),
+                          // CustomTableCell(text: store['gender'] ?? ""),
+                          Container(
+                            width: 300,
+                            padding: const EdgeInsets.all(12),
+                            alignment: Alignment.centerRight,
+                            child:
+                            Text(
+                              store['gender'] ?? "",
+                              style:  TextStyle(fontSize: 14,
+                                color: Colors.black  ,
+
+                              ),
+                            ),
+                          ),
+                          Container(
+                              width: 200,
+                              padding: const EdgeInsets.all(12),
+                              alignment: Alignment.center,
+                              child:TextButton(
+                                onPressed:() {
+Navigat_To(context, TaskDetailsScreen());
+                                } ,
+                                child:   Text(
+                                  ConstStrings.ViewDetails,
+                                  style:  TextStyle(fontSize: 14,
+                                    color: ConstColors.orange  ,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),)
+
+                          ),
+                          // CustomTableCell(
+                          //   child: Tooltip(
+                          //     message: ConstStrings.DeleteTask,
+                          //     child: IconButton(
+                          //       icon: const Icon(Icons.delete, color: Colors.red),
+                          //       onPressed: () {
+                          //       },
+                          //     ),
+                          //   ),
+                          //   isIcon: true,
+                          // ),
+                        ],
+                      )
+                      ;
+
+                    },
+                  ),
+                ),
+
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
 
 
 }

@@ -15,6 +15,8 @@ import 'package:kccd_web/shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'bloc/GetAllVolunteerRequests cubit/GetAllVolunteerRequests_cubit.dart';
+import 'bloc/GetProgrambyID cubit/GetProgrambyID_cubit.dart';
 import 'bloc/login cubit/login_cubit.dart';
 
 void main() {
@@ -34,6 +36,8 @@ class MyApp extends StatelessWidget {
       providers: [
 
         BlocProvider(create: (context) =>LoginCubit()),
+         // BlocProvider(create: (context) =>GetAllVolunteerRequestsCubit()),
+
 
 
 
@@ -43,7 +47,9 @@ class MyApp extends StatelessWidget {
         title: 'KCCD',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-      appBarTheme: AppBarTheme(
+          fontFamily: GoogleFonts.cairo().fontFamily,
+
+          appBarTheme: AppBarTheme(
         titleTextStyle:  GoogleFonts.cairo(
       fontSize: 16,
       color: Colors.white,
@@ -56,7 +62,21 @@ class MyApp extends StatelessWidget {
       ),
             primaryColor: Colors.blueGrey.shade800,
             scaffoldBackgroundColor: Colors.white,
-            textTheme: TextTheme(
+          checkboxTheme: CheckboxThemeData(
+            fillColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.selected)) {
+                return ConstColors.darkBlue; // ✅ لون الخلفية وقت التحديد
+              }
+              return Colors.white; // 🟦 لون الخلفية لما ما يكون محدد
+            }),
+            checkColor: MaterialStateProperty.all(Colors.white), // ✅ لون علامة الصح
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4),
+              side: const BorderSide(color: Colors.grey), // حدود رمادية للمربع الفاضي
+            ),
+          ),
+
+          textTheme: TextTheme(
               bodyMedium: GoogleFonts.cairo(
                 color: Colors.black ,
               ),//اللون الأساسي
@@ -100,7 +120,9 @@ class MyApp extends StatelessWidget {
           textButtonTheme: TextButtonThemeData(
             style: TextButton.styleFrom(
               foregroundColor: ConstColors.orange, // لون النص داخل الأزرار
-              textStyle: TextStyle(fontFamily: "Cairo", fontWeight: FontWeight.bold), // نوع الخط
+              textStyle: TextStyle(fontFamily: "Cairo",
+                  fontWeight: FontWeight.bold
+              ), // نوع الخط
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)), // شكل الأزرار
             ),
           ),
@@ -120,7 +142,7 @@ class MyApp extends StatelessWidget {
         home: LoginScreen(),
         // home: SponsorshipAdminSidebarScreen(),
         //   home: VolunteerAdminSidbarScreen(),
-         // home: Superadminhomescreen(),
+        //  home: Superadminhomescreen(),
 
 
 

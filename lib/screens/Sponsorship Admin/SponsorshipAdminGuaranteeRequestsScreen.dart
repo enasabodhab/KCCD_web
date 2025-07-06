@@ -1080,7 +1080,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                 Column(
                   children: [
                     infoDropdownFormField(
-                      label:ConstStrings.EnterInformationOfFamily,
+                      label:'عدد الأطفال',
                       options: ["1", "2", "3", "4", "5", "6", "7", "8"],
                       selectedValue: selectedNumberOfChildren,
                       onChanged: (val) => setStateDialog(() => selectedNumberOfChildren = val),

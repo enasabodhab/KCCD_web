@@ -1,430 +1,703 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart' as picker;
 import 'package:google_fonts/google_fonts.dart';
+import 'package:kccd_web/bloc/GetProgrambyID%20cubit/GetProgrambyID_state.dart';
 import 'package:kccd_web/component/dialog_component.dart';
+import 'package:kccd_web/models/GetProgrambyID_model.dart';
+import '../../bloc/GetProgrambyID cubit/GetProgrambyID_cubit.dart';
+import '../../bloc/SetKCCDProgramWorkTimes cubit/SetKCCDProgramWorkTimes_cubit.dart';
+import '../../bloc/SetKCCDProgramWorkTimes cubit/SetKCCDProgramWorkTimes_state.dart';
+import '../../bloc/SetMaxProgramVolunteers cubit/SetMaxProgramVolunteers_cubit.dart';
+import '../../bloc/SetMaxProgramVolunteers cubit/SetMaxProgramVolunteers_state.dart';
+import '../../bloc/UpdateMaxProgramVolunteers cubit/UpdateMaxProgramVolunteers_cubit.dart';
+import '../../bloc/UpdateMaxProgramVolunteers cubit/UpdateMaxProgramVolunteers_state.dart';
 import '../../component/button_component.dart';
+import '../../component/components.dart';
 import '../../constant/colors.dart';
+import '../../models/SetMaxProgramVolunteers_model.dart';
 import 'SuperAdminViewAllprograms.dart';
 
 class ProgramDetailsScreen extends StatefulWidget {
-  final Program program;
+  // final Program program;
 
-  const ProgramDetailsScreen({super.key, required this.program});
+  const ProgramDetailsScreen({super.key});
 
   @override
   State<ProgramDetailsScreen> createState() => _ProgramDetailsScreenState();
 }
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
-  String adminName = "أ. أحمد محمد";
-  int numParticipants = 120;
-  int? numVolunteers;
-  List<WorkTime> workTimes = [];
-  TextEditingController startTimeController = TextEditingController();
-  TextEditingController endTimeController = TextEditingController();
-  Future<void> _showEditVolunteersDialog() async {
-    final c = TextEditingController(text: numVolunteers?.toString() ?? '');
+
+
+  final _formKey = GlobalKey<FormState>();
+
+
+  Future<void> _showEditVolunteersDialog(GetProgrambyIDCubit getCubit,GetProgrambyIDModel model) async {
+    final maxNumberVoleenter = TextEditingController(text: model.data.MaxVolunteers.toString() ??'' );
     await showDialog(
       context: context,
-      builder: (ctx) => Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 380), // تحديد أقصى عرض
-          child: Dialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            backgroundColor: ConstColors.gray,
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: Padding(
-                padding: const EdgeInsets.all(16), // تقليل الهوامش الداخلية
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'تعيين المتطوعين',
-                      style: TextStyle(
-                        fontSize: 18, // تصغير حجم النص
-                        fontWeight: FontWeight.bold,
-                        color: ConstColors.darkBlue,
+      builder: (ctx) => MultiBlocProvider(
+        providers: [
+          BlocProvider(
+          create: (context) => SetMaxProgramVolunteersCubit(),),
+    BlocProvider(
+    create: (context) => UpdateMaxProgramVolunteersCubit(),),
+        ],
+        child: BlocConsumer<SetMaxProgramVolunteersCubit,SetMaxProgramVolunteersState>(
+          listener:(context, state)  {
+            if(state is SetMaxProgramVolunteersSuccessState){
+              Navigator.of(context).pop(); // إغلاق النافذة
+                getCubit.getProgrambyID();
+              final model = SetMaxProgramVolunteersCubit.get(context).setMaxVolunteersModel;
+              if (model != null) {
+                showTopLeftSnackbar(context, model.message);
+                print(model.message);
+              }
+
+
+
+            }else if (state is SetMaxProgramVolunteersErrorState){
+              print('error');
+
+              print('error');
+              print('error: ${state.error}');
+              showTopLeftSnackbar(context,
+                  ' ${state.error}', isError: true);
+
+
+            }
+
+          },
+          builder: (context, state) {
+            return BlocConsumer<UpdateMaxProgramVolunteersCubit,UpdateMaxProgramVolunteersState>(
+              listener:(context, state)  {
+                if(state is UpdateMaxProgramVolunteersSuccessState){
+                  Navigator.of(context).pop(); // إغلاق النافذة
+                  getCubit.getProgrambyID();
+                  final model = UpdateMaxProgramVolunteersCubit.get(context).updateMaxProgramVolunteersModel;
+                  if (model != null) {
+                    showTopLeftSnackbar(context, model.message);
+                    print(model.message);
+                  }
+
+
+
+                }else if (state is UpdateMaxProgramVolunteersErrorState){
+                  print('error');
+
+                  print('error');
+                  print('error: ${state.error}');
+                  showTopLeftSnackbar(context,
+                      ' ${state.error}', isError: true);
+
+
+                }
+
+              },
+              builder: (context, state) {
+                return Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 380), // تحديد أقصى عرض
+                    child: Dialog(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      backgroundColor: ConstColors.gray,
+                      child: Directionality(
+                        textDirection: TextDirection.rtl,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16), // تقليل الهوامش الداخلية
+                          child: Form(
+                            key: _formKey,
+
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'تعيين المتطوعين',
+                                  style: TextStyle(
+                                    fontSize: 18, // تصغير حجم النص
+                                    fontWeight: FontWeight.bold,
+                                    color: ConstColors.darkBlue,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Container(
+                                  height: 1,
+                                  color: ConstColors.darkBlue,
+                                ),
+                                const SizedBox(height: 16),
+
+                                // حقل الإدخال
+                                TextFormField(
+                                  controller: maxNumberVoleenter,
+                                  validator:(val) => val!.isEmpty ? "الرجاء إدخال الحد الأقصى للمتطوعين." : null,
+                                  textAlign: TextAlign.center,
+                                  decoration: InputDecoration(
+                                    hintText: 'أدخل عدد المتطوعين',
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                                    filled: true,
+                                    fillColor: ConstColors.white,
+                                  ),
+                                  keyboardType: TextInputType.number,
+                                ),
+
+                                const SizedBox(height: 20),
+
+                                // الأزرار
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    customButton(
+                                      textColor: Colors.white,
+                                      iconColor: Colors.white,
+                                      text: "إلغاء",
+                                      color: ConstColors.orange,
+                                      onPressed: () => Navigator.pop(ctx),
+                                      icon: Icons.close,
+                                    ),
+                                    const SizedBox(width: 10), // تقليل المسافة بين الأزرار
+
+                                    ConditionalBuilder(
+                                      condition: state is! SetMaxProgramVolunteersLodingState,
+                                      builder: (context) =>    customButton(
+                                        textColor: Colors.white,
+                                        iconColor: Colors.white,
+                                        text: "حفظ",
+                                        color: ConstColors.orange,
+                                        onPressed: () {
+                                          if (_formKey.currentState!.validate()) {
+                                            // Navigator.of(context).pop(); // إغلاق النافذة
+
+                                            model.data.MaxVolunteers == null
+                                                ?  SetMaxProgramVolunteersCubit.get(context).SetMaxVolunteers(
+                                                max_volunteers: maxNumberVoleenter.text)
+                                                :  UpdateMaxProgramVolunteersCubit.get(context).UpdateMaxVolunteers(
+                                                max_volunteers: maxNumberVoleenter.text);
+
+                                            // تنفيذ الحفظ أو الإضافة
+                                          }
+
+                                        },
+                                        icon: Icons.check,
+                                      ),
+                                      fallback: (context) => Center(
+                                        child: CircularProgressIndicator(
+                                          color: ConstColors.orange,
+                                        ),
+                                      ),
+                                    ),
+
+
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Container(
-                      height: 1,
-                      color: ConstColors.darkBlue,
-                    ),
-                    const SizedBox(height: 16),
+                  ),
+                );
+              },
+            );
+          },
 
-                    // حقل الإدخال
-                    TextFormField(
-                      controller: c,
-                      textAlign: TextAlign.center,
-                      decoration: InputDecoration(
-                        hintText: 'أدخل عدد المتطوعين',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                        filled: true,
-                        fillColor: ConstColors.white,
-                      ),
-                      keyboardType: TextInputType.number,
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // الأزرار
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        customButton(
-                          textColor: Colors.white,
-                          iconColor: Colors.white,
-                          text: "إلغاء",
-                          color: ConstColors.orange,
-                          onPressed: () => Navigator.pop(ctx),
-                          icon: Icons.close,
-                        ),
-                        const SizedBox(width: 10), // تقليل المسافة بين الأزرار
-                        customButton(
-                          textColor: Colors.white,
-                          iconColor: Colors.white,
-                          text: "حفظ",
-                          color: ConstColors.orange,
-                          onPressed: () {
-                            if (c.text.isNotEmpty && int.tryParse(c.text) != null) {
-                              setState(() => numVolunteers = int.parse(c.text));
-                              Navigator.pop(ctx);
-                            }
-                          },
-                          icon: Icons.check,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
         ),
       ),
     );
   }
-  Future<void> _showAddTimeDialog() async {
-    int selectedDay = 1;
+
+  Future<void> _showAddTimeDialog(GetProgrambyIDCubit getCubit) async {
+
+    final timeFormat = RegExp(r'^([01]\d|2[0-3]):([0-5]\d)$');
+    List<int> selectedDays = [];
+    List<TimePeriod> tempPeriods = [];
+    List<WorkTime> tempWorkTimes = [];
+
+    TextEditingController startController = TextEditingController();
+    TextEditingController endController = TextEditingController();
     int selectedPeriod = 1;
-    TextEditingController startTimeController = TextEditingController();
-    TextEditingController endTimeController = TextEditingController();
-    final timeFormat = RegExp(r'^([01]\d|2[0-3]):([0-5]\d)$'); // صيغة HH:mm 24 ساعة
+    int selectedStartAMPM = 1;
+    int selectedEndAMPM = 1;
 
     await showDialog(
       context: context,
       builder: (ctx) {
         final screenWidth = MediaQuery.of(ctx).size.width;
 
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: screenWidth < 500 ? screenWidth * 0.9 : 400),
-            child: Dialog(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              backgroundColor: ConstColors.gray,
-              child: Directionality(
-                textDirection: TextDirection.rtl,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: StatefulBuilder(
-                    builder: (context, setStateDialog) => SingleChildScrollView(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'إضافة وقت متاح',
-                            style: GoogleFonts.tajawal(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: ConstColors.darkBlue,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(
+            create: (context) => SetKCCDProgramWorkTimesCubit(),
+            ),
+          ],
+          child: BlocConsumer<SetKCCDProgramWorkTimesCubit, SetKCCDProgramWorkTimesState>(
+            listener: (context, state) {
+              if (state is SetKCCDProgramWorkTimesSuccessState) {
+                Navigator.pop(ctx);
+                showTopLeftSnackbar(context, state.setKCCDProgramWorkTimesModel.message);
+                getCubit.getProgrambyID();
 
-                          DropdownButtonFormField<int>(
-                            value: selectedDay,
-                            items: List.generate(7, (index) {
-                              final days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-                              return DropdownMenuItem(value: index + 1, child: Text(days[index]));
-                            }),
-                            onChanged: (val) => setStateDialog(() => selectedDay = val ?? 1),
-                            decoration: const InputDecoration(labelText: 'اختر اليوم'),
-                          ),
+              } else if (state is SetKCCDProgramWorkTimesErrorState) {
+                showTopLeftSnackbar(context,state.error, isError: true);
 
-                          const SizedBox(height: 12),
 
-                          DropdownButtonFormField<int>(
-                            value: selectedPeriod,
-                            items: const [
-                              DropdownMenuItem(value: 1, child: Text("صباحًا")),
-                              DropdownMenuItem(value: 2, child: Text("مساءً")),
-                            ],
-                            onChanged: (val) => setStateDialog(() => selectedPeriod = val ?? 1),
-                            decoration: const InputDecoration(labelText: 'اختر الفترة'),
-                          ),
+              }
+            },
+            builder: (context, state) {
+              return Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: screenWidth < 500 ? screenWidth * 0.9 : 550),
+                  child: Dialog(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    backgroundColor: ConstColors.gray,
+                    child: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: StatefulBuilder(
+                          builder: (context, setStateDialog) => SingleChildScrollView(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
 
-                          const SizedBox(height: 12),
-
-                          // حقل إدخال وقت البداية
-                          TextFormField(
-                            controller: startTimeController,
-                            decoration: InputDecoration(
-                              labelText: 'وقت البداية (HH:mm)',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              filled: true,
-                              fillColor: ConstColors.white,
-                            ),
-                            keyboardType: TextInputType.datetime,
-                            textAlign: TextAlign.center,
-                          ),
-
-                          const SizedBox(height: 12),
-
-                          // حقل إدخال وقت النهاية
-                          TextFormField(
-                            controller: endTimeController,
-                            decoration: InputDecoration(
-                              labelText: 'وقت النهاية (HH:mm)',
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              filled: true,
-                              fillColor: ConstColors.white,
-                            ),
-                            keyboardType: TextInputType.datetime,
-                            textAlign: TextAlign.center,
-                          ),
-
-                          const SizedBox(height: 20),
-
-                          LayoutBuilder(
-                            builder: (context, constraints) {
-                              final isNarrow = constraints.maxWidth < 300;
-                              return isNarrow
-                                  ? Column(
-                                children: [
-                                  customButton(
-                                    text: 'إلغاء',
-                                    icon: Icons.close,
-                                    color: ConstColors.orange,
-                                    textColor: Colors.white,
-                                    iconColor: Colors.white,
-                                    onPressed: () => Navigator.pop(ctx),
+                                Text(
+                                  ' إضافة أوقات متاحة',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: ConstColors.darkBlue,
                                   ),
-                                  const SizedBox(height: 10),
-                                  customButton(
-                                    text: 'حفظ',
-                                    icon: Icons.check,
-                                    color: ConstColors.orange,
-                                    textColor: Colors.white,
-                                    iconColor: Colors.white,
-                                    onPressed: () {
-                                      if (timeFormat.hasMatch(startTimeController.text) && timeFormat.hasMatch(endTimeController.text)) {
-                                        final period = TimePeriod(
-                                          timePeriodID: selectedPeriod,
-                                          startTime: startTimeController.text,
-                                          endTime: endTimeController.text,
+                                ),
+                                const SizedBox(height: 16),
+
+                                /// ✅ قسم اختيار الأيام
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: Text("الأيام", style: TextStyle(fontWeight: FontWeight.w600)),
+                                ),
+                                const SizedBox(height: 8),
+                                Card(
+                                  elevation: 1,
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: Wrap(
+                                      spacing: 8,
+                                      runSpacing: 4,
+                                      children: List.generate(7, (i) {
+                                        const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                                        return FilterChip(
+                                          label: Text(days[i], style: TextStyle()),
+                                          selected: selectedDays.contains(i + 1),
+                                          onSelected: (v) {
+                                            setStateDialog(() {
+                                              v ? selectedDays.add(i + 1) : selectedDays.remove(i + 1);
+                                            });
+                                          },
+                                          selectedColor: ConstColors.darkBlue.withOpacity(0.2),
+                                          backgroundColor: Colors.grey.shade100,
+                                          checkmarkColor: ConstColors.darkBlue,
                                         );
-                                        final existing = workTimes.firstWhere(
-                                              (w) => w.weekDayID == selectedDay,
-                                          orElse: () => WorkTime(weekDayID: selectedDay, periods: []),
-                                        );
-                                        setState(() {
-                                          if (!workTimes.contains(existing)) {
-                                            existing.periods.add(period);
-                                            workTimes.add(existing);
-                                          } else {
-                                            existing.periods.add(period);
+                                      }),
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 16),
+                                Divider(),
+
+                                /// ✅ الفترة والوقت
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: Text(" الفترة الزمنية", style: TextStyle(fontWeight: FontWeight.w600)),
+                                ),
+                                const SizedBox(height: 8),
+
+                                DropdownButtonFormField<int>(
+                                  value: selectedPeriod,
+                                  items: const [
+                                    DropdownMenuItem(value: 1, child: Text("صباحًا")),
+                                    DropdownMenuItem(value: 2, child: Text("مساءً")),
+                                  ],
+                                  onChanged: (val) => setStateDialog(() => selectedPeriod = val ?? 1),
+                                  decoration: const InputDecoration(labelText: 'الفترة'),
+                                ),
+                                const SizedBox(height: 12),
+
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: TextField(
+                                        controller: startController,
+                                        decoration: InputDecoration(
+                                          labelText: "وقت البداية (HH:mm)",
+                                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                                          filled: true,
+                                          fillColor: ConstColors.white,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    DropdownButton<int>(
+                                      value: selectedStartAMPM,
+                                      items: const [
+                                        DropdownMenuItem(value: 1, child: Text("AM")),
+                                        DropdownMenuItem(value: 2, child: Text("PM")),
+                                      ],
+                                      onChanged: (v) => setStateDialog(() => selectedStartAMPM = v ?? 1),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: TextField(
+                                        controller: endController,
+                                        decoration: InputDecoration(
+                                          labelText: "وقت النهاية (HH:mm)",
+                                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                                          filled: true,
+                                          fillColor: ConstColors.white,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    DropdownButton<int>(
+                                      value: selectedEndAMPM,
+                                      items: const [
+                                        DropdownMenuItem(value: 1, child: Text("AM")),
+                                        DropdownMenuItem(value: 2, child: Text("PM")),
+                                      ],
+                                      onChanged: (v) => setStateDialog(() => selectedEndAMPM = v ?? 1),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+
+                                /// زر إضافة فترة
+                                ElevatedButton.icon(
+                                  onPressed: () {
+                                    if (!timeFormat.hasMatch(startController.text) ||
+                                        !timeFormat.hasMatch(endController.text)) {
+                                      showTopLeftSnackbar(context,"أدخل وقتًا صحيحًا بالصيغة HH:mm", isError: true);
+
+                                      // ScaffoldMessenger.of(context).showSnackBar(
+                                      //   const SnackBar(content: Text("أدخل وقتًا صحيحًا بالصيغة HH:mm")),
+                                      // );
+                                      return;
+                                    }
+                                    setStateDialog(() {
+                                      tempPeriods.add(TimePeriod(
+                                        timePeriodID: selectedPeriod,
+                                        startTime: startController.text,
+                                        startPeriodId: selectedStartAMPM,
+                                        endTime: endController.text,
+                                        endPeriodId: selectedEndAMPM,
+                                      ));
+                                      startController.clear();
+                                      endController.clear();
+                                    });
+                                  },
+                                  icon: const Icon(Icons.add),
+                                  label: const Text("إضافة الفترة"),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: ConstColors.darkBlue,
+                                    foregroundColor: Colors.white,
+                                  ),
+                                ),
+
+                                /// قائمة الفترات
+                                ...tempPeriods.map((p) => Padding(
+                                  padding: const EdgeInsets.only(top: 8),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade100,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            "${p.timePeriodID == 1 ? 'صباحًا' : 'مساءً'}: ${p.startTime} ${p.startPeriodId == 1 ? 'AM' : 'PM'} - ${p.endTime} ${p.endPeriodId == 1 ? 'AM' : 'PM'}",
+                                            // style: GoogleFonts.tajawal(),
+                                          ),
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.delete, color: Colors.red),
+                                          onPressed: () => setStateDialog(() => tempPeriods.remove(p)),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )),
+
+                                const SizedBox(height: 16),
+                                Divider(),
+
+                                /// زر إضافة WorkTime إلى القائمة
+                                ElevatedButton.icon(
+                                  icon: const Icon(Icons.playlist_add),
+                                  label: const Text("إضافة الوقت الحالي إلى القائمة"),
+                                  onPressed: () {
+                                    if (selectedDays.isEmpty || tempPeriods.isEmpty) {
+                                      showTopLeftSnackbar(context,"اختر أيامًا وأضف فترات أولًا", isError: true);
+
+                                      // ScaffoldMessenger.of(context).showSnackBar(
+                                      //   const SnackBar(content: Text("اختر أيامًا وأضف فترات أولًا")),
+                                      // );
+                                      return;
+                                    }
+                                    setStateDialog(() {
+                                      tempWorkTimes.add(WorkTime(
+                                        weekDays: List.from(selectedDays),
+                                        periods: List.from(tempPeriods),
+                                      ));
+                                      selectedDays.clear();
+                                      tempPeriods.clear();
+                                    });
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.teal,
+                                    foregroundColor: Colors.white,
+                                  ),
+                                ),
+
+                                const SizedBox(height: 10),
+
+                                /// عرض قائمة الأوقات المؤقتة
+                                ...tempWorkTimes.asMap().entries.map((entry) {
+                                  int index = entry.key;
+                                  WorkTime wt = entry.value;
+
+                                  final daysString = wt.weekDays.map((d) {
+                                    const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                                    return dayNames[d - 1];
+                                  }).join(", ");
+
+                                  final periodsString = wt.periods.map((p) =>
+                                  "${p.timePeriodID == 1 ? 'صباح' : 'مساء'}: ${p.startTime} ${p.startPeriodId == 1 ? 'AM' : 'PM'} - ${p.endTime} ${p.endPeriodId == 1 ? 'AM' : 'PM'}"
+                                  ).join(" | ");
+
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 4),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade100,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text("أيام: $daysString\n$periodsString", ),
+                                          ),
+                                          IconButton(
+                                            icon: const Icon(Icons.delete, color: Colors.red),
+                                            onPressed: () => setStateDialog(() => tempWorkTimes.removeAt(index)),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }),
+
+                                const SizedBox(height: 20),
+
+                                /// أزرار الحفظ والإلغاء
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    customButton(
+                                      text: 'إلغاء',
+                                      icon: Icons.close,
+                                      color: Colors.grey,
+                                      textColor: Colors.white,
+                                      iconColor: Colors.white,
+                                      onPressed: () => Navigator.pop(ctx),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    ConditionalBuilder(
+                                      condition: state is! SetKCCDProgramWorkTimesLodingState,
+                                      builder: (context) =>  customButton(
+                                        text: 'حفظ',
+                                        icon: Icons.check,
+                                        color: ConstColors.orange,
+                                        textColor: Colors.white,
+                                        iconColor: Colors.white,
+                                        onPressed: () {
+                                          if (tempWorkTimes.isEmpty) {
+                                            showTopLeftSnackbar(context,"لم يتم إضافة أي وقت بعد", isError: true);
+
+                                            // ScaffoldMessenger.of(context).showSnackBar(
+                                            //   const SnackBar(content: Text("لم يتم إضافة أي وقت بعد")),
+                                            // );
+                                            return;
                                           }
-                                        });
-                                        Navigator.pop(ctx);
-                                      } else {
-                                        // عرض رسالة خطأ أو تنبيه
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(content: Text('الرجاء إدخال وقت صحيح بالصيغة HH:mm')),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ],
-                              )
-                                  : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  customButton(
-                                    text: 'إلغاء',
-                                    icon: Icons.close,
-                                    color: ConstColors.orange,
-                                    textColor: Colors.white,
-                                    iconColor: Colors.white,
-                                    onPressed: () => Navigator.pop(ctx),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  customButton(
-                                    text: 'حفظ',
-                                    icon: Icons.check,
-                                    color: ConstColors.orange,
-                                    textColor: Colors.white,
-                                    iconColor: Colors.white,
-                                    onPressed: () {
-                                      if (timeFormat.hasMatch(startTimeController.text) && timeFormat.hasMatch(endTimeController.text)) {
-                                        final period = TimePeriod(
-                                          timePeriodID: selectedPeriod,
-                                          startTime: startTimeController.text,
-                                          endTime: endTimeController.text,
-                                        );
-                                        final existing = workTimes.firstWhere(
-                                              (w) => w.weekDayID == selectedDay,
-                                          orElse: () => WorkTime(weekDayID: selectedDay, periods: []),
-                                        );
-                                        setState(() {
-                                          if (!workTimes.contains(existing)) {
-                                            existing.periods.add(period);
-                                            workTimes.add(existing);
-                                          } else {
-                                            existing.periods.add(period);
-                                          }
-                                        });
-                                        Navigator.pop(ctx);
-                                      } else {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(content: Text('الرجاء إدخال وقت صحيح بالصيغة HH:mm')),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                ],
-                              );
-                            },
+                                          SetKCCDProgramWorkTimesCubit.get(context).setKCCDProgramWorkTimes(
+                                            workTimes: tempWorkTimes,
+                                          );
+
+                                        },
+                                      ),
+                                      fallback: (context) => Center(
+                                        child: CircularProgressIndicator(
+                                          color: ConstColors.orange,
+                                        ),
+
+                                    ),
+                                    ),],
+                                ),
+
+                              ],
+                            ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         );
       },
     );
   }
 
-  Widget _buildTimePickerButton({required String label, required VoidCallback onTap}) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          backgroundColor: ConstColors.darkBlue,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        child: Text(label, style: GoogleFonts.tajawal(fontSize: 14, fontWeight: FontWeight.w500)),
-      ),
-    );
-  }
 
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.grey.shade50,
-        appBar: AppBar(
-          backgroundColor: ConstColors.darkBlue,
-          title: Text(
-            widget.program.title,
-            style: GoogleFonts.tajawal(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
-          ),
-          centerTitle: true,
-          iconTheme: const IconThemeData(color: Colors.white),
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(bottom: Radius.circular(15)),
-          ),
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // العنوان الرئيسي
-              Padding(
-                padding: const EdgeInsets.only(right: 8.0),
-                child: Text(
-                  "تفاصيل البرنامج",
-                  style: GoogleFonts.tajawal(
-                    color: ConstColors.darkBlue,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 26,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 5),
-              Divider(
-                color: ConstColors.darkBlue.withOpacity(0.3),
-                thickness: 1,
-                endIndent: 8,
-                height: 20,
-              ),
-              const SizedBox(height: 20),
 
-              // بطاقة المعلومات
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+    return BlocProvider(
+      create: (context) => GetProgrambyIDCubit()..getProgrambyID(),
+
+      child: Builder(
+        builder: (context) {
+          final getCubit = GetProgrambyIDCubit.get(context); // ✅ خزنا الكيوبت هون
+
+          return BlocConsumer<GetProgrambyIDCubit,GetProgrambyIDStates>(
+
+            listener: (context, state) {
+
+            },
+            builder: (context, state) {
+              return  Directionality(
+                textDirection: TextDirection.rtl,
+                child: ConditionalBuilder(
+                  condition:  state is! GetProgrambyIDLoadingState,
+                  builder:(context) {
+                    final model =GetProgrambyIDCubit.get(context).programbyIDModel;
+                    SetMaxVolunteersModel modelVolunteers;
+                    return Scaffold(
+                      backgroundColor: Colors.grey.shade50,
+                      appBar: AppBar(
+                        backgroundColor: ConstColors.darkBlue,
+                        title: Text(
+                          // widget.program.title,
+                          model.data.ProgramName,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 22,
+                          ),
+                        ),
+                        centerTitle: true,
+                        iconTheme: const IconThemeData(color: Colors.white),
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(bottom: Radius.circular(15)),
+                        ),
+                      ),
+                      body: SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // العنوان الرئيسي
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8.0),
+                              child: Text(
+                                "تفاصيل البرنامج",
+                                style: TextStyle(
+                                  color: ConstColors.darkBlue,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 26,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Divider(
+                              color: ConstColors.darkBlue.withOpacity(0.3),
+                              thickness: 1,
+                              endIndent: 8,
+                              height: 20,
+                            ),
+                            const SizedBox(height: 20),
+
+                            // بطاقة المعلومات
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(15),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.1),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+                              child: Column(
+                                children: [
+                                  _buildInfoItem(
+                                    icon: Icons.flag,
+                                    label: "اسم البرنامج",
+                                    // value: widget.program.title,
+                                    value: model.data.ProgramName
+                                  ),
+                                  const SizedBox(height: 20),
+                                  _buildInfoItem(
+                                    icon: Icons.admin_panel_settings,
+                                    label: "اسم الأدمن",
+                                    value: model.data.Admin,
+                                  ),
+                                  const SizedBox(height: 20),
+                                  _buildInfoItem(
+                                    icon: Icons.groups,
+                                    label: "عدد المتطوعين في البرنامج",
+                                    // value: numParticipants.toString(),
+                                    value: '${model.data.ActualVolunteers}',
+                                  ),
+                                  const SizedBox(height: 20),
+                                  _buildVolunteersSection(model,getCubit),
+                                  const SizedBox(height: 20),
+                                  _buildWorkTimesSection (model,getCubit),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  } ,
+                  fallback:(contex)=>Center(child: CircularProgressIndicator(color: ConstColors.darkBlue ,)) ,
+
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
-                child: Column(
-                  children: [
-                    _buildInfoItem(
-                      icon: Icons.flag,
-                      label: "اسم البرنامج",
-                      value: widget.program.title,
-                    ),
-                    const SizedBox(height: 20),
-                    _buildInfoItem(
-                      icon: Icons.admin_panel_settings,
-                      label: "اسم الأدمن",
-                      value: adminName,
-                    ),
-                    const SizedBox(height: 20),
-                    _buildInfoItem(
-                      icon: Icons.groups,
-                      label: "عدد المنتسبين",
-                      value: numParticipants.toString(),
-                    ),
-                    const SizedBox(height: 20),
-                    _buildVolunteersSection(),
-                    const SizedBox(height: 20),
-                    _buildWorkTimesSection (),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+              );
+            },
+          );
+        }
       ),
     );
   }
@@ -445,7 +718,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
             children: [
               Text(
                 label,
-                style: GoogleFonts.tajawal(
+                style: TextStyle(
                   color: Colors.grey.shade700,
                   fontSize: 14,
                 ),
@@ -453,7 +726,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               const SizedBox(height: 4),
               Text(
                 value,
-                style: GoogleFonts.tajawal(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
                 ),
@@ -465,7 +738,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     );
   }
 
-  Widget _buildVolunteersSection() {
+  Widget _buildVolunteersSection(GetProgrambyIDModel model,GetProgrambyIDCubit getCubit) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -486,19 +759,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "عدد المتطوعين",
-                        style: GoogleFonts.tajawal(
+                        "العدد الأقصى للمتطوعين في البرنامج",
+                        style: TextStyle(
                           fontSize: 14,
                           color: Colors.grey.shade700,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        numVolunteers == null ? "لم يتم التعيين" : numVolunteers.toString(),
-                        style: GoogleFonts.tajawal(
+                        model.data.MaxVolunteers == null ? "لم يتم التعيين" :  model.data.MaxVolunteers.toString(),
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: numVolunteers == null ? Colors.grey : ConstColors.darkBlue,
+                          color: model.data.MaxVolunteers == null ? Colors.grey : ConstColors.darkBlue,
                         ),
                       ),
                     ],
@@ -512,7 +785,10 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         SizedBox(
           width: 100,
           child: ElevatedButton(
-            onPressed: _showEditVolunteersDialog,
+            onPressed: () {
+              _showEditVolunteersDialog( getCubit, model);
+            },
+            // _showEditVolunteersDialog,
             style: ElevatedButton.styleFrom(
               backgroundColor: ConstColors.orange,
               foregroundColor: Colors.white,
@@ -526,9 +802,17 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               children: [
                 const Icon(Icons.edit, size: 18),
                 const SizedBox(width: 6),
+                model.data.MaxVolunteers == null ?
+                Text(
+                  'تعيين',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ) :
                 Text(
                   'تعديل',
-                  style: GoogleFonts.tajawal(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -540,9 +824,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       ],
     );
   }
-  Widget _buildWorkTimesSection() {
-    final periodNames = {1: 'صباحًا', 2: 'مساءً'};
-    final days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  Widget _buildWorkTimesSection(GetProgrambyIDModel model,GetProgrambyIDCubit getCubit) {
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -564,21 +846,52 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("الأوقات المتاحة", style: GoogleFonts.tajawal(fontSize: 14, color: Colors.grey.shade700)),
+                      Text("الأوقات المتاحة", style: TextStyle(fontSize: 14, color: Colors.grey.shade700)),
                       const SizedBox(height: 4),
-                      if (workTimes.isEmpty)
-                        Text("لم يتم التعيين", style: GoogleFonts.tajawal(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.grey))
+
+                      if (model.data.WorkTimes.isEmpty)
+                        Text("لم يتم التعيين", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.grey))
                       else
-                        ...workTimes.expand((w) => w.periods.map((p) => Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: Text(
-                            "${days[w.weekDayID - 1]} - ${periodNames[p.timePeriodID]}: ${p.startTime} - ${p.endTime}",
-                            style: GoogleFonts.tajawal(fontSize: 16, fontWeight: FontWeight.bold, color: ConstColors.darkBlue),
-                          ),
-                        ))),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: model.data.WorkTimes.map((time) {
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Text(
+                                time,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: ConstColors.darkBlue,
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
                     ],
                   ),
-                ),
+                )
+
+                // Expanded(
+                //   child: Column(
+                //     crossAxisAlignment: CrossAxisAlignment.start,
+                //     children: [
+                //       Text("الأوقات المتاحة", style: TextStyle(fontSize: 14, color: Colors.grey.shade700)),
+                //       const SizedBox(height: 4),
+                //       if ( model.data.WorkTimes.isEmpty)
+                //         Text("لم يتم التعيين", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.grey))
+                //       else
+                //             Padding(
+                //           padding: const EdgeInsets.only(top: 4.0),
+                //           child: Text(
+                //             model.data.WorkTimes.toString(),
+                //             // "${days[w.weekDayID - 1]} - ${periodNames[p.timePeriodID]}: ${p.startTime} - ${p.endTime}",
+                //             style: GoogleFonts.tajawal(fontSize: 16, fontWeight: FontWeight.bold, color: ConstColors.darkBlue),
+                //           ),
+                //         ),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -587,7 +900,12 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         SizedBox(
           width: 100,
           child: ElevatedButton(
-            onPressed: _showAddTimeDialog,
+
+            onPressed:
+            // _showAddTimeDialog,
+                () {
+              _showAddTimeDialog(getCubit );
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: ConstColors.orange,
               foregroundColor: Colors.white,
@@ -602,8 +920,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                 const Icon(Icons.edit_calendar, size: 18),
                 const SizedBox(width: 6),
                 Text(
-                  workTimes.isEmpty ? 'تعديل' : 'إضافة',
-                  style: GoogleFonts.tajawal(
+                  model.data.WorkTimes.isEmpty ? 'إضافة' : 'تعديل',
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -617,17 +935,46 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   }
 
 }
-class TimePeriod {
-  final int timePeriodID;
-  final String startTime;
-  final String endTime;
 
-  TimePeriod({required this.timePeriodID, required this.startTime, required this.endTime});
+class TimePeriod {
+  int timePeriodID;
+  String startTime;
+  int startPeriodId;
+  String endTime;
+  int endPeriodId;
+
+  TimePeriod({
+    required this.timePeriodID,
+    required this.startTime,
+    required this.startPeriodId,
+    required this.endTime,
+    required this.endPeriodId,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'TimePeriodID': timePeriodID,
+      'StartTime': startTime,
+      'StartPeriodId': startPeriodId,
+      'EndTime': endTime,
+      'EndPeriodId': endPeriodId,
+    };
+  }
+
 }
 
 class WorkTime {
-  final int weekDayID;
-  final List<TimePeriod> periods;
+  List<int> weekDays;
+  List<TimePeriod> periods;
 
-  WorkTime({required this.weekDayID, required this.periods});
+  WorkTime({required this.weekDays, required this.periods});
+
+  Map<String, dynamic> toJson() {
+    return {
+      'WeekDays': weekDays,
+      'Periods': periods.map((p) => p.toJson()).toList(),
+    };
+  }
+
+
 }

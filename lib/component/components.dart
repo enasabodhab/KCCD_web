@@ -211,7 +211,7 @@ void showTopLeftSnackbar(BuildContext context, String message, {bool isError = f
             children: [
               Icon(
                 isError ? Icons.error : Icons.check_circle,
-                color: ConstColors.darkBlue,  // لون الأيقونة أزرق داكن
+                color: isError ?Colors.red: ConstColors.darkBlue,  // لون الأيقونة أزرق داكن
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -219,7 +219,7 @@ void showTopLeftSnackbar(BuildContext context, String message, {bool isError = f
                 child: Text(
                   message,
                   style: GoogleFonts.cairo(
-                    color: ConstColors.darkBlue,  // لون النص أزرق داكن
+                    color: isError ?Colors.red:ConstColors.darkBlue,  // لون النص أزرق داكن
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
                   ),
@@ -228,7 +228,7 @@ void showTopLeftSnackbar(BuildContext context, String message, {bool isError = f
               const SizedBox(width: 8),
               GestureDetector(
                 onTap: () => overlayEntry.remove(),
-                child: Icon(Icons.close, color: ConstColors.darkBlue, size: 20),
+                child: Icon(Icons.close, color:isError ?Colors.red: ConstColors.darkBlue, size: 20),
               ),
             ],
           ),
@@ -239,7 +239,7 @@ void showTopLeftSnackbar(BuildContext context, String message, {bool isError = f
 
   overlay?.insert(overlayEntry);
 
-  Future.delayed(const Duration(seconds: 3)).then((_) {
+  Future.delayed(const Duration(seconds: 4)).then((_) {
     overlayEntry.remove();
   });
 }
@@ -642,8 +642,10 @@ Widget buildTextFormField({
   bool obscureText = false,
   bool isPasswordVisible = false,
   VoidCallback? onTogglePasswordVisibility,
+  IconData? prefixIcon,
+
 }) {
-  IconData? prefixIcon;
+  // IconData? prefixIcon;
   if (label == 'البريد الإلكتروني') {
     prefixIcon = Icons.email_outlined;
   } else if (label == 'كلمة المرور') {
@@ -830,5 +832,4 @@ Widget programSelectorField({
     ),
   );
 }
-
 
