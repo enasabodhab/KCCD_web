@@ -4,6 +4,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import 'AdultsCoursesTabAdmin.dart';
+import 'AlertViewScreenSuperAdmin.dart';
+import 'CoursesSidebarScreenAdmin.dart';
+import 'KafalaCoursesTabAdmin.dart';
+import 'KidsCoursesTabAdmin.dart';
 import 'SuperAdminAddAdmin1.dart';
 import 'SuperAdminAddAdmin2.dart';
 import 'SuperAdminAddAdmin3.dart';
@@ -23,10 +28,16 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
   bool isSidebarExpanded = true;
   int selectedIndex = 0;
   bool _showDialogOnce = false;
+  bool showCourseSubmenu = true;
 
   final List<Widget> screens = [
     SuperadminviewallProgram(),
     AdminManagementScreen(),
+    AlertViewScreen(),
+    KafalaCoursesTab(),                 // 3
+    AdultsCoursesTab(),                 // 4
+    KidsCoursesTab(),                   // 5
+
   ];
 
   @override
@@ -296,6 +307,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             });
                           },
                         ),
+
                         buildMenuItem(
                           title: ConstStrings.AllAdmins,
                           selectedIndex: selectedIndex,
@@ -307,6 +319,59 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             });
                           },
                         ),
+                        buildMenuItem(
+                          title:" التنبيهات ",
+                          selectedIndex: selectedIndex,
+                          index: 2,
+                          icon: Icons.alarm,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 2;
+                            });
+                          },
+                        ),
+                        buildSidebarExpandableMenu(
+                          title: "الدورات",
+                          icon: Icons.menu_book,
+                          isExpanded: showCourseSubmenu,
+                          isSidebarExpanded: isSidebarExpanded,
+                          onToggle: () {
+                            setState(() {
+                              showCourseSubmenu = !showCourseSubmenu;
+                            });
+                          },
+                          subItems: [
+                            {
+                              'label': "دورات الكفالة",
+                              'icon': Icons.bookmark,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 3;
+                                });
+                              },
+                            },
+                            {
+                              'label': "دورات الكبار",
+                              'icon': Icons.group,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 4;
+                                });
+                              },
+                            },
+                            {
+                              'label': "دورات الصغار",
+                              'icon': Icons.child_care,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 5;
+                                });
+                              },
+                            },
+                          ],
+                        ),
+
+
                       ],
                     ),
                   ),

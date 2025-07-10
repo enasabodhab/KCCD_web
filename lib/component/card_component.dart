@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../constant/colors.dart';
-Widget buildCustomCard({required Widget child,required IconData icon}) {
+Widget buildCustomCard({Widget? child, IconData? icon, double iconSize = 40}) {
   return Card(
-    margin: EdgeInsets.all(2),
+    margin: const EdgeInsets.all(2),
     child: Padding(
-      padding: EdgeInsets.all(5),
+      padding: const EdgeInsets.all(5),
       child: Container(
         width: 300,
         height: 300,
@@ -29,35 +29,32 @@ Widget buildCustomCard({required Widget child,required IconData icon}) {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: ConstColors.orange,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10.0),
               child: Center(
-                  child:
-                  Container(
-                    height: 60,
-                    width: 60,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(30)),
-                    child: FittedBox(
-                      fit: BoxFit.cover,
-                      child: Icon(
-                        icon ,
-                        color:ConstColors.darkBlue ,
-                      ),
+                child: Container(
+                  height: 60,
+                  width: 60,
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(30)),
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    child: Icon(
+                      icon,
+                      color: ConstColors.darkBlue,
+                      size: iconSize,
                     ),
-                  )
-
+                  ),
+                ),
               ),
             ),
-
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: SingleChildScrollView(
-                  child: child,
+                  child: child ?? const SizedBox(),
                 ),
               ),
             ),
