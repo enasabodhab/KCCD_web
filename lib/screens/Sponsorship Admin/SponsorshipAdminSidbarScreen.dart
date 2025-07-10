@@ -10,10 +10,17 @@ import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import 'SponsorshipAdminChecklistScreen.dart';
+import 'SponsorshipAdminClothingAndShoseDistributionsRecordsScreen.dart';
+import 'SponsorshipAdminClothingAndShoseInKindDonationsScreen.dart';
 import 'SponsorshipAdminClothingAndShoseDistributionsScreen.dart';
 import 'SponsorshipAdminFamiliesScreen.dart';
 import 'SponsorshipAdminGuaranteeRequestsScreen.dart';
+import 'SponsorshipAdminNotificationsScreen.dart';
+import 'SponsorshipAdminOtherDistributionsRecordsScreen.dart';
+import 'SponsorshipAdminOtherDistributionsScreen.dart';
+import 'SponsorshipAdminStationeryDistributionsRecordsScreen.dart';
 import 'SponsorshipAdminStationeryDistributionsScreen.dart';
+import 'SponsorshipAdminStationeryInKindDonationsScreen.dart';
 import 'SponsorshipAdminTasksVolunteerScreen.dart';
 import 'SponsorshipAdminViewVolunteerScreen.dart';
 
@@ -26,7 +33,11 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
   bool isSidebarExpanded = true;
   int selectedIndex = 0;
   bool showFamilySubmenu = false;
+  bool showInKindDonationsSubmenu = false;
   bool showDistributionsSubmenu = false;
+  bool showDistributionRecordsSubmenu = false;
+
+
 
 
   final List<Widget> screens = [
@@ -35,10 +46,17 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     SponsorshipAdminSOS_Screen(),
     SponsorshipAdminChecklistScreen(),
     SponsorshipAdminGuaranteeRequestsScreen(),
+    SponsorshipAdminClothingAndShoseInKindDonationsScreen(),
+    SponsorshipAdminStationeryInKindDonationsScreen(),
     SponsorshipAdminClothingAndShoseDistributionsScreen(),
     SponsorshipAdminStationeryDistributionsScreen(),
+    SponsorshipAdminOtherDistributionsScreen(),
+    SponsorshipAdminClothingAndShoseDistributionsRecordsScreen(),
+    SponsorshipAdminStationeryDistributionsRecordsScreen(),
+    SponsorshipAdminOtherDistributionsRecordsScreen(),
     SponsorshipAdminViewVolunteerScreen(),
     SponsorshipAdminTasksVolunteerScreen(),
+    SponsorshipAdminNotificationsScreen(),
   ];
 
   @override
@@ -148,11 +166,11 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                         buildSidebarExpandableMenu(
                           title: ConstStrings.In_kindDonations,
                           icon: Icons.volunteer_activism_sharp,
-                          isExpanded: showDistributionsSubmenu,
+                          isExpanded: showInKindDonationsSubmenu,
                           isSidebarExpanded: isSidebarExpanded,
                           onToggle: () {
                             setState(() {
-                              showDistributionsSubmenu = !showDistributionsSubmenu;
+                              showInKindDonationsSubmenu = !showInKindDonationsSubmenu;
                               // selectedIndex = 6;
                             });
                           },
@@ -179,14 +197,102 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
 
                           ],
                         ),
+                        buildSidebarExpandableMenu(
+                          title: ConstStrings.Distributions,
+                          icon: Icons.volunteer_activism_outlined,
+                          isExpanded: showDistributionsSubmenu,
+                          isSidebarExpanded: isSidebarExpanded,
+                          onToggle: () {
+                            setState(() {
+                              showDistributionsSubmenu = !showDistributionsSubmenu;
+                              // selectedIndex = 6;
+                            });
+                          },
+                          subItems: [
+                            {
+                              'label': ConstStrings.ClothingAndShoes,
+                              'icon': Icons.checkroom,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 7;
+                                });
+                              },
+                            },
+                            {
+                              'label':ConstStrings.Stationery,
+                              'icon': Icons.menu_book,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 8;
+
+                                });
+                              },
+                            },
+                            {
+                              'label':ConstStrings.Other,
+                              'icon': Icons.info_outline,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 9;
+
+                                });
+                              },
+                            },
+
+                          ],
+                        ),
+                        buildSidebarExpandableMenu(
+                          title: ConstStrings.DistributionRecords,
+                          icon: Icons.file_copy_outlined,
+                          isExpanded: showDistributionRecordsSubmenu,
+                          isSidebarExpanded: isSidebarExpanded,
+                          onToggle: () {
+                            setState(() {
+                              showDistributionRecordsSubmenu = !showDistributionRecordsSubmenu;
+                              // selectedIndex = 6;
+                            });
+                          },
+                          subItems: [
+                            {
+                              'label': ConstStrings.ClothingAndShoes,
+                              'icon': Icons.checkroom,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 10;
+                                });
+                              },
+                            },
+                            {
+                              'label':ConstStrings.Stationery,
+                              'icon': Icons.menu_book,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 11;
+
+                                });
+                              },
+                            },
+                            {
+                              'label':ConstStrings.Other,
+                              'icon': Icons.info_outline,
+                              'onTap': () {
+                                setState(() {
+                                  selectedIndex = 12;
+
+                                });
+                              },
+                            },
+
+                          ],
+                        ),
                         buildMenuItem(
                           title: ConstStrings.volunteers,
                           selectedIndex: selectedIndex,
-                          index: 7,
+                          index: 13,
                           icon:Icons.people_alt ,
                           onToggle: () {
                             setState(() {
-                              selectedIndex = 7;
+                              selectedIndex = 13;
                             });
                           },
                           // ConstStrings.guaranteeRequests, 2, Icons.people
@@ -194,11 +300,23 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                         buildMenuItem(
                           title: ConstStrings.VolunteerTasks,
                           selectedIndex: selectedIndex,
-                          index: 8,
+                          index: 14,
                           icon:Icons.task_outlined ,
                           onToggle: () {
                             setState(() {
-                              selectedIndex = 8;
+                              selectedIndex = 14;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
+                        ),
+                        buildMenuItem(
+                          title: 'التنبيهات',
+                          selectedIndex: selectedIndex,
+                          index: 15,
+                          icon:Icons.alarm_on ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 15;
                             });
                           },
                           // ConstStrings.guaranteeRequests, 2, Icons.people

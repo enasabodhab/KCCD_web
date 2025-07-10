@@ -1,7 +1,7 @@
 import '../../Save_thing.dart';
 
 
-const BaseUrl = 'https://gracious-pare.90-153-255-247.plesk.page/api/';
+const BaseUrl = 'http://192.168.76.118:8000/api/';
 
 
 const LOGIN='auth/login';
@@ -18,4 +18,8 @@ const RejectVolunteerRequest='RejectVolunteerRequest';
 
 const GetAllVolunteerRequests='GetAllVolunteerRequests';
 const AcceptVolunteerRequest='AcceptVolunteerRequest';
+const DeleteAdmin='DeleteAdmin';
+const ClearKCCDProgramWorkTimes='ClearKCCDProgramWorkTimes';
+
+
 

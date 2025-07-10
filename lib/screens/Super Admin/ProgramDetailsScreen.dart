@@ -6,6 +6,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/bloc/GetProgrambyID%20cubit/GetProgrambyID_state.dart';
 import 'package:kccd_web/component/dialog_component.dart';
 import 'package:kccd_web/models/GetProgrambyID_model.dart';
+import '../../bloc/ClearKCCDProgramWorkTimes cubit/ClearKCCDProgramWorkTimes_cubit.dart';
+import '../../bloc/ClearKCCDProgramWorkTimes cubit/ClearKCCDProgramWorkTimes_state.dart';
 import '../../bloc/GetProgrambyID cubit/GetProgrambyID_cubit.dart';
 import '../../bloc/SetKCCDProgramWorkTimes cubit/SetKCCDProgramWorkTimes_cubit.dart';
 import '../../bloc/SetKCCDProgramWorkTimes cubit/SetKCCDProgramWorkTimes_state.dart';
@@ -767,11 +769,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        model.data.MaxVolunteers == null ? "لم يتم التعيين" :  model.data.MaxVolunteers.toString(),
+                        model.data.MaxVolunteers == 0 ? "لم يتم التعيين" :  model.data.MaxVolunteers.toString(),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: model.data.MaxVolunteers == null ? Colors.grey : ConstColors.darkBlue,
+                          color: model.data.MaxVolunteers == 0 ? Colors.grey : ConstColors.darkBlue,
                         ),
                       ),
                     ],
@@ -788,7 +790,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
             onPressed: () {
               _showEditVolunteersDialog( getCubit, model);
             },
-            // _showEditVolunteersDialog,
             style: ElevatedButton.styleFrom(
               backgroundColor: ConstColors.orange,
               foregroundColor: Colors.white,
@@ -802,7 +803,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               children: [
                 const Icon(Icons.edit, size: 18),
                 const SizedBox(width: 6),
-                model.data.MaxVolunteers == null ?
+                model.data.MaxVolunteers == 0 ?
                 Text(
                   'تعيين',
                   style: TextStyle(
@@ -872,26 +873,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                   ),
                 )
 
-                // Expanded(
-                //   child: Column(
-                //     crossAxisAlignment: CrossAxisAlignment.start,
-                //     children: [
-                //       Text("الأوقات المتاحة", style: TextStyle(fontSize: 14, color: Colors.grey.shade700)),
-                //       const SizedBox(height: 4),
-                //       if ( model.data.WorkTimes.isEmpty)
-                //         Text("لم يتم التعيين", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.grey))
-                //       else
-                //             Padding(
-                //           padding: const EdgeInsets.only(top: 4.0),
-                //           child: Text(
-                //             model.data.WorkTimes.toString(),
-                //             // "${days[w.weekDayID - 1]} - ${periodNames[p.timePeriodID]}: ${p.startTime} - ${p.endTime}",
-                //             style: GoogleFonts.tajawal(fontSize: 16, fontWeight: FontWeight.bold, color: ConstColors.darkBlue),
-                //           ),
-                //         ),
-                //     ],
-                //   ),
-                // ),
               ],
             ),
           ),
@@ -902,7 +883,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
           child: ElevatedButton(
 
             onPressed:
-            // _showAddTimeDialog,
                 () {
               _showAddTimeDialog(getCubit );
             },
@@ -928,6 +908,81 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                 ),
               ],
             ),
+          ),
+        ),
+        const SizedBox(width: 5),
+        model.data.WorkTimes.isEmpty ? SizedBox()
+            :
+        BlocProvider(
+          create: (context) => ClearKCCDProgramWorkTimesCubit(),
+          child:  BlocConsumer<ClearKCCDProgramWorkTimesCubit, ClearKCCDProgramWorkTimesState>(
+            listener: (context, state) {
+              if (state is ClearKCCDProgramWorkTimesSuccessState) {
+                Navigator.of(context).pop(); // إغلاق النافذة
+                   getCubit.getProgrambyID();
+                showTopLeftSnackbar(context, ClearKCCDProgramWorkTimesCubit.get(context).clearKCCDProgramWorkTimesModel!.message);
+              } else if (state is ClearKCCDProgramWorkTimesErrorState) {
+                Navigator.of(context).pop(); // إغلاق النافذة
+                showTopLeftSnackbar(context, state.error, isError: true);
+              }
+            },
+            builder: (context, state) {
+              return  SizedBox(
+                width: 100,
+                child: Tooltip(
+                  message: 'حذف الأوقات المتاحة المعينة',
+
+                  child: ElevatedButton(
+
+                    onPressed:
+                        () {
+                          showCustomDialog(
+                            customHeight: 300,
+                            customWidth: 300,
+                            context: context,
+                            title: "تأكيد حذف الأوقات المتاحة المعينة",
+                            contentBuilder: (_) => [
+                              const Text("هل أنت متأكد أنك تريد حذف الأوقات المتاحة المعينة؟",
+                                  style: TextStyle(fontSize: 16)),
+                            ],
+                            primaryButtonText: "تأكيد",
+                            primaryButtonIcon: Icons.check,
+                            primaryButtonAction: () {
+                              ClearKCCDProgramWorkTimesCubit.get(context).clearKCCDProgramWorkTimes();
+                            },
+                            secondaryButtonText: "تجاهل",
+                            secondaryButtonIcon: Icons.cancel,
+                            secondaryButtonAction: () {
+                              Navigator.of(context).pop(); // فقط أغلق النافذة
+                            },
+                          );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.delete_forever, size: 18),
+                        const SizedBox(width: 6),
+                        Text(
+                          'حذف' ,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ],

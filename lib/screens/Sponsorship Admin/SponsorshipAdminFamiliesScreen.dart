@@ -323,16 +323,7 @@ return   Row(
                     });
                   },      ),
                 infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
-                // infoDropdownFormField(
-                //   label: "الجنس",
-                //   options: ["ذكر", "أنثى"],
-                //   selectedValue: selectedGender,
-                //   onChanged: (value) {
-                //     setState(() {
-                //       selectedGender = value;
-                //     });
-                //   },
-                // ),
+
 
               ],
               primaryButtonText: ConstStrings.Confirmation,
@@ -375,9 +366,308 @@ return   Row(
                 // ),
 
               ],
-              primaryButtonText: ConstStrings.Confirmation,
-              primaryButtonIcon: Icons.check,
-              primaryButtonAction: () {},
+              primaryButtonText: 'التالي',
+              primaryButtonIcon: Icons.arrow_forward,
+              primaryButtonAction: () {
+                List<Map<String, dynamic>> gradeItems = [
+                  {"grade": "الأول", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الثاني", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الثالث", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الرابع", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الخامس", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "السادس", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "السابع", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الثالث", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الرابع", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "الخامس", "students": 40, "bags": 40, "selected": false},
+                  {"grade": "السادس", "students": 40, "bags": 40, "selected": false},
+
+                ];
+
+                showCustomDialog(
+                  context: context,
+                  title: 'القرطاسية',
+                  primaryButtonText: ConstStrings.Confirmation,
+                  primaryButtonIcon: Icons.check,
+                  primaryButtonAction: () {
+                    final selectedGrades = gradeItems
+                        .where((element) => element['selected'] == true)
+                        .toList();
+
+                    print("المختارات: $selectedGrades"); // 🟡 استبدله بطلب API
+                    Navigator.pop(context);
+                  },
+                  secondaryButtonText: 'السابق',
+                  secondaryButtonIcon: Icons.arrow_back,
+                  secondaryButtonAction: () {
+                    Navigator.pop(context);
+                  },
+                  // // contentBuilder: (setStateDialog) => [
+                  // //   Row(
+                  // //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  // //     children: const [
+                  // //       Text('الصف', style: TextStyle(fontWeight: FontWeight.bold)),
+                  // //       Text('عدد الحقائب المتاحة', style: TextStyle(fontWeight: FontWeight.bold)),
+                  // //       Text('عدد الطلاب', style: TextStyle(fontWeight: FontWeight.bold)),
+                  // //
+                  // //     ],
+                  // //   ),
+                  // //   const Divider(color: Colors.teal),
+                  // //   const SizedBox(height: 10),
+                  // //   ...gradeItems.map((item) {
+                  // //     return Padding(
+                  // //       padding: const EdgeInsets.symmetric(vertical: 6.0),
+                  // //       child: Row(
+                  // //         children: [
+                  // //
+                  // //           Expanded(
+                  // //             flex: 1,
+                  // //             child: Text(item['grade'], textAlign: TextAlign.center),
+                  // //           ),
+                  // //           Expanded(
+                  // //             flex: 2,
+                  // //             child: Text("${item['bags']}", textAlign: TextAlign.center),
+                  // //           ),
+                  // //           Expanded(
+                  // //             flex: 2,
+                  // //             child: Text("${item['students']}", textAlign: TextAlign.center),
+                  // //           ),
+                  // //           Checkbox(
+                  // //             value: item['selected'],
+                  // //             onChanged: (value) {
+                  // //               setStateDialog(() {
+                  // //                 item['selected'] = value;
+                  // //               });
+                  // //             },
+                  // //           ),
+                  // //         ],
+                  // //       ),
+                  // //     );
+                  // //   }).toList(),
+                  // // ],
+                  //   contentBuilder: (setStateDialog) => [
+                  //     Container(
+                  //       decoration: BoxDecoration(
+                  //         border: Border.all(color: Colors.teal.shade300),
+                  //         borderRadius: BorderRadius.circular(8),
+                  //       ),
+                  //       child: Column(
+                  //         children: [
+                  //           // ✅ رأس الجدول
+                  //           Container(
+                  //             padding: const EdgeInsets.symmetric(vertical: 12),
+                  //             decoration: BoxDecoration(
+                  //               color: Colors.teal.shade50,
+                  //               border: Border(
+                  //                 bottom: BorderSide(color: Colors.teal.shade200),
+                  //               ),
+                  //             ),
+                  //             child: Row(
+                  //               children: const [
+                  //                 Expanded(
+                  //                   flex: 2,
+                  //                   child: Center(
+                  //                     child: Text('الصف', style: TextStyle(fontWeight: FontWeight.bold)),
+                  //                   ),
+                  //                 ),
+                  //                 Expanded(
+                  //                   flex: 2,
+                  //                   child: Center(
+                  //                     child: Text('عدد الطلاب', style: TextStyle(fontWeight: FontWeight.bold)),
+                  //                   ),
+                  //                 ),
+                  //                 Expanded(
+                  //                   flex: 2,
+                  //                   child: Center(
+                  //                     child: Text('عدد الحقائب المتاحة', style: TextStyle(fontWeight: FontWeight.bold)),
+                  //                   ),
+                  //                 ),
+                  //                 Expanded(
+                  //                   flex: 1,
+                  //                   child: Center(
+                  //                     child: Text('اختيار', style: TextStyle(fontWeight: FontWeight.bold)),
+                  //                   ),
+                  //                 ),
+                  //               ],
+                  //             ),
+                  //           ),
+                  //
+                  //           // ✅ صفوف الجدول
+                  //           ...gradeItems.map((item) {
+                  //             return Container(
+                  //               decoration: BoxDecoration(
+                  //                 border: Border(
+                  //                   bottom: BorderSide(color: Colors.grey.shade200),
+                  //                 ),
+                  //               ),
+                  //               child: Padding(
+                  //                 padding: const EdgeInsets.symmetric(vertical: 10),
+                  //                 child: Row(
+                  //                   children: [
+                  //                     Expanded(
+                  //                       flex: 2,
+                  //                       child: Center(
+                  //                         child: Text(
+                  //                           item['grade'],
+                  //                           style: const TextStyle(fontSize: 14),
+                  //                         ),
+                  //                       ),
+                  //                     ),
+                  //                     Expanded(
+                  //                       flex: 2,
+                  //                       child: Center(
+                  //                         child: Text(
+                  //                           "${item['students']}",
+                  //                           style: const TextStyle(fontSize: 14),
+                  //                         ),
+                  //                       ),
+                  //                     ),
+                  //                     Expanded(
+                  //                       flex: 2,
+                  //                       child: Center(
+                  //                         child: Text(
+                  //                           "${item['bags']}",
+                  //                           style: const TextStyle(fontSize: 14),
+                  //                         ),
+                  //                       ),
+                  //                     ),
+                  //                     Expanded(
+                  //                       flex: 1,
+                  //                       child: Center(
+                  //                         child: Checkbox(
+                  //                           value: item['selected'],
+                  //                           onChanged: (value) {
+                  //                             setStateDialog(() {
+                  //                               item['selected'] = value;
+                  //                             });
+                  //                           },
+                  //                         ),
+                  //                       ),
+                  //                     ),
+                  //                   ],
+                  //                 ),
+                  //               ),
+                  //             );
+                  //           }).toList(),
+                  //         ],
+                  //       ),
+                  //     ),
+                  //   ]
+                    contentBuilder: (setStateDialog) => [
+                      const SizedBox(height: 6),
+                      Text(
+                        "يرجى اختيار الصف الدراسي المراد توزيع القرطاسية له بحيث يتوافق عدد الطلاب مع عدد الحقائب المتاحة  .",
+                        style: TextStyle(color: Colors.grey[600]),
+                      ),
+                      const SizedBox(height: 20),
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: ConstColors.darkBlue),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min, // ✅ مهم حتى ما يصير conflict مع Expanded
+                          children: [
+
+                            // ✅ رأس الجدول (ثابت)
+                            Container(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              decoration: BoxDecoration(
+                                color: ConstColors.darkBlue,
+                                border: Border(
+                                  bottom: BorderSide(color: ConstColors.darkBlue),
+                                ),
+                              ),
+                              child: Row(
+                                children: const [
+                                  Expanded(
+                                    flex: 2,
+                                    child: Center(child: Text('الصف', style: TextStyle(fontWeight: FontWeight.bold,
+                                    color: ConstColors.white
+                                    ),)),
+                                  ),
+                                  Expanded(
+                                    flex: 2,
+                                    child: Center(child: Text('عدد الطلاب', style: TextStyle(fontWeight: FontWeight.bold,
+                                        color: ConstColors.white))),
+                                  ),
+                                  Expanded(
+                                    flex: 2,
+                                    child: Center(child: Text('عدد الحقائب المتاحة', style: TextStyle(fontWeight: FontWeight.bold,
+                                        color: ConstColors.white))),
+                                  ),
+                                  Expanded(
+                                    flex: 1,
+                                    child: Center(child: Text('اختيار', style: TextStyle(fontWeight: FontWeight.bold,
+                                        color: ConstColors.white))),
+                                  ),
+                                ],
+                              ),
+                            ),
+
+                            // ✅ جدول العناصر بسكرول داخلي وارتفاع محدد
+                            SizedBox(
+                              height: 360, // 🔸 حدّد ارتفاع مناسب حسب حجم الديالوغ
+                              child: ListView.builder(
+                                itemCount: gradeItems.length,
+                                itemBuilder: (context, index) {
+                                  final item = gradeItems[index];
+                                  return Container(
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        bottom: BorderSide(color: Colors.grey.shade200),
+                                      ),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 10),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            flex: 2,
+                                            child: Center(
+                                              child: Text(item['grade'], style: const TextStyle(fontSize: 14)),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            flex: 2,
+                                            child: Center(
+                                              child: Text("${item['students']}", style: const TextStyle(fontSize: 14)),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            flex: 2,
+                                            child: Center(
+                                              child: Text("${item['bags']}", style: const TextStyle(fontSize: 14)),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            flex: 1,
+                                            child: Center(
+                                              child: Checkbox(
+                                                value: item['selected'],
+                                                onChanged: (value) {
+                                                  setStateDialog(() {
+                                                    item['selected'] = value;
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ]
+
+                );
+
+              },
               secondaryButtonText: ConstStrings.Ignore,
               secondaryButtonIcon: Icons.undo,
               secondaryButtonAction: () => Navigator.pop(context));
@@ -389,7 +679,7 @@ return   Row(
         else if (value == ConstStrings.Other) {
           showCustomDialog(
               context: context,
-              title: '',
+              title: 'توزيع منوع',
               contentBuilder: (setStateDialog)=> [
                 inputField(label: ConstStrings.NameOfDistribution, controller: TextEditingController()),
                 categorySelector(
@@ -496,8 +786,8 @@ return  Expanded(
             left: 20,
             child: TextButton(
               onPressed: () {
-                Navigat_To(context,SponsorshipAdminFamilyInformationScreen());
-                // Navigat_To(context,SponsorshipAdminChildInformationScreen());
+                // Navigat_To(context,SponsorshipAdminFamilyInformationScreen());
+                Navigat_To(context,SponsorshipAdminChildInformationScreen());
 
               },
               child: Text(ConstStrings.Details,

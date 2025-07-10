@@ -1,425 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/component/button_component.dart';
 
 import '../constant/colors.dart';
 
-// void showCustomDialog({
-//   required BuildContext context,
-//   required String title,
-//
-//   required List<Map<String, dynamic>> fields1, // {'label': String, 'value': String}
-//   required List<Map<String, dynamic>> fields2, // {'label': String, 'value': String}
-//
-//   required List<String> allCategories,
-//   required List<String> selectedCategories,
-//   required Function(List<String>) onCategoriesSelected,
-//
-//   required VoidCallback onPressed,
-//
-//
-//
-// }) {
-//   showDialog(
-//     context: context,
-//     builder: (BuildContext context) {
-//       final screenWidth = MediaQuery.of(context).size.width;
-//       final screenHeight = MediaQuery.of(context).size.height;
-//       return StatefulBuilder(
-//         builder: (context, setState) {
-//           double dialogWidth = MediaQuery.of(context).size.width * 0.5;
-//           double dialogHeight = MediaQuery.of(context).size.height * 0.6;
-//
-//           if (MediaQuery.of(context).size.width < 800) {
-//             dialogWidth = MediaQuery.of(context).size.width * 0.8;
-//             dialogHeight = MediaQuery.of(context).size.height * 0.7;
-//           }
-//
-//           return Dialog(
-//             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-//             backgroundColor: ConstColors.gray,
-//             child: Directionality(
-//               textDirection: TextDirection.rtl,
-//               child: Container(
-//                 width: dialogWidth,
-//                 height: dialogHeight,
-//
-//                 padding: EdgeInsets.all(20),
-//                 child: Column(
-//                   children: [
-//                     Center(
-//                       child: Column(
-//                         children: [
-//                           Text(
-//                             title,
-//                             style: TextStyle(
-//                               fontSize: 20,
-//                               fontWeight: FontWeight.bold,
-//                               color: ConstColors.darkBlue,
-//                             ),
-//                           ),
-//                           SizedBox(height: 4),
-//                           Container(
-//                             height: 2,
-//                             color: ConstColors.darkBlue,
-//                             margin: EdgeInsets.symmetric(horizontal: 10),
-//                           ),
-//                         ],
-//                       ),
-//                     ),
-//                     SizedBox(height: 20),
-//                     Expanded(
-//                       child: SingleChildScrollView(
-//                         child: Column(
-//                           crossAxisAlignment: CrossAxisAlignment.stretch,
-//                           children: [
-//                             for (var field in fields1) ...[
-//                               Text(field['label'], style: TextStyle(fontSize: 16)),
-//                               SizedBox(height: 6),
-//                               Container(
-//                                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-//                                 decoration: BoxDecoration(
-//                                   color: ConstColors.white,
-//                                   border: Border.all(color:ConstColors.darkBlue),
-//                                   borderRadius: BorderRadius.circular(8),
-//                                 ),
-//                                 child: Center(child: Text(field['value'], style: TextStyle(fontSize: 16))),
-//                               ),
-//                               SizedBox(height: 20),
-//                             ],
-//
-//                             Text("اختر التصنيف", style: TextStyle(fontSize: 16)),
-//                             SizedBox(height: 6),
-//
-//                             GestureDetector(
-//                               onTap: () async {
-//                                 final result = await showDialog<List<String>>(
-//                                   context: context,
-//                                   builder: (context) {
-//                                     List<String> tempSelected = List.from(selectedCategories);
-//
-//                                     return StatefulBuilder(
-//                                       builder: (context, setStateDialog) {
-//                                         return AlertDialog(
-//                                           title: Text("اختر التصنيفات"),
-//                                           content: SingleChildScrollView(
-//                                             child: Column(
-//                                               children: allCategories.map((category) {
-//                                                 return CheckboxListTile(
-//                                                   value: tempSelected.contains(category),
-//                                                   title: Text(category),
-//                                                   onChanged: (checked) {
-//                                                     setStateDialog(() {
-//                                                       if (checked == true) {
-//                                                         tempSelected.add(category);
-//                                                       } else {
-//                                                         tempSelected.remove(category);
-//                                                       }
-//                                                     });
-//                                                   },
-//                                                 );
-//                                               }).toList(),
-//                                             ),
-//                                           ),
-//                                           actions: [
-//                                             customButton(
-//                                               iconColor:  Colors.white,
-//                                               textColor:  Colors.white,
-//                                               // size:Size(screenWidth * 0.06,screenHeight * 0.06),
-//                                               // fontsize:  screenWidth * 0.009,
-//                                               text: "تأكيد",
-//                                               color: ConstColors.orange,
-//                                               onPressed:()=>Navigator.pop(context, tempSelected),
-//                                               icon: Icons.check,
-//
-//                                             ),
-//                                             TextButton(
-//                                               onPressed: () => Navigator.pop(context, null),
-//                                               child: Text("إلغاء"),
-//                                             ),
-//                                             // ElevatedButton(
-//                                             //   onPressed: () => Navigator.pop(context, tempSelected),
-//                                             //   child: Text("تأكيد"),
-//                                             // ),
-//
-//                                           ],
-//                                         );
-//                                       },
-//                                     );
-//                                   },
-//                                 );
-//
-//                                 if (result != null) {
-//                                   setState(() {
-//                                     selectedCategories.clear();
-//                                     selectedCategories.addAll(result);
-//                                     onCategoriesSelected(result);
-//                                   });
-//                                 }
-//                               },
-//                               child: Container(
-//                                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-//                                 decoration: BoxDecoration(
-//                                   color: ConstColors.white,
-//                                   border: Border.all(color: ConstColors.darkBlue),
-//                                   borderRadius: BorderRadius.circular(8),
-//                                 ),
-//                                 child: Text(
-//                                   selectedCategories.isEmpty
-//                                       ? "اختر"
-//                                       : "تم اختيار ${selectedCategories.length} تصنيفات ",
-//                                   style: TextStyle(fontSize: 16, color: Colors.black87),
-//                                 ),
-//                               ),
-//                             ),
-//                             if (selectedCategories.isNotEmpty) ...[
-//                               SizedBox(height: 10),
-//                               Wrap(
-//                                 spacing: 6,
-//                                 children: selectedCategories
-//                                     .map((e) => Chip(
-//                                   label: Text(e,
-//                                     style: TextStyle(color: Colors.white),),
-//                                   backgroundColor: ConstColors.darkBlue,
-//
-//
-//
-//                                 ))
-//                                     .toList(),
-//                               ),
-//                             ],
-//                             SizedBox(height: 20),
-//
-//                             for (var field in fields2) ...[
-//                               Text(field['label'], style: TextStyle(fontSize: 16)),
-//                               SizedBox(height: 6),
-//                               Container(
-//                                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-//                                 decoration: BoxDecoration(
-//                                   color: ConstColors.white,
-//                                   border: Border.all(color: ConstColors.darkBlue),
-//                                   borderRadius: BorderRadius.circular(8),
-//                                 ),
-//                                 child: Center(child: Text(field['value'], style: TextStyle(fontSize: 16))),
-//                               ),
-//                               SizedBox(height: 20),
-//                             ],
-//                           ],
-//                         ),
-//                       ),
-//                     ),
-//                     SizedBox(height: 20),
-//                     Padding(
-//
-//                       padding: EdgeInsets.symmetric(
-//                         horizontal: screenWidth * 0.07,
-//                       ),
-//                       child: Row(
-//                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                         children: [
-//                           customButton(
-//                             textColor:  Colors.white,
-//                             iconColor:  Colors.white,
-//                             // size:Size(screenWidth * 0.06,screenHeight * 0.06),
-//                             // fontsize:  screenWidth * 0.009,
-//                             text: "تجاهل",
-//                             color: ConstColors.orange,
-//                             onPressed: () => Navigator.pop(context),
-//                             icon: Icons.undo,
-//                           ),
-//                           customButton(
-//                             iconColor:  Colors.white,
-//                               textColor:  Colors.white,
-//                               // size:Size(screenWidth * 0.06,screenHeight * 0.06),
-//                               // fontsize:  screenWidth * 0.009,
-//                               text: "تأكيد",
-//                               color: ConstColors.orange,
-//                               onPressed:onPressed,
-//                             icon: Icons.check,
-//
-//                           ),
-//                         ],
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           );
-//         },
-//       );
-//     },
-//   );
-// }
-// void showCustomDialog({
-//   required BuildContext context,
-//   required String title,
-//   required List<Widget> contentWidgets,
-//   required VoidCallback onConfirm,
-// }) {
-//   final screenWidth = MediaQuery.of(context).size.width;
-//
-//   showDialog(
-//     context: context,
-//     builder: (BuildContext context) {
-//       return Dialog(
-//         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-//         backgroundColor: ConstColors.gray,
-//         child: Directionality(
-//           textDirection: TextDirection.rtl,
-//           child: Container(
-//             width: screenWidth < 800 ? screenWidth * 0.8 : screenWidth * 0.5,
-//             height: screenWidth < 800 ? 500 : 600,
-//             padding: const EdgeInsets.all(20),
-//             child: Column(
-//               children: [
-//                 // ✅ العنوان والخط
-//                 Column(
-//                   children: [
-//                     Text(
-//                       title,
-//                       style: const TextStyle(
-//                         fontSize: 20,
-//                         fontWeight: FontWeight.bold,
-//                         color: ConstColors.darkBlue,
-//                       ),
-//                     ),
-//                     const SizedBox(height: 4),
-//                     Container(height: 2, color: ConstColors.darkBlue),
-//                   ],
-//                 ),
-//                 const SizedBox(height: 20),
-//
-//                 // ✅ المحتوى المتغير
-//                 Expanded(
-//                   child: ListView(
-//                     children: contentWidgets,
-//                   ),
-//                 ),
-//
-//                 const SizedBox(height: 20),
-//
-//                 // ✅ الأزرار
-//                 Row(
-//                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                   children: [
-//                     customButton(
-//                       textColor: Colors.white,
-//                       iconColor: Colors.white,
-//                       text: "تجاهل",
-//                       color: ConstColors.orange,
-//                       onPressed: () => Navigator.pop(context),
-//                       icon: Icons.undo,
-//                     ),
-//                     customButton(
-//                       textColor: Colors.white,
-//                       iconColor: Colors.white,
-//                       text: "تأكيد",
-//                       color: ConstColors.orange,
-//                       onPressed: onConfirm,
-//                       icon: Icons.check,
-//                     ),
-//                   ],
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//       );
-//     },
-//   );
-// }
-// void showCustomDialog({
-//   required BuildContext context,
-//   required String title,
-//   required List<Widget> contentWidgets,
-//   required String primaryButtonText,
-//   required IconData primaryButtonIcon,
-//   required VoidCallback primaryButtonAction,
-//   required String secondaryButtonText,
-//   required IconData secondaryButtonIcon,
-//   required VoidCallback secondaryButtonAction,
-// }) {
-//   final screenWidth = MediaQuery.of(context).size.width;
-//
-//   showDialog(
-//     context: context,
-//     builder: (BuildContext context) {
-//       return Dialog(
-//         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-//         backgroundColor: ConstColors.gray,
-//         child: Directionality(
-//           textDirection: TextDirection.rtl,
-//           child: Container(
-//             width: screenWidth < 800 ? screenWidth * 0.8 : screenWidth * 0.5,
-//             height: screenWidth < 800 ? 500 : 600,
-//             padding: const EdgeInsets.all(20),
-//             child: Column(
-//               children: [
-//                 // ✅ العنوان والخط
-//                 Center(
-//                   child: Column(
-//                     children: [
-//                       Text(
-//                         title,
-//                         style: const TextStyle(
-//                           fontSize: 20,
-//                           fontWeight: FontWeight.bold,
-//                           color: ConstColors.darkBlue,
-//                         ),
-//                       ),
-//                       const SizedBox(height: 4),
-//                       Container(height: 2, color: ConstColors.darkBlue,
-//                         margin: EdgeInsets.symmetric(horizontal: 10),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//                 const SizedBox(height: 20),
-//
-//                 // ✅ المحتوى المتغير
-//                 Expanded(
-//                   child: ListView(
-//                     children: contentWidgets,
-//                   ),
-//                 ),
-//
-//                 const SizedBox(height: 20),
-//
-//                 // ✅ زرين مخصصين
-//                 Padding(
-//                   padding: EdgeInsets.symmetric(
-//                     horizontal: screenWidth * 0.07,
-//                   ),
-//                   child: Row(
-//                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                     children: [
-//                       customButton(
-//                         textColor: Colors.white,
-//                         iconColor: Colors.white,
-//                         text: secondaryButtonText,
-//                         icon: secondaryButtonIcon,
-//                         color: ConstColors.orange,
-//                         onPressed: secondaryButtonAction,
-//                       ),
-//                       customButton(
-//                         textColor: Colors.white,
-//                         iconColor: Colors.white,
-//                         text: primaryButtonText,
-//                         icon: primaryButtonIcon,
-//                         color: ConstColors.orange,
-//                         onPressed: primaryButtonAction,
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//       );
-//     },
-//   );
-// }
+
 void showCustomDialog({
   required BuildContext context,
   required String title,
@@ -432,7 +17,6 @@ void showCustomDialog({
    VoidCallback? secondaryButtonAction,
 
 
-  // 🆕 وسيطين للحجم
   double? customWidth,
   double? customHeight,
 }) {
@@ -484,28 +68,6 @@ void showCustomDialog({
 
                       const SizedBox(height: 20),
 
-                      // ✅ الأزرار
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      //   children: [
-                      //     customButton(
-                      //       textColor: Colors.white,
-                      //       iconColor: Colors.white,
-                      //       text: secondaryButtonText,
-                      //       color: ConstColors.orange,
-                      //       onPressed: secondaryButtonAction!,
-                      //       icon: secondaryButtonIcon,
-                      //     ),
-                      //     customButton(
-                      //       textColor: Colors.white,
-                      //       iconColor: Colors.white,
-                      //       text: primaryButtonText,
-                      //       color: ConstColors.orange,
-                      //       onPressed: primaryButtonAction,
-                      //       icon: primaryButtonIcon,
-                      //     ),
-                      //   ],
-                      // ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -711,107 +273,37 @@ Widget inputField({
     ],
   );
 }
-// // Widget infoDropdown({
-// //   required String label,
-// //   required String selectedValue,
-// //   required List<String> options,
-// //   required void Function(String?) onChanged,
-// // }) {
-// //   return Column(
-// //     crossAxisAlignment: CrossAxisAlignment.start,
-// //     children: [
-// //       Text(label, style: const TextStyle(fontSize: 16)),
-// //       const SizedBox(height: 6),
-// //       Container(
-// //         padding: const EdgeInsets.symmetric(horizontal: 12),
-// //         decoration: BoxDecoration(
-// //           color: ConstColors.white,
-// //           border: Border.all(color: ConstColors.darkBlue),
-// //           borderRadius: BorderRadius.circular(8),
-// //         ),
-// //         child: DropdownButtonHideUnderline(
-// //           child: DropdownButton<String>(
-// //             value: selectedValue,
-// //             isExpanded: true,
-// //             icon: const Icon(Icons.arrow_drop_down),
-// //             style: const TextStyle(fontSize: 16, color: Colors.black),
-// //             items: options.map((String item) {
-// //               return DropdownMenuItem<String>(
-// //                 value: item,
-// //                 child: Text(item),
-// //               );
-// //             }).toList(),
-// //             onChanged: onChanged,
-// //           ),
-// //         ),
-// //       ),
-// //       const SizedBox(height: 20),
-// //     ],
-// //   );
-// // }
-// Widget infoDropdown({
-//   required String label,
-//   required String? selectedValue,
-//   required List<String> options,
-//   required void Function(String?) onChanged,
-// }) {
-//   return Column(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       Text(label, style: const TextStyle(fontSize: 16)),
-//       const SizedBox(height: 6),
-//       Container(
-//         padding: const EdgeInsets.symmetric(horizontal: 12),
-//         decoration: BoxDecoration(
-//           color: ConstColors.white,
-//           border: Border.all(color: ConstColors.darkBlue),
-//           borderRadius: BorderRadius.circular(8),
-//         ),
-//         child: DropdownButtonHideUnderline(
-//           child: DropdownButton<String>(
-//             value: selectedValue!.isNotEmpty ? selectedValue : null,
-//             hint: Text("اختر $label", style: const TextStyle(color: Colors.grey)),
-//             isExpanded: true,
-//             icon: const Icon(Icons.arrow_drop_down),
-//             style: const TextStyle(fontSize: 16, color: Colors.black),
-//             items: options.map((String item) {
-//               return DropdownMenuItem<String>(
-//                 value: item,
-//                 child: Text(item),
-//               );
-//             }).toList(),
-//             onChanged: onChanged,
-//           ),
-//         ),
-//       ),
-//       const SizedBox(height: 20),
-//     ],
-//   );
-// }
+
 Widget infoDropdownFormField({
   required String label,
   required List<String> options,
   required String? selectedValue,
   required void Function(String?) onChanged,
+  String? Function(String?)? validator, // ⬅️ هاد ضفناه متل التابع الأول
 }) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(label, style: const TextStyle(fontSize: 16)),
+      // Text(label, style: GoogleFonts.cairo(fontSize: 13)), // نفس ستايل label
       const SizedBox(height: 6),
       DropdownButtonFormField<String>(
         value: selectedValue,
+        validator: validator, // ⬅️ استخدم الفاليديتور المرسل من برّا
         decoration: InputDecoration(
           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           filled: true,
-          fillColor: ConstColors.white,
+          fillColor: ConstColors.darkWhite, // نفس اللون من inputFormFieldWithIcon
           enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: ConstColors.darkBlue),
+            borderSide: BorderSide(color: Colors.grey.shade400),
             borderRadius: BorderRadius.circular(8),
           ),
           focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: ConstColors.darkBlue, width: 2),
+            borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
             borderRadius: BorderRadius.circular(8),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: Colors.grey.shade400),
           ),
         ),
         hint: Text("اختر $label", style: const TextStyle(color: Colors.grey)),
@@ -819,51 +311,57 @@ Widget infoDropdownFormField({
         items: options.map((String item) {
           return DropdownMenuItem<String>(
             value: item,
-            child: Text(item),
+            child: Text(item, textDirection: TextDirection.rtl),
           );
         }).toList(),
         onChanged: onChanged,
-        validator: (value) {
-          if (value == null || value.isEmpty) {
-            return "يرجى اختيار $label";
-          }
-          return null;
-        },
       ),
       const SizedBox(height: 20),
     ],
   );
 }
+
 Widget inputFormFieldWithIcon({
   required String label,
   required TextEditingController controller,
   required IconData icon,
   String? hint,
   String? Function(String?)? validator,
+  TextInputType keyboardType = TextInputType.text,
 }) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(label, style: const TextStyle(fontSize: 16)),
+      // Text(label, style: GoogleFonts.cairo(fontSize: 13)),
       const SizedBox(height: 6),
       TextFormField(
         controller: controller,
+        keyboardType: keyboardType,
         textDirection: TextDirection.rtl,
         validator: validator,
+        style: const TextStyle(
+          color: Colors.black,
+          fontSize: 14,
+        ),
         decoration: InputDecoration(
-          hintText: hint,
+          labelText: hint,
+          labelStyle: GoogleFonts.cairo(fontSize: 13),
           hintTextDirection: TextDirection.rtl,
-          prefixIcon: Icon(icon, color: ConstColors.darkBlue),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          prefixIcon: Icon(icon, color: Colors.grey),
           filled: true,
-          fillColor: ConstColors.white,
+          fillColor: ConstColors.darkWhite,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: ConstColors.darkBlue),
+            borderSide: BorderSide(color: Colors.grey.shade400),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: ConstColors.darkBlue, width: 2),
+            borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: BorderSide(color: Colors.grey.shade400),
           ),
         ),
       ),
@@ -871,52 +369,9 @@ Widget inputFormFieldWithIcon({
     ],
   );
 }
-// Widget yesNoSelector({
-//   required String label,
-//   required String selectedValue, // "نعم" أو "لا"
-//   required Function(String) onChanged,
-// }) {
-//   return Column(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       Text(label, style: const TextStyle(fontSize: 16)),
-//       const SizedBox(height: 6),
-//       Row(
-//         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//         children: ["نعم", "لا"].map((option) {
-//           final isSelected = selectedValue == option;
-//           return GestureDetector(
-//             onTap: () => onChanged(option),
-//             child: Container(
-//               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-//               decoration: BoxDecoration(
-//                 color: isSelected ? ConstColors.darkBlue : Colors.white,
-//                 borderRadius: BorderRadius.circular(6),
-//                 border: Border.all(color: ConstColors.darkBlue),
-//               ),
-//               child: Row(
-//                 children: [
-//                   Text(
-//                     option,
-//                     style: TextStyle(
-//                       color: isSelected ? Colors.white : ConstColors.darkBlue,
-//                       fontWeight: FontWeight.bold,
-//                     ),
-//                   ),
-//                   if (isSelected) ...[
-//                     const SizedBox(width: 6),
-//                     const Icon(Icons.check, size: 16, color: Colors.green),
-//                   ],
-//                 ],
-//               ),
-//             ),
-//           );
-//         }).toList(),
-//       ),
-//       const SizedBox(height: 20),
-//     ],
-//   );
-// }
+
+
+
 Widget yesNoSelector({
   required String label,
   required String selectedValue, // "نعم" أو "لا"

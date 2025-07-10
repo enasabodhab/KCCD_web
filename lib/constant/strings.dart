@@ -175,7 +175,7 @@ class ConstStrings {
   static const String     TheElements = 'العناصر';
 
   static const String     bags = 'الحقائب';
-  static const String    TheClass = 'الصف';
+  static const String    TheClass = 'الصف الدراسي';
   static const String    NumberBfBags = 'عدد الحقائب';
 
   static const String     Price = 'السعر';
@@ -193,6 +193,23 @@ class ConstStrings {
 
   static const String      enter = 'أدخل هنا';
   static const String       correspondingValueForDistribution = 'القيمة المقابلة للتوزيع';
+
+  static const String Distributions = 'التوزيعات';
+
+  static const String NameOfBeneficiary = 'اسم المستفيد ';
+  static const String DeliveryStatus = 'حالة التسليم';
+  static const String DistributionRecords = 'سجلات التوزيع';
+  static const String History = 'تاريخ الاستلام';
+  static const String  priceOfBag = 'سعر الحقيبة';
+  static const String ValueOfDistribution = 'قيمة التوزيع';
+  // static const String History = 'تاريخ الاستلام';
+
+
+
+
+
+
+
   static const String      AddRequest = 'إضافة طلب';
   static const String       RaisedForExamination = 'رفع للكشف';
   static const String        previous = 'السابق';

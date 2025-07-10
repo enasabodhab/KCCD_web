@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kccd_web/constant/strings.dart';
 import 'package:responsive_framework/responsive_framework.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../component/button_component.dart';
 import '../../component/card_component.dart';
@@ -9,6 +10,17 @@ import '../../constant/colors.dart';
 import 'SponsorshipAdminEditFamilyInformationForPrioritiesScreen.dart';
 
 class SponsorshipAdminProfailVolunteerScreen extends StatelessWidget {
+  final String name = "أحمد محمد";
+  final String email = "ahmed@gmail.com";
+  final String phone = "0987654321";
+  final String sector = " 1";
+  final String qualifications =
+      "بكالوريوس في علوم الحاسوب, ماجستير في الذكاء الاصطناعي";
+  final String skills = "برمجة Flutter, إدارة المشاريع, التصميم الجرافيكي";
+  final String address = "دمشق - المزة - شارع الجامعة";
+  final String experiences =
+      "مطور Flutter في شركة X (2020-2022)\nمدير مشاريع في شركة Y (2022-2023)";
+  final String volunteerField = "دورات الكبار";
   const SponsorshipAdminProfailVolunteerScreen({super.key});
 
   @override
@@ -18,194 +30,280 @@ class SponsorshipAdminProfailVolunteerScreen extends StatelessWidget {
 
       child: Scaffold(
         appBar: AppBar(
+          title: const Text("الملف الشخصي للمتطوع", style: TextStyle(fontSize: 20)),
 
         ),
-        body: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: ListView(
-                children: [
-                  ResponsiveRowColumn(
-                    layout: MediaQuery.of(context).size.width < 1000
-                        ? ResponsiveRowColumnType.COLUMN
-                        : ResponsiveRowColumnType.ROW,
-                    rowSpacing: 16,
-                    columnSpacing: 16,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // //               // ✅ الصورة داخل بطاقة أنيقة
+              Card(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                elevation: 4,
+                child: Padding(
+                  padding: const EdgeInsets.all(15),
+                  child: Column(
                     children: [
-                      ResponsiveRowColumnItem(
-                        rowFlex: 1,
-                        child: Column(
+
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          return Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(width: 20),
+
+
+                              Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(20),
+                                  color: ConstColors.darkBlue,
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child:
+                                    // ('model.personalImageUrl' != null && 'model.personalImageUrl.isNotEmpty')
+                                    //     ? Image.network(
+                                    //   model.personalImageUrl,
+                                    //   width: 140,
+                                    //   height: 140,
+                                    //   fit: BoxFit.cover,
+                                    //   errorBuilder: (context, error, stackTrace) {
+                                    //     // في حال الرابط موجود بس ما قدر يحمل الصورة (رابط غلط مثلًا)
+                                    //     return Image.asset(
+                                    //       'assets/images/freeProfail.jpg',
+                                    //       width: 140,
+                                    //       height: 140,
+                                    //       fit: BoxFit.cover,
+                                    //     );
+                                    //   },
+                                    // )
+                                    //     :
+                                    Image.asset(
+                                      // في حال الرابط أصلاً null أو فاضي
+                                      'assets/images/freeProfail.jpg',
+                                      width: 140,
+                                      height: 140,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
+                                  ,
+                                ),
+                              ),
+
+                              const SizedBox(width: 50),
+                              // معلومات إضافية + الزر
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: 20),
+
+                                    buildInfoRow(Icons.person, "الاسم الكامل",'model.fullName'),
+                                    const SizedBox(height: 20),
+                                    ElevatedButton.icon(
+                                      onPressed: () async {
+                                        final url = Uri.parse('model.cvUrl');
+                                        if (await canLaunchUrl(url)) {
+                                          await launchUrl(url);
+                                        }
+                                      },
+                                      icon: const Icon(Icons.attach_file),
+                                      label: const Text("عرض السيرة الذاتية"),
+                                      style: ElevatedButton.styleFrom(
+                                        foregroundColor: ConstColors.orange,
+                                        backgroundColor: ConstColors.gray,
+                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+
+
+
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        buildInfoCard(
+                          title: "المعلومات الأساسية",
+                          icon: Icons.person,
                           children: [
-                            buildCardInformation(ConstStrings.PersonalInformation, [
-                              infoRowDouble(Icons.person, ConstStrings.fullname+" :", "رانيا الطير",
-                                  Icons.person,ConstStrings.Gender+ " :", "انثى",context),
-                              // infoRowDouble(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother+" :", "جيدة",
-                              //     Icons.numbers,ConstStrings.NationalIDforMother+ " :", "0987654321",context),
-                              // infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
-                              //     Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "جيدة",context),
-                              infoRowDouble(Icons.badge, ConstStrings.age+" :", "20 ",
-                                  null," ", " ",context),
-
-
-                            ]),
-                            buildCardInformation(ConstStrings.ContactInformation, [
-                              SizedBox(height: 20,),
-
-                              infoRowDouble(Icons.email_outlined, ConstStrings.enterYourEmail+" :", "vol@gmail.com",
-                                  Icons.call,ConstStrings.ContactNumber+ " :", "09876543",context),
-                              // SizedBox(height: 40,),
-
-                            ]),
+                            // buildInfoRow(Icons.person, "الاسم", "Ahmad Ahmad Ahmad"),
+                            buildInfoRow(Icons.person_outline, "اسم الأم", 'model.motherFullName'),
+                            // buildInfoRow(Icons.email, "البريد الإلكتروني", model.),
+                            buildInfoRow(Icons.phone, "رقم الهاتف",'model.phoneNumber'),
+                            buildInfoRow(Icons.badge, "الجنس", 'model.gender'),
+                            buildInfoRow(Icons.date_range, "تاريخ الميلاد",' model.birthDate'),
+                            buildInfoRow(Icons.cake, "العمر", 'model.age'),
+                            buildInfoRow(Icons.credit_card, "الرقم الوطني", 'model.nationalId'),
+                            buildInfoRow(Icons.home, "العنوان التفصيلي", 'model.detailedAddress'),
+                            buildInfoRow(Icons.location_city, "مكان الولادة",' model.placeOfBirth'),
 
                           ],
                         ),
-                      ),
-                      ResponsiveRowColumnItem(
-                        rowFlex: 1,
-                        child: Column(
+                        const SizedBox(height: 20),
+                        buildInfoCard(
+                          title: "المهارات والخبرات",
+                          icon: Icons.star,
                           children: [
-                            buildCardInformation(ConstStrings.QualificationsAndExperience, [
-
-                              infoRowDouble(Icons.school,ConstStrings.EducationalQualifications+ " :", "اجازة في العلوم الحيوية",
-                                  Icons.task, ConstStrings.Experiences+" :", "اجازة في العلوم الحيوية",context),
-                              infoRowDouble(Icons.task, ConstStrings.Skills+" :", "اجازة في العلوم الحيوية",
-                                  null," ", " ",context),
-
-
-                            ]),
-
-                            buildCardInformation(ConstStrings.HousingInformation, [
-                              SizedBox(height: 20,),
-
-
-                              infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
-                                  Icons.location_on,ConstStrings.sector+ " :", "2",context),
-                              // infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
-                              //     Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "إيجار",context),
-                             // SizedBox(height: 90,),
-
-
-                            ]),
+                            buildInfoRow(Icons.build, "المهارات", 'model.skills'),
+                            // buildInfoRow(Icons.work, "الخبرات السابقة", model.), // أو اتركها فاضية إذا ما بدك
                           ],
                         ),
-                      ),
-                    ],
+
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 30),
-                  const Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(ConstStrings.Tasks, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
-                        color: ConstColors.darkBlue)),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        buildInfoCard(
+                          title: "المؤهلات الدراسية",
+                          icon: Icons.school,
+                          children: [
+                            buildInfoRow(Icons.school, "المستوى التعليمي",' model.educationLevel'),
+                            buildInfoRow(Icons.book, "الاختصاص", 'model.specialization'),
+                            buildInfoRow(Icons.school_outlined, "المجال الدراسي", 'model.educationField'),
+                            buildInfoRow(Icons.calendar_today, "السنة الدراسية",' model.studyYear'),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        buildInfoCard(
+                          title: "معلومات إضافية",
+                          icon: Icons.info_outline,
+                          children: [
+                            buildInfoRow(Icons.health_and_safety, "الحالة الصحية",' model.healthStatus'),
+                            buildInfoRow(Icons.coronavirus, "اسم المرض", 'model.diseaseName'),
+                            buildInfoRow(Icons.history, "مدة التطوع السابقة", 'model.previousVolunteerDuration'),
+                            buildInfoRow(Icons.access_time, "الأوقات المتاحة", 'model.availableTime'),
+                            buildInfoRow(Icons.menu_book, "نبذة عن المتطوع", 'model.aboutYou'),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  buildDynamicChildrenTable(
-                    headers: [
-
-                      headerCellForChildrenTable(ConstStrings.TaskNumber, Icons.numbers),
-                      headerCellForChildrenTable(ConstStrings.TaskDescription, Icons.task_outlined),
-
-                      headerCellForChildrenTable(ConstStrings.TaskStatus, Icons.help_outline),
-                      // headerCellForChildrenTable(ConstStrings.classroom, Icons.school),
-                      // headerCellForChildrenTable(ConstStrings.AdmissionStatus, Icons.help_outline),
-                    ],
-                    data: [
-
-
-                      {
-                        'number': '1',
-                        'task': 'كشف',
-                        'status': 'منفذة',
-
-                      },
-                      {
-                        'number': '1',
-                        'task': 'كشف',
-                        'status': 'غير منفذة',
-
-                      },
-                      {
-                        'number': '1',
-                        'task': 'كشف',
-                        'status': 'منفذة',
-
-                      },
-
-                    ],
-                    rowBuilder: (child) => [
-                      cellForChildrenTable(child['number']!),
-                      cellForChildrenTable(child['task']!),
-
-                      // cellForChildrenTable(child['age']!),
-                      // cellForChildrenTable(child['grade']!),
-                      cellForChildrenTable(child['status']!,color: child['status']=='منفذة' ?Colors.green :Colors.red),
-
-
-                    ],
-                  ),
-
-                  const SizedBox(height: 80), // مسافة قبل زر التعديل
                 ],
               ),
-            ),
-            // ✅ زر تعديل ثابت بأسفل اليسار
-            // Positioned(
-            //   bottom: 16,
-            //   left: 16,
-            //   child: customButton(
-            //     textColor:  Colors.white,
-            //     iconColor:  Colors.white,
-            //     color: ConstColors.orange,
-            //     onPressed: (){
-            //       Navigator.push(
-            //         context,
-            //         MaterialPageRoute(
-            //           builder: (_) => SponsorshipAdminEditFamilyInformationForPrioritiesScreen(
-            //             familyData: {
-            //
-            //               ConstStrings.MotherName: "رانيا الطير",
-            //               ConstStrings.MaritalStatus: "أرملة",
-            //               ConstStrings.healthStatuOfMother: "جيدة",
-            //               ConstStrings.NationalIDforMother: "0987654321",
-            //               ConstStrings.FatherName: "محمد العبد الله",
-            //               ConstStrings.healthStatuOfFather: "جيدة",
-            //               ConstStrings.NationalIDforFather: "1234567890",
-            //               ConstStrings.Provider: "أحمد العبد الله",
-            //               ConstStrings.ProviderKinship: "عم",
-            //               ConstStrings.Guardian: "أحمد العبد الله",
-            //
-            //               ConstStrings.GuardianKinship: "عم",
-            //
-            //               ConstStrings.landlinePhoneNumber: "12345",
-            //               ConstStrings.mobileNumberOfGuardian: "09876543",
-            //               ConstStrings.PlaceOfResidence: "الكسوة - الشارع العام",
-            //               ConstStrings.sector: "2",
-            //               ConstStrings.HousingStatus: "جيدة",
-            //               ConstStrings.NatureHfHousing:  "إيجار",
-            //             },
-            //             childrenData: [
-            //               [
-            //                 "أحمد", "ذكر", "10", "الصف الرابع", "مقبول",
-            //               ],
-            //               [
-            //                 "أحمد", "ذكر", "10", "الصف الرابع", "مرفوض",
-            //               ],
-            //               [
-            //                 "أحمد", "ذكر", "10", "الصف الرابع", "مقبول",
-            //               ],
-            //
-            //             ],
-            //           ),
-            //         ),
-            //       );
-            //
-            //     },
-            //     text:ConstStrings.edit ,
-            //     icon: Icons.edit,
-            //   ),
-            //
-            // ),
-          ],
+
+
+
+              // if (model.programs.isNotEmpty)
+              //   ...[
+              //     const SizedBox(height: 20),
+              //     buildInfoCard(
+              //       title: "البرامج المراد الانضمام اليها",
+              //       icon: Icons.list_alt,
+              //       children: model.programs.map((program) {
+              //         return buildInfoRow(
+              //             Icons.check_circle_outline,
+              //             program.name,
+              //             ''
+              //           // "المتطوعين: ${program.actualVolunteers ?? 0}/${program.maxVolunteers ?? 'غير محدد'}",
+              //         );
+              //       }).toList(),
+              //     ),
+              //   // ],
+              //
+              // if (model.rejection_reason != null && model.rejection_reason.isNotEmpty )
+              //   ...[
+              //     const SizedBox(height: 20),
+              //     buildInfoCard(
+              //       title: " سبب رفض الطلب ",
+              //       icon: Icons.warning_amber_outlined,
+              //       children: [
+              //         buildInfoRow(Icons.warning_amber_outlined, "سبب الرفض", model.rejection_reason),
+              //       ],
+              //     ),
+              //   ],
+
+
+              const SizedBox(height: 30),
+              const Align(
+                alignment: Alignment.centerRight,
+                child: Text('المهام التطوعية المنجزة', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
+                    color: ConstColors.darkBlue)),
+              ),
+              const SizedBox(height: 12),
+              buildDynamicChildrenTable(
+                headers: [
+
+                  headerCellForChildrenTable(ConstStrings.TaskNumber, Icons.numbers),
+                  headerCellForChildrenTable(ConstStrings.TaskName, Icons.task_outlined),
+
+                  headerCellForChildrenTable(ConstStrings.TaskDescription, Icons.task_outlined),
+                  headerCellForChildrenTable('تاريخ المهمة', Icons.date_range_outlined),
+
+                  headerCellForChildrenTable(ConstStrings.TaskStatus, Icons.help_outline),
+                  // headerCellForChildrenTable(ConstStrings.AdmissionStatus, Icons.help_outline),
+                ],
+                data: [
+
+
+
+                  {
+                    'number': '1',
+                    'task': 'كشف',
+                    'age': 'اجراء شف لطلبات الكفالة',
+                    'grade': '01/01/2025',
+
+                    'status': 'غير منفذة',
+
+                  },
+                  {
+                    'number': '1',
+                    'task': 'كشف',
+                    'age': 'اجراء شف لطلبات الكفالة',
+                    'grade': '01/01/2025',
+
+                    'status': 'غير منفذة',
+
+                  },    {
+                    'number': '1',
+                    'task': 'كشف',
+                    'age': 'اجراء شف لطلبات الكفالة',
+                    'grade': '01/01/2025',
+
+                    'status': 'غير منفذة',
+
+                  },
+
+
+                ],
+                rowBuilder: (child) => [
+                  cellForChildrenTable(child['number']!),
+                  cellForChildrenTable(child['task']!),
+
+                  cellForChildrenTable(child['age']!),
+                  cellForChildrenTable(child['grade']!),
+                  cellForChildrenTable(child['status']!,color: child['status']=='منفذة' ?Colors.green :Colors.red),
+
+
+                ],
+              ),
+
+              const SizedBox(height: 80),
+
+            ],
+          ),
         ),
       ),
     );

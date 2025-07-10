@@ -12,8 +12,8 @@ class ProgramDetails {
   late int id;
   late String ProgramName;
   late String ProgramDescription;
-   int? MaxVolunteers;
-   int? ActualVolunteers;
+  late int MaxVolunteers;
+  late int ActualVolunteers;
   late String Admin;
   late List<String> WorkTimes;
 
