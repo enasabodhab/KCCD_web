@@ -213,9 +213,10 @@ class _SponsorshipAdminEditFamilyInformationForPrioritiesScreenState extends Sta
                           rowFlex: 1,
                           child: Column(
                             children: [
-                              buildCardInformation(
-                                ConstStrings.FamilyInformation,
-                                [
+                              buildInfoCard(
+                                title: ConstStrings.FamilyInformation,
+                                icon: Icons.family_restroom,
+                                children:[
                                   formRowDouble(context, ConstStrings.MotherName,Icons.person,
                                       ConstStrings.MaritalStatus,Icons.family_restroom),
                                   SizedBox(
@@ -241,9 +242,10 @@ class _SponsorshipAdminEditFamilyInformationForPrioritiesScreenState extends Sta
 
                                 ],
                               ),
-                              buildCardInformation(
-                                ConstStrings.ProviderAndGuardianInformation,
-                                [
+                              buildInfoCard(
+                                title: ConstStrings.ProviderAndGuardianInformation,
+                                icon: Icons.people_outline,
+                                children: [
 
                                   formRowDouble(
                                       context, ConstStrings.Provider,Icons.person,
@@ -263,9 +265,10 @@ class _SponsorshipAdminEditFamilyInformationForPrioritiesScreenState extends Sta
                           rowFlex: 1,
                           child: Column(
                             children: [
-                              buildCardInformation(
-                                ConstStrings.HousingInformation,
-                                [
+                              buildInfoCard(
+                                title: ConstStrings.HousingInformation,
+                                icon: Icons.house,
+                                children: [
 
                                   formRowDouble(context, ConstStrings.PlaceOfResidence,Icons.location_on,
                                       ConstStrings.sector,Icons.location_on),
@@ -279,9 +282,10 @@ class _SponsorshipAdminEditFamilyInformationForPrioritiesScreenState extends Sta
                                 ],
 
                               ),
-                              buildCardInformation(
-                                ConstStrings.ContactInformation,
-                                [
+                              buildInfoCard(
+                                title: ConstStrings.ContactInformation,
+                                icon: Icons.phone,
+                                children: [
                                   formRowDouble(context,
                                       ConstStrings.landlinePhoneNumber,Icons.phone,
                                       ConstStrings.mobileNumberOfGuardian,Icons.phone),

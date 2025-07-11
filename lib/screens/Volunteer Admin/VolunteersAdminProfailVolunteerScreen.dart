@@ -103,6 +103,65 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                   //     ),
                   //   ],
                   // ),
+                  ResponsiveRowColumnItem(
+                    rowFlex: 1,
+                    child: Column(
+                      children: [
+                        buildCardInformation(ConstStrings.FamilyInformation, [
+                          infoRowDouble(Icons.person, ConstStrings.MotherName+" :", "رانيا الطير",
+                              Icons.person, ConstStrings.MotherName+" :", "رانيا الطير",context),
+                          infoRowDouble(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother+" :", "جيدة",
+                              Icons.numbers,ConstStrings.NationalIDforMother+ " :", "0987654321",context),
+                          infoRowDouble(Icons.person,ConstStrings.FatherName+ " :" , " محمد العبد الله",
+                              Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather+" :", "جيدة",context),
+                          infoRowDouble(Icons.numbers, ConstStrings.NationalIDforFather+" :", "1234567890",
+                              null," ", " ",context),
+
+
+                        ]),
+                        buildCardInformation(ConstStrings.ProviderAndGuardianInformation, [
+
+                          infoRowDouble(Icons.person,ConstStrings.Provider+ " :", "أحمد العبد الله",
+                              Icons.people_alt_outlined, ConstStrings.ProviderKinship+" :", "عم",context),
+                          infoRowDouble(Icons.person, ConstStrings.Guardian+" :", "أحمد العبد الله",
+                              Icons.people_alt_outlined,ConstStrings.ProviderKinship+ " :", "عم",context),
+
+
+                        ]),
+                      ],
+                    ),
+                  ),
+                  ResponsiveRowColumnItem(
+                    rowFlex: 1,
+                    child: Column(
+                      children: [
+                        buildCardInformation(ConstStrings.HousingInformation, [
+                          SizedBox(height: 20,),
+
+                          // infoRowDouble(Icons.phone, ConstStrings.landlinePhoneNumber+" :", "2345678",
+                          //     Icons.call,ConstStrings.mobileNumberOfGuardian+ " :", "098898989",context),
+                          // SizedBox(height: 60,),
+                          infoRowDouble(Icons.location_on,ConstStrings.PlaceOfResidence+ " :", "الكسوة - الشارع العام",
+                              Icons.location_on,ConstStrings.sector+ " :", "2",context),
+                          infoRowDouble(Icons.house_outlined,ConstStrings.HousingStatus+ " :", "جيدة",
+                              Icons.house_outlined,ConstStrings.NatureHfHousing+ " :", "إيجار",context),
+                          // infoRowDouble(Icons.location_on,ConstStrings.sector+ " :", "1",
+                          //     null, "", "",context),
+                          SizedBox(height: 90,),
+
+
+                        ]),
+                        buildCardInformation(ConstStrings.ContactInformation, [
+                          SizedBox(height: 20,),
+
+                          infoRowDouble(Icons.phone, ConstStrings.landlinePhoneNumber+" :", "12345",
+                              Icons.call,ConstStrings.mobileNumberOfGuardian+ " :", "09876543",context),
+                          SizedBox(height: 40,),
+
+                        ]),
+                      ],
+                    ),
+                  ),
                   Row(
                     children: [
                       Expanded(
@@ -288,70 +347,4 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
     );
   }
 
-  // // بطاقة المعلومات
-  // Widget _buildInfoCard({
-  //   required String title,
-  //   required IconData icon,
-  //   required List<Widget> children,
-  // }) {
-  //   return Card(
-  //     child: Padding(
-  //       padding: const EdgeInsets.all(16),
-  //       child: Column(
-  //         crossAxisAlignment: CrossAxisAlignment.start,
-  //         children: [
-  //           Row(
-  //             children: [
-  //               Icon(icon, color: ConstColors.orange),
-  //               const SizedBox(width: 8),
-  //               Text(
-  //                 title,
-  //                 style: const TextStyle(
-  //                   fontSize: 18,
-  //                   fontWeight: FontWeight.bold,
-  //                   color: ConstColors.darkBlue,
-  //                 ),
-  //               ),
-  //             ],
-  //           ),
-  //           const Divider(height: 20),
-  //           ...children,
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
-  //
-  // // صف معلومات فردي
-  // Widget _buildInfoRow(IconData icon, String label, String value) {
-  //   return Padding(
-  //     padding: const EdgeInsets.only(bottom: 12),
-  //     child: Row(
-  //       crossAxisAlignment: CrossAxisAlignment.start,
-  //       children: [
-  //         Icon(icon, size: 20, color: ConstColors.darkBlue),
-  //         const SizedBox(width: 8),
-  //         Expanded(
-  //           child: Column(
-  //             crossAxisAlignment: CrossAxisAlignment.start,
-  //             children: [
-  //               Text(
-  //                 label,
-  //                 style: const TextStyle(
-  //                   fontWeight: FontWeight.bold,
-  //                   color: Colors.grey,
-  //                 ),
-  //               ),
-  //               const SizedBox(height: 4),
-  //               Text(
-  //                 value,
-  //                 style: const TextStyle(fontSize: 15),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 }

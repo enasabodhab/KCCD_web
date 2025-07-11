@@ -136,52 +136,6 @@ Widget buildMenuItem({
   );
 }
 
-// void showSuccessSnackbar(BuildContext context, String message) {
-//   final screenWidth = MediaQuery.of(context).size.width;
-//
-//   ScaffoldMessenger.of(context).showSnackBar(
-//     SnackBar(
-//       content: Padding(
-//         padding: const EdgeInsets.all(12),
-//         child: Row(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             const Icon(Icons.check_circle, color: ConstColors.lightBloue),
-//             const SizedBox(width: 8),
-//             Flexible(
-//               child: Text(
-//                 message,
-//                 style: GoogleFonts.cairo(
-//                   color: ConstColors.lightBloue,
-//                   fontWeight: FontWeight.bold,
-//                   fontSize: 14,
-//                 ),
-//               ),
-//             ),
-//             IconButton(
-//               icon: const Icon(Icons.close, color: ConstColors.lightBloue),
-//               onPressed: () {
-//                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
-//               },
-//               padding: EdgeInsets.zero,
-//               constraints: const BoxConstraints(),
-//               splashRadius: 16,
-//               tooltip: 'إغلاق',
-//             ),
-//           ],
-//         ),
-//       ),
-//       backgroundColor: Colors.white,
-//       behavior: SnackBarBehavior.floating,
-//       shape: RoundedRectangleBorder(
-//         borderRadius: BorderRadius.circular(12),
-//       ),
-//       margin: EdgeInsets.only(top: 20, left: 20, right: screenWidth * 0.6),
-//       duration: const Duration(seconds: 4),
-//       elevation: 10,
-//     ),
-//   );
-// }
 void showTopLeftSnackbar(BuildContext context, String message, {bool isError = false}) {
   final overlay = Overlay.of(context);
   late OverlayEntry overlayEntry;
@@ -243,52 +197,6 @@ void showTopLeftSnackbar(BuildContext context, String message, {bool isError = f
     overlayEntry.remove();
   });
 }
-// void showErrorSnackbar(BuildContext context, String message) {
-//   final screenWidth = MediaQuery.of(context).size.width;
-//
-//   ScaffoldMessenger.of(context).showSnackBar(
-//     SnackBar(
-//       content: Padding(
-//         padding: const EdgeInsets.all(12),
-//         child: Row(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             Icon(Icons.error, color: Colors.grey[600], size: 18),
-//             const SizedBox(width: 8),
-//             Flexible(
-//               child: Text(
-//                 message,
-//                 style: GoogleFonts.cairo(
-//                   color: Colors.grey[800],
-//                   fontWeight: FontWeight.bold,
-//                   fontSize: 14,
-//                 ),
-//               ),
-//             ),
-//             IconButton(
-//               icon: Icon(Icons.close, color: Colors.grey[600], size: 18),
-//               onPressed: () {
-//                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
-//               },
-//               padding: EdgeInsets.zero,
-//               constraints: const BoxConstraints(),
-//               splashRadius: 16,
-//               tooltip: 'إغلاق',
-//             ),
-//           ],
-//         ),
-//       ),
-//       backgroundColor: Colors.white,
-//       behavior: SnackBarBehavior.floating,
-//       shape: RoundedRectangleBorder(
-//         borderRadius: BorderRadius.circular(12),
-//       ),
-//       margin: EdgeInsets.only(top: 20, left: 20, right: screenWidth * 0.6),
-//       duration: const Duration(seconds: 4),
-//       elevation: 10,
-//     ),
-//   );
-// }
 
 
 
@@ -659,7 +567,7 @@ Widget buildTextFormField({
     keyboardType: keyboardType,
     obscureText: label == 'كلمة المرور' ? !isPasswordVisible : obscureText,
     style: const TextStyle(
-      color: Colors.grey,
+      color: Colors.black,
       fontSize: 14,
     ),
     validator: (value) {
@@ -700,8 +608,63 @@ Widget buildTextFormField({
         borderSide: BorderSide(color: Colors.grey.shade400),
       ),
     ),
+
   );
 }
+Widget buildDropdownField({
+  required String label,
+  required List<String> items,
+  required String? selectedValue,
+  required Function(String?) onChanged,
+  IconData? prefixIcon,
+}) {
+  if (label == 'الجنس') {
+    prefixIcon = Icons.person_outline;
+  } else if (label == 'نوع الكفالة') {
+    prefixIcon = Icons.volunteer_activism_outlined;
+  }
+
+  return DropdownButtonFormField<String>(
+    value: selectedValue,
+    decoration: InputDecoration(
+      labelText: label,
+      labelStyle: GoogleFonts.cairo(fontSize: 13),
+      prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: Colors.grey) : null,
+      filled: true,
+      fillColor: ConstColors.darkWhite,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey.shade400),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey.shade400),
+      ),
+    ),
+    style: const TextStyle(
+      color: Colors.black,
+      fontSize: 14,
+    ),
+    validator: (value) {
+      if (value == null || value.isEmpty) {
+        return 'الرجاء اختيار $label';
+      }
+      return null;
+    },
+    items: items.map((item) {
+      return DropdownMenuItem<String>(
+        value: item,
+        child: Text(item, style: GoogleFonts.cairo(fontSize: 14)),
+      );
+    }).toList(),
+    onChanged: onChanged,
+  );
+}
+
 
 Widget programSelectorField({
   required BuildContext context,

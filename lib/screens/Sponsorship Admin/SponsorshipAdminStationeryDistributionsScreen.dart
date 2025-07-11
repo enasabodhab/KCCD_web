@@ -2,45 +2,104 @@
 import 'package:flutter/material.dart';
 
 import '../../component/button_component.dart';
+import '../../component/components.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 
 class SponsorshipAdminStationeryDistributionsScreen extends StatelessWidget {
-  final List<Map<String, String>> elements =  List.generate(
-    50,
-        (index) => {
-      "type": "حقيبة كبيرة",
-      "number": "9",
-      "actualPriceOfPiece": "87",
-      "finalPrice": "87",
-    },
-  );
-  final List<Map<String, String>> bags =  List.generate(
-    50,
-        (index) => {
-      "class":"الاول",
-      "NumberOfBags": "50",
-      "price": "5000 ل.س",
+
+  final List<Map<String, String>> stores=[
+    {
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'تم'
+
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الرابع',
+      'chek':'k'
+
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'h'
 
     },
-  );
-  final List<Map<String, String>> bills =  List.generate(
-    50,
-        (index) => {
+    {
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'تم'
 
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الرابع',
+      'chek':'k'
 
-      "StoreName": "محل رقم ${index+1}",
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'h'
 
-      "NumberOfCoupons": "22",
-      "valueOfCoupon": "500",
-      "actualfinalvalue": "78",
-      "amountpaid": "78",
-      "Savings": "700",
+    }, {
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'تم'
+
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الرابع',
+      'chek':'k'
+
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'h'
+
+    }, {
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'تم'
+
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الرابع',
+      'chek':'k'
+
+    },{
+      "name": "أحمد",
+      "type": "أبناء شهداء",
+      "gender": "داخلية",
+      'age':'الأول',
+      'chek':'h'
+
     },
-  );
+  ];
 
   SponsorshipAdminStationeryDistributionsScreen({super.key});
+  final TextEditingController searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -49,46 +108,93 @@ class SponsorshipAdminStationeryDistributionsScreen extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: DefaultTabController(
-        length: 2,
+        length: 3,
         child: Scaffold(
           appBar: AppBar(
-            title: const Text(ConstStrings.TheStationery),
+            title: const Text('توزيعات القرطاسية'),
             automaticallyImplyLeading: false,
-            actions: const [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Center(
-                  child: Text(
-                    ConstStrings.TotalNumberOfBags+": 300",
-                    style: TextStyle(fontSize: 16, color: Colors.white),
-                  ),
-                ),
-              )
-            ],
           ),
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: 300,
-                child: TabBar(
-                  labelColor: ConstColors.darkBlue,
-
-                  indicatorColor: ConstColors.darkBlue,
-
-                  dividerColor: Colors.white,
-                  tabs: const [
-                    Tab(text:ConstStrings.TheElements),
-                    Tab(text:ConstStrings.bags),
-                  ],
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: buildSearchField(
+                  controller: searchController,
+                  onChanged: (value) {
+                  },
                 ),
               ),
               Expanded(
-                child: TabBarView(
+                child:  Stack(
                   children: [
-                    buildElementsTab(context),
-                    buildBagsTab(context),
 
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Column(
+                          children: [
+                            // _buildTableHeader(),
+                            buildCustomTableHeader(
+                              [
+                                CustomTableCell(text: ConstStrings.NameOfBeneficiary ,
+                                  textColor: ConstColors.darkBlue,),
+                                CustomTableCell(text:ConstStrings.Classification,
+                                  textColor: ConstColors.darkBlue,),
+                                CustomTableCell(text: ConstStrings.Type_of_sponsorship,
+                                  textColor: ConstColors.darkBlue,),
+                                CustomTableCell(text: ConstStrings.TheClass,
+                                  textColor: ConstColors.darkBlue,),
+
+                                CustomTableCell(text: ConstStrings.DeliveryStatus,
+                                  textColor: ConstColors.darkBlue,),
+                                // CustomTableCell(text:ConstStrings.DeliveryStatus, isIcon: true), // للحذف
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            SizedBox(
+                              width: 1002,
+                              height: screenHeight *0.7,
+                              child: ListView.builder(
+                                itemCount: stores.length,
+                                itemBuilder: (context, index) {
+                                  final store = stores[index];
+
+                                  return buildCustomTableRow(
+                                    cells: [
+                                      CustomTableCell(text: store['name'] ?? ""),
+                                      CustomTableCell(text: store['type'] ?? ""),
+                                      CustomTableCell(text: store['gender'] ?? ""),
+                                      CustomTableCell(text: store['age'] ?? ""),
+                                      // CustomTableCell(text: store['address'] ?? ""),
+                                      CustomTableCell(
+                                          child:Center(
+                                            child:
+                                            store['chek']=='تم'?
+                                            Icon(
+                                              Icons.check_circle_outline_sharp,
+                                              color: Colors.green,
+                                              size: 25,
+                                            ):Icon(
+                                              Icons.cancel_outlined,
+                                              color: Colors.red,
+                                              size: 25,
+                                            ),
+                                          )
+                                      ),
+                                    ],
+                                  )
+                                  ;
+
+                                },
+                              ),
+                            ),
+
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -99,153 +205,7 @@ class SponsorshipAdminStationeryDistributionsScreen extends StatelessWidget {
     );
   }
 
-  Widget buildElementsTab(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
 
-    return Stack(
-      children: [
-
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Column(
-                children: [
-                  // _buildTableHeader(),
-                  buildCustomTableHeader(
-                    [
-                      CustomTableCell(text: ConstStrings.type ,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text:ConstStrings.TheNumber,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.actualPriceOfPiece,
-                        textColor: ConstColors.darkBlue,
-
-                       ),
-                      CustomTableCell(text: ConstStrings.finalPrice,
-                        textColor: ConstColors.darkBlue,),
-
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  SizedBox(
-                    width: 802,
-                    height: screenHeight *0.7,
-                    child: ListView.builder(
-                      itemCount: elements.length,
-                      itemBuilder: (context, index) {
-                        final element = elements[index];
-
-                        return buildCustomTableRow(
-                          cells: [
-                            CustomTableCell(text: element['type'] ?? ""),
-                           // IconButton(
-                           //    icon: const Icon(Icons.add, color: Colors.blue),
-                           //    onPressed: () {
-                           //    },
-                           //  ),
-                            CustomTableCell(text: element['number'] ?? "",
-                            ),
-                            CustomTableCell(text: element['actualPriceOfPiece'] ?? "",),
-                            CustomTableCell(text: element['finalPrice'] ?? ""),
-
-                          ],
-                        )
-                        ;
-
-                      },
-                    ),
-                  ),
-
-                ],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 16,
-          left: 16,
-          child: customButton(
-            textColor:  Colors.white,
-            iconColor:  Colors.white,
-            color: ConstColors.orange,
-            onPressed: (){},
-            text:ConstStrings.AddNewItem ,
-            icon: Icons.add,
-          ),
-
-        ),
-      ],
-    );
-  }
-  Widget buildBagsTab(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-
-    return Stack(
-      children: [
-
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Column(
-                children: [
-                  buildCustomTableHeader(
-                    [
-                      CustomTableCell(text: ConstStrings.TheClass ,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text:ConstStrings.NumberBfBags,
-                        textColor: ConstColors.darkBlue,),
-                      CustomTableCell(text: ConstStrings.Price,
-                        textColor: ConstColors.darkBlue,),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  SizedBox(
-                    width: 602,
-                    height: screenHeight *0.7,
-                    child: ListView.builder(
-                      itemCount: bags.length,
-                      itemBuilder: (context, index) {
-                        final bag  = bags[index];
-
-                        return buildCustomTableRow(
-                          cells: [
-                            CustomTableCell(text: bag ['class'] ?? ""),
-                            CustomTableCell(text: bag ['NumberOfBags'] ?? ""),
-                            CustomTableCell(text: bag ['price'] ?? ""),
-
-                          ],
-                        )
-                        ;
-
-                      },
-                    ),
-                  ),
-
-                ],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 16,
-          left: 16,
-          child: customButton(
-            textColor:  Colors.white,
-            iconColor:  Colors.white,
-            color: ConstColors.orange,
-            onPressed: (){},
-            text:ConstStrings.PackingBag ,
-            icon: Icons.add,
-          ),
-
-        ),
-      ],
-    );
-  }
 
 
 }

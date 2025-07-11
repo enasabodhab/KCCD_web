@@ -5,6 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/Save_thing.dart';
 import '../../bloc/AddAdmin cubit/AddAdmin_cubit.dart';
 import '../../bloc/AddAdmin cubit/AddAdmin_state.dart';
+import '../../bloc/DeleteAdmin cubit/DeleteAdmin_cubit.dart';
+import '../../bloc/DeleteAdmin cubit/DeleteAdmin_state.dart';
 import '../../bloc/GetAllAdmins cubit/GetAllAdmins_cubit.dart';
 import '../../bloc/GetAllAdmins cubit/GetAllAdmins_state.dart';
 import '../../bloc/UpdateAdminInformation cubit/UpdateAdminInformation_cubit.dart';
@@ -230,19 +232,70 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
 
                                           ),
                                         ),
-                                        CustomTableCell(
-                                          child: Tooltip(
-                                            message:'حذف المدير',
+                                        // CustomTableCell(
+                                        //   child: Tooltip(
+                                        //     message:'حذف المدير',
+                                        //
+                                        //     child: IconButton(
+                                        //       icon: const Icon(Icons.delete, color: Colors.red),
+                                        //       onPressed: () {
+                                        //         // عملية الحذف
+                                        //       },
+                                        //     ),
+                                        //   ),
+                                        //   isIcon: true,
+                                        // ),
+                                        BlocProvider(
+                                          create: (context) => DeleteAdminCubit(),
+                                          child: BlocConsumer<DeleteAdminCubit, DeleteAdminState>(
+                                            listener: (context, state) {
+                                              if (state is DeleteAdminSuccessState) {
+                                                Navigator.of(context).pop(); // إغلاق النافذة
+                                                AllAdminsCubit.get(context).getAllAdmins(); // تحديث المدراء
+                                                showTopLeftSnackbar(context, DeleteAdminCubit.get(context).deleteAdminModel!.message);
+                                              } else if (state is DeleteAdminErrorState) {
+                                                Navigator.of(context).pop(); // إغلاق النافذة
+                                                showTopLeftSnackbar(context, state.error, isError: true);
+                                              }
+                                            },
+                                            builder: (context, state) {
+                                              return CustomTableCell(
+                                                child: Tooltip(
+                                                  message: 'حذف المدير',
+                                                  child: IconButton(
+                                                    icon: const Icon(Icons.delete, color: Colors.red),
+                                                    onPressed: () {
+                                                      saveThing.admin_Id = manager.id;
 
-                                            child: IconButton(
-                                              icon: const Icon(Icons.delete, color: Colors.red),
-                                              onPressed: () {
-                                                // عملية الحذف
-                                              },
-                                            ),
+                                                      showCustomDialog(
+                                                        customHeight: 250,
+                                                        customWidth: 250,
+                                                        context: context,
+                                                        title: "تأكيد حذف المدير",
+                                                        contentBuilder: (_) => [
+                                                          const Text("هل أنت متأكد أنك تريد حذف هذا المدير؟",
+                                                              style: TextStyle(fontSize: 16)),
+                                                        ],
+                                                        primaryButtonText: "تأكيد",
+                                                        primaryButtonIcon: Icons.check,
+                                                        primaryButtonAction: () {
+                                                          DeleteAdminCubit.get(context).deleteAdmin();
+                                                        },
+                                                        secondaryButtonText: "تجاهل",
+                                                        secondaryButtonIcon: Icons.cancel,
+                                                        secondaryButtonAction: () {
+                                                          Navigator.of(context).pop(); // فقط أغلق النافذة
+                                                        },
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                                isIcon: true,
+                                              );
+                                            },
                                           ),
-                                          isIcon: true,
                                         ),
+
                                       ],
                                     );
                                   }
