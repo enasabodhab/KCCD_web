@@ -2,84 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
 import '../../component/card_component.dart';
+import '../../component/dialog_component.dart';
 import '../../constant/colors.dart';
+import 'SectionBooksScreen.dart';
 
-class LibrarySectionsScreen extends StatelessWidget {
+class LibrarySectionsScreen extends StatefulWidget {
   const LibrarySectionsScreen({super.key});
 
-  final List<Map<String, dynamic>> sections = const [
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-      'subscribersCount': 45,
-    },
+  @override
+  State<LibrarySectionsScreen> createState() => _LibrarySectionsScreenState();
+}
+
+class _LibrarySectionsScreenState extends State<LibrarySectionsScreen> {
+  final List<Map<String, dynamic>> sections = [
     {
       'title': 'الكتب العلمية',
       'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
@@ -106,6 +41,62 @@ class LibrarySectionsScreen extends StatelessWidget {
     },
   ];
 
+  final TextEditingController titleController = TextEditingController();
+  final TextEditingController descController = TextEditingController();
+
+
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  void _showAddSectionDialog() {
+    titleController.clear();
+    descController.clear();
+
+    showCustomDialog(
+      context: context,
+      title: 'إضافة قسم جديد',
+      customWidth: 400,
+      customHeight: 300,
+      contentBuilder: (setStateDialog) => [
+        TextFormField(
+          controller: titleController,
+          decoration: const InputDecoration(
+            labelText: 'اسم القسم',
+            border: OutlineInputBorder(),
+          ),
+          validator: (value) =>
+          value == null || value.isEmpty ? 'الحقل مطلوب' : null,
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          controller: descController,
+          decoration: const InputDecoration(
+            labelText: 'وصف القسم',
+            border: OutlineInputBorder(),
+          ),
+          validator: (value) =>
+          value == null || value.isEmpty ? 'الحقل مطلوب' : null,
+        ),
+      ],
+      primaryButtonText: 'إضافة',
+      primaryButtonIcon: Icons.add,
+      primaryButtonAction: () {
+        if (_formKey.currentState!.validate()) {
+          setState(() {
+            sections.add({
+              'title': titleController.text,
+              'description': descController.text,
+              'booksCount': 0,
+              'subscribersCount': 0,
+            });
+          });
+          Navigator.of(context).pop();
+        }
+      },
+      secondaryButtonText: 'إلغاء',
+      secondaryButtonIcon: Icons.close,
+      secondaryButtonAction: () => Navigator.pop(context),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -117,48 +108,67 @@ class LibrarySectionsScreen extends StatelessWidget {
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           backgroundColor: ConstColors.darkBlue,
+          actions: [
+            IconButton(
+              onPressed: _showAddSectionDialog,
+              icon: const Icon(Icons.add),
+              tooltip: 'إضافة قسم جديد',
+            )
+          ],
         ),
         body: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: ResponsiveGridView(
-              crossAxisCount: 4,
+              crossAxisCount: 3,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
               children: sections.map((section) {
-                return SizedBox(
-                  height: 270,
-                  child: buildCustomCard(
-                    icon: Icons.library_books,
-                    iconSize: 24,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          section['title'],
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: ConstColors.darkBlue,
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => SectionBooksScreen(
+                          sectionTitle: section['title'],
+                        ),
+                      ),
+                    );
+                  },
+                  child: SizedBox(
+                    height: 280,
+                    child: buildCustomCard(
+                      icon: Icons.library_books,
+                      iconSize: 24,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            section['title'],
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: ConstColors.darkBlue,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          section['description'],
-                          style: const TextStyle(fontSize: 13),
-                        ),
-                        const SizedBox(height: 16),
-                        buildInfoRow(
-                          Icons.menu_book,
-                          "عدد الكتب",
-                          section['booksCount'].toString(),
-                        ),
-                        buildInfoRow(
-                          Icons.people,
-                          "عدد المشتركين",
-                          section['subscribersCount'].toString(),
-                        ),
-                      ],
+                          const SizedBox(height: 8),
+                          Text(
+                            section['description'],
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                          const SizedBox(height: 16),
+                          buildInfoRow(
+                            Icons.menu_book,
+                            "عدد الكتب",
+                            section['booksCount'].toString(),
+                          ),
+                          buildInfoRow(
+                            Icons.people,
+                            "عدد المشتركين",
+                            section['subscribersCount'].toString(),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -171,7 +181,7 @@ class LibrarySectionsScreen extends StatelessWidget {
   }
 }
 
-/// Widget to simulate a responsive grid view
+/// نفس كودك السابق لعرض الشبكة
 class ResponsiveGridView extends StatelessWidget {
   final int crossAxisCount;
   final double mainAxisSpacing;
@@ -205,4 +215,3 @@ class ResponsiveGridView extends StatelessWidget {
     });
   }
 }
-

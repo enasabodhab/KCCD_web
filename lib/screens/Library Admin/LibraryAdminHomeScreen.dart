@@ -4,7 +4,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import 'AlertsScreenLibrary.dart';
 import 'LibraryAdminLibrarySections.dart';
+import 'SubscribersScreen.dart';
 import 'SubscriptionRequestsScreen.dart';
 
 
@@ -23,7 +25,9 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
 
   final List<Widget> screens = [
     LibrarySectionsScreen(),
-    SubscriptionRequestsScreen()
+    SubscriptionRequestsScreen(),
+    SubscribersScreen(),
+    AlertsScreen()
   ];
 
 
@@ -103,7 +107,7 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                               'icon': Icons.group,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 1;
+                                  selectedIndex = 2;
                                 });
                               },
                             },
@@ -112,11 +116,11 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                         buildMenuItem(
                           title:" التنبيهات ",
                           selectedIndex: selectedIndex,
-                          index: 2,
+                          index: 3,
                           icon: Icons.alarm,
                           onToggle: () {
                             setState(() {
-                              selectedIndex = 2;
+                              selectedIndex = 3;
                             });
                           },
                         ),
