@@ -311,10 +311,10 @@ import '../../constant/colors.dart';
 import '../../component/button_component.dart';
 import '../../constant/strings.dart';
 
-class VolunteerProfileScreen extends StatelessWidget {
+class VolunteerAdminVolunteerProfileForRequestsScreen extends StatelessWidget {
    final VoidCallback? onBack;
 
-  const VolunteerProfileScreen({super.key, this.onBack});
+  const VolunteerAdminVolunteerProfileForRequestsScreen({super.key, this.onBack});
 
 
   @override
@@ -439,7 +439,7 @@ class VolunteerProfileScreen extends StatelessWidget {
                                     ),
                                   ),
                                 const SizedBox(width: 8),
-
+                                if (model.status == 'pending'||model.status == 'rejected')
                                 BlocProvider(
                                   create: (_) => AcceptVolunteerRequestCubit(),
                                   child: BlocConsumer<AcceptVolunteerRequestCubit, AcceptVolunteerRequestState>(
@@ -534,9 +534,8 @@ class VolunteerProfileScreen extends StatelessWidget {
                                           primaryButtonIcon: Icons.check,
                                           primaryButtonAction: () {
                                             AcceptVolunteerRequestCubit.get(context).acceptVolunteerRequest(
-                                              approvedPrograms: selectedAvailablePrograms
-                                              // ,
-                                              // force: true,
+                                              approvedPrograms: selectedAvailablePrograms,
+                                              force: true,
                                             );
                                           },
                                           secondaryButtonText: "لا",
@@ -814,7 +813,7 @@ class VolunteerProfileScreen extends StatelessWidget {
                                       buildInfoRow(Icons.coronavirus, "اسم المرض", model.diseaseName),
                                       buildInfoRow(Icons.history, "مدة التطوع السابقة", model.previousVolunteerDuration),
                                       buildInfoRow(Icons.access_time, "الأوقات المتاحة", model.availableTime),
-                                      buildInfoRow(Icons.menu_book, "عن المتطوع", model.aboutYou),
+                                      buildInfoRow(Icons.menu_book, "نبذة عن المتطوع", model.aboutYou),
                                     ],
                                   ),
                                 ],
@@ -825,11 +824,27 @@ class VolunteerProfileScreen extends StatelessWidget {
 
 
 
-                        if (model.programs.isNotEmpty)
+                        if (model.programs.isNotEmpty&&(model.status == 'pending'||model.status == 'rejected'))
                           ...[
                             const SizedBox(height: 20),
                             buildInfoCard(
                               title: "البرامج المراد الانضمام اليها",
+                              icon: Icons.list_alt,
+                              children: model.programs.map((program) {
+                                return buildInfoRow(
+                                    Icons.check_circle_outline,
+                                    program.name,
+                                    ''
+                                  // "المتطوعين: ${program.actualVolunteers ?? 0}/${program.maxVolunteers ?? 'غير محدد'}",
+                                );
+                              }).toList(),
+                            ),
+                          ],
+                        if (model.programs.isNotEmpty&&model.status == 'accepted')
+                          ...[
+                            const SizedBox(height: 20),
+                            buildInfoCard(
+                              title: "البرامج التي تم الانضمام اليها",
                               icon: Icons.list_alt,
                               children: model.programs.map((program) {
                                 return buildInfoRow(

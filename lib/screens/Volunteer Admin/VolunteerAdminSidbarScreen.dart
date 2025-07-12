@@ -4,17 +4,23 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminPrioritiesScreen.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSosScreen.dart';
+import 'package:kccd_web/screens/Volunteer%20Admin/VolunteerAdminRequestsScreen.dart';
+import 'package:kccd_web/screens/Volunteer%20Admin/VolunteerAdminViewAllVolunteerScreen.dart';
 import 'package:responsive_framework/responsive_framework.dart';
+import '../../bloc/GetAllJoiningRequests cubit/GetAllJoiningRequests_cubit.dart';
 import '../../bloc/GetAllVolunteerRequests cubit/GetAllVolunteerRequests_cubit.dart';
+import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
 import '../../component/components.dart';
 
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import '../Sponsorship Admin/SponsorshipAdminTasksVolunteerScreen.dart';
+
 import 'VolunteerAdminRequestsScreen.dart';
 import 'VolunteerAdminTasksVolunteerScreen.dart';
 import 'VolunteerAdminViewAllVolunteerScreen.dart';
+import 'VolunteerAdminAllJoiningRequestsScreen.dart';
 
 
 class VolunteerAdminSidbarScreen extends StatefulWidget {
@@ -30,12 +36,21 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
 
 
   final List<Widget> screens = [
-    VolunteerAdminViewAllVolunteerScreen(),
+    BlocProvider(
+        create:(context) => GetAllVolunteersCubit(),
+
+        child: VolunteerAdminViewAllVolunteerScreen()),
     BlocProvider(
       create:(context) => GetAllVolunteerRequestsCubit(),
       child: VolunteerAdminRequestsScreen(),
     ), // ✅ هذه هي شاشة طلبات التطوع
     VolunteerAdminTasksVolunteerScreen(),
+
+    BlocProvider(
+      create:(context) => GetAllJoiningRequestsCubit(),
+      child: VolunteerAdminAllJoiningRequestsScreen(),
+    ),
+    SponsorshipAdminTasksVolunteerScreen(),
 
   ];
 
@@ -99,13 +114,24 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
                           },
                         ),
                         buildMenuItem(
-                          title: ConstStrings.VolunteerTasks,
+                          title: "طلبات الانتساب",
                           selectedIndex: selectedIndex,
                           index: 2,
-                          icon:Icons.task_outlined ,
+                          icon: Icons.assignment_turned_in_outlined,
                           onToggle: () {
                             setState(() {
                               selectedIndex = 2;
+                            });
+                          },
+                        ),
+                        buildMenuItem(
+                          title: ConstStrings.VolunteerTasks,
+                          selectedIndex: selectedIndex,
+                          index: 3,
+                          icon:Icons.task_outlined ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 3;
                             });
                           },
                           // ConstStrings.guaranteeRequests, 2, Icons.people

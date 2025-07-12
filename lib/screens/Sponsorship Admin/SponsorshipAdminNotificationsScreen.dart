@@ -73,7 +73,7 @@ class SponsorshipAdminNotificationsScreen extends StatelessWidget {
 
                     children: [
                       SizedBox(
-                        width: 1010,
+                        width: 910,
                         child: buildCustomTableHeader(
                           [
 
@@ -100,7 +100,7 @@ class SponsorshipAdminNotificationsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       SizedBox(
-                        width: 1010,
+                        width: 910,
                         height: screenHeight *0.76,
                         child: ListView.builder(
                           itemCount: stores.length,

@@ -13,23 +13,23 @@ class GetAllVolunteerRequestsCubit extends Cubit<GetAllVolunteerRequestsStates>{
   static GetAllVolunteerRequestsCubit get(context) => BlocProvider.of(context);
 
   void getAllVolunteerRequests(
-  { status}
+  { status,program_id}
       ){
     emit(GetAllVolunteerRequestsLoadingState());
     DioHelper.getData(
       url: GetAllVolunteerRequests,
       token: saveThing.token,
       qury: {
-        'status':status
+        'status':status,
+        'program_id':program_id
 
       }
 
     ).then(
             (value){
           getAllVolunteerRequestsModel=GetAllVolunteerRequestsModel.fromJson(value.data);
-          // print(AllAdminsModel.admins[0].id);
-          // print(AllAdminsModel.admins[0].FullName);
 
+          print(value.data);
 
 
           emit(GetAllVolunteerRequestsSuccessState());
@@ -38,7 +38,6 @@ class GetAllVolunteerRequestsCubit extends Cubit<GetAllVolunteerRequestsStates>{
     ).catchError((error){
 
 
-      print(error.toString());
 
       emit(GetAllVolunteerRequestsErrorState(error));
     }

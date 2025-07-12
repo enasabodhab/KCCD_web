@@ -273,6 +273,8 @@ class ConstStrings {
   static const String program = 'البرنامج';
   static const String PendingRequests = 'الطلبات المعلقة';
   static const String RejectedRequests = 'الطلبات المرفوضة ';
+  static const String AcceptedRequests = 'الطلبات المقبولة ';
+
 
 
 

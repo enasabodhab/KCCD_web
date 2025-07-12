@@ -31,6 +31,8 @@ class _AdultsCoursesTabState extends State<AdultsCoursesTab> with TickerProvider
         backgroundColor: ConstColors.darkBlue,
         title: const Text("دورات الكبار"),
         centerTitle: false, // ليكون العنوان على اليمين بسبب rtl
+        automaticallyImplyLeading: false,
+
       ),
       body: Column(
         children: [

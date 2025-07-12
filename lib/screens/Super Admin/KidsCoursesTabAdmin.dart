@@ -31,6 +31,8 @@ class _KidsCoursesTabState extends State<KidsCoursesTab> with TickerProviderStat
         backgroundColor: ConstColors.darkBlue,
         title: const Text("دورات الصغار"),
         centerTitle: false, // ليكون العنوان على اليمين بسبب rtl
+        automaticallyImplyLeading: false,
+
       ),
       body: Column(
         children: [

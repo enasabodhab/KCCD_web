@@ -155,6 +155,8 @@ class _KafalaCoursesTabState extends State<KafalaCoursesTab> with TickerProvider
           backgroundColor: ConstColors.darkBlue,
           title: const Text("دورات الكفالة"),
           centerTitle: false,
+          automaticallyImplyLeading: false,
+
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),

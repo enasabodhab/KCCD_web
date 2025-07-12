@@ -1,13 +1,26 @@
 class GetAllVolunteerRequestsModel {
+  late Map<String, int> statistics;
   late List<VolunteerRequestModel> requests;
 
-  GetAllVolunteerRequestsModel.fromJson(List<dynamic> jsonList) {
+  GetAllVolunteerRequestsModel.fromJson(Map<String, dynamic> json) {
+    // تحويل الإحصائيات
+    statistics = {};
+    if (json['statistics'] != null) {
+      json['statistics'].forEach((key, value) {
+        statistics[key] = value;
+      });
+    }
+
+    // تحويل الطلبات
     requests = [];
-    for (var element in jsonList) {
-      requests.add(VolunteerRequestModel.fromJson(element));
+    if (json['requests'] != null) {
+      for (var element in json['requests']) {
+        requests.add(VolunteerRequestModel.fromJson(element));
+      }
     }
   }
 }
+
 class VolunteerRequestModel {
   late int requestId;
   late String fullName;
@@ -74,11 +87,13 @@ class ProgramModel {
   late String name;
   late int maxVolunteers;
   late int actualVolunteers;
+  late int isAccepted;
 
   ProgramModel.fromJson(Map<String, dynamic> json) {
     id = json['id'] ?? 0;
     name = json['name'] ?? '';
     maxVolunteers = json['max_volunteers'] ?? 0;
     actualVolunteers = json['actual_volunteers'] ?? 0;
+    isAccepted = json['is_accepted'] ?? 0;
   }
 }
