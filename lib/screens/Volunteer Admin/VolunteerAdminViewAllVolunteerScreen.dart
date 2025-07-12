@@ -1,516 +1,290 @@
-import 'package:flutter/material.dart';
-import 'package:kccd_web/component/card_component.dart';
-import 'package:kccd_web/constant/strings.dart';
 
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+
+import '../../Save_thing.dart';
+
+
+import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
+import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_state.dart';
 import '../../component/button_component.dart';
-import '../../component/dialog_component.dart';
+import '../../component/card_component.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:responsive_framework/responsive_framework.dart';
-
-import '../loginScreen.dart';
+import '../../constant/strings.dart';
 import 'VolunteersAdminProfailVolunteerScreen.dart';
+
 
 class VolunteerAdminViewAllVolunteerScreen extends StatefulWidget {
   @override
-  State<VolunteerAdminViewAllVolunteerScreen> createState() => _VolunteerAdminViewAllVolunteerScreenState();
+  State<VolunteerAdminViewAllVolunteerScreen> createState() =>
+      _VolunteerAdminViewAllVolunteerScreenState();
 }
 
-class _VolunteerAdminViewAllVolunteerScreenState extends State<VolunteerAdminViewAllVolunteerScreen> {
+class _VolunteerAdminViewAllVolunteerScreenState
+    extends State<VolunteerAdminViewAllVolunteerScreen> {
   final TextEditingController searchController = TextEditingController();
-  List<String> selectedCategories = [];
-  List<String> allCategories = [ConstStrings.Children_of_the_martyrs,ConstStrings.Orphaned_children,ConstStrings.Children_of_a_divorced_mother,ConstStrings.Children_of_a_sick_father,ConstStrings.Miscellaneous];
 
-  String? selectedGender ;
+  String selectedStatus = "كل المتطوعين";
+  int? selectedProgramId;
+// 🟡 خريطة الحالات: ما يظهر في الواجهة مقابل ما يُرسل للـ API
+  final Map<String, String?> statusOptions = {
+    'كل المتطوعين': null,
+    'المتطوعين النشطين': 'نشط',
+    'المتطوعين السابقين': 'متطوع سابق',
+    'المتطوعين المحذوفين': 'متطوع محذوف',
+  };
 
-  // final List<String> filters = [ "الكل"];
-
-  final List<String> personTypes = [ConstStrings.Families,ConstStrings.Individual,ConstStrings.Mothers];
-  final List<String> SponsorshipType = [ConstStrings.dependentsOfAssociation,ConstStrings.dependentsFromExternalParties];
-
-  final List<String> FamilySize = ['1', '2', '3', '4', '5', '6'];
-  final List<String> classification =  [ConstStrings.Children_of_the_martyrs,ConstStrings.Orphaned_children,ConstStrings.Children_of_a_divorced_mother,ConstStrings.Children_of_a_sick_father,ConstStrings.Miscellaneous];
-
-
-  String? SelectCategory;
-
-  String? SelectSponsorshipType;
-  String? selectedPersonType;
-  String? selectedFamilySize ;
-  String? selectedFilter;
+  String selectedStatusKey = 'كل المتطوعين';
 
   @override
   void initState() {
     super.initState();
-    selectedFilter = ConstStrings.Everyone; // تعيين التاب الافتراضي إلى "الكل"
+    Future.delayed(Duration.zero, () {
+      _filter();
+    });
   }
 
-  // bool isSelected(String filter) => selectedFilters.contains(filter);
+  void _filter() {
+    GetAllVolunteersCubit.get(context).getAllVolunteers(
+      status: statusOptions[selectedStatusKey],
+      program_id: _showProgramFilters ? selectedProgramId : null,
+    );
+  }
 
-  // List<String> selectedFilters = [];
+  bool get _showProgramFilters =>
+      statusOptions[selectedStatusKey] == 'نشط' || statusOptions[selectedStatusKey] == null;
+
+
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
 
-    int crossAxisCount = 2;
-
-    if (screenWidth >= 1200) {
-      crossAxisCount = 4;
-    } else if (screenWidth >= 800) {
-      crossAxisCount = 3;
-    }
-
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: [
-
-          buildSearchField(
-            controller: searchController,
-            onChanged: (value) {
-            },
-          ),
-
-
-          SizedBox(height: 10),
-
-          buildHeader(screenHeight * 0.06,screenWidth * 0.06, screenWidth * 0.009,),
-
-          SizedBox(height: 20),
-
-          ListOfFamilies() ,
-
-        ],
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('المتطوعين'),
+        automaticallyImplyLeading: false,
       ),
-    );
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            buildSearchField(
+              controller: searchController,
+              onChanged: (value) {},
+            ),
+            const SizedBox(height: 10),
 
-
-  }
-
-
-  Widget buildHeader(buttonHeight,buttonWidth,fontSize){
-    return   Row(
-      children: [
-        Expanded(
-          child: SizedBox(
-            height: 40,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-
-
-
-
-                  buildSelectableButton(
-                    context: context,
-                    label:ConstStrings.Everyone,
-                    isSelected: selectedFilter == ConstStrings.Everyone,
-                    onTap: () {
-                      setState(() {
-                        selectedFilter =ConstStrings.Everyone;
-                      });
-                    },
+            /// ✅ فلترة البرامج + زر الحالة
+            Row(
+              children: [
+                PopupMenuButton<String>(
+                  tooltip: "فلترة",
+                  onSelected: (String newKey) {
+                    setState(() {
+                      selectedStatusKey = newKey;
+                      if (!_showProgramFilters) {
+                        selectedProgramId = null;
+                      }
+                    });
+                    _filter();
+                  },
+                  itemBuilder: (BuildContext context) {
+                    return statusOptions.keys.map((key) {
+                      return PopupMenuItem<String>(
+                        value: key,
+                        child: Text(key),
+                      );
+                    }).toList();
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.filter_list, color: ConstColors.orange),
+                        const SizedBox(width: 8),
+                        Text(
+                          selectedStatusKey,
+                          style: const TextStyle(color: Colors.black),
+                        ),
+                      ],
+                    ),
                   ),
+                ),
 
-                  SizedBox(width: 12),
-                  buildSelectableButton(
-                    context: context,
-                    label:"الكفالة",
-                    isSelected: selectedFilter == "الكفالة",
-                    onTap: () {
-                      setState(() {
-                        selectedFilter ="الكفالة";
-                      });
+                const SizedBox(width: 20),
+
+                Expanded(
+                  child: _showProgramFilters
+                      ? SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        FilterButton(
+                          text: 'الكل',
+                          isSelected: selectedProgramId == null,
+                          onTap: () {
+                            setState(() => selectedProgramId = null);
+                            _filter();
+                          },
+                        ),
+                        const SizedBox(width: 8),
+                        ...[
+                          {'id': 1, 'label': 'برنامج المتطوعين'},
+
+                          {'id': 2, 'label': 'برنامج الكفالة'},
+                          {'id': 3, 'label': 'برنامج دورات الكبار'},
+                          {'id': 4, 'label': 'برنامج دورات الصغار'},
+                          {'id': 5, 'label': 'برنامج المكتبة'},
+                        ].map((program) => Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4),
+                          child: FilterButton(
+                            text: '${program['label']}',
+                            isSelected:
+                            selectedProgramId == program['id'],
+                            onTap: () {
+                              setState(() => selectedProgramId =
+                              program['id'] as int);
+                              _filter();
+                            },
+                          ),
+                        )),
+                      ],
+                    ),
+                  )
+                      : const SizedBox(), // لا شيء إذا لم تظهر الأزرار
+                ),
+
+              ],
+            ),
+
+            const SizedBox(height: 10),
+
+            /// ✅ قائمة المتطوعين
+            Expanded(
+              child: BlocBuilder<GetAllVolunteersCubit, GetAllVolunteersStates>(
+                builder: (context, state) {
+                  return ConditionalBuilder(
+                    condition: state is GetAllVolunteersSuccessState,
+                    builder: (context) {
+                      final cubit = GetAllVolunteersCubit.get(context);
+                      final list = cubit.getAllVolunteersModel.volunteers;
+
+                      if (list.isEmpty) {
+                        return const Center(child: Text("لا يوجد متطوعين"));
+                      }
+
+                      return GridView.builder(
+                        padding: const EdgeInsets.only(top: 20),
+                        gridDelegate:
+                        const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 300,
+                          mainAxisSpacing: 16,
+                          crossAxisSpacing: 16,
+                          childAspectRatio: 1,
+                          mainAxisExtent: 250,
+                        ),
+                        itemCount: list.length,
+                        itemBuilder: (context, index) {
+                          final item = list[index];
+                          return Stack(
+                            children: [
+                              buildCardWithOutIcon(
+                                child: Padding(
+                                  padding: const EdgeInsets.only(top: 40),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      labeledText(ConstStrings.volunteerName,
+                                          item.fullName),
+                                      const SizedBox(height: 10),
+                                      labeledText(
+                                          ConstStrings.Gender, item.gender),
+                                      const SizedBox(height: 10),
+                                      // labeledText(
+                                      //   ConstStrings.program,
+                                      //   item.programs.isNotEmpty
+                                      //       ? item.programs
+                                      //       .map((p) => p.name)
+                                      //       .join('، ')
+                                      //       : 'تطوع عام فقط',
+                                      // ),
+                                      labeledText(
+                                        ConstStrings.program,
+                                        item.programs.where((p) => p.status == 'نشط').isNotEmpty
+                                            ? item.programs
+                                            .where((p) => p.status == 'نشط')
+                                            .map((p) => p.name)
+                                            .join('، ')
+                                            : 'تطوع عام فقط',
+                                      ),
+
+                                      const SizedBox(height: 10),
+                                      labeledText(
+                                          'حالة المتطوع', item.status),
+                                    ],
+                                  ),
+                                ),
+                              )
+                                  .animate()
+                                  .fade(delay: (100 * index).ms)
+                                  .scale(begin: const Offset(0.95, 0.95)),
+                              Positioned(
+                                bottom: 25,
+                                left: 20,
+                                child: TextButton(
+                                  onPressed: () {
+                                    saveThing.volunteerId = item.volunteerId;
+                                    // افتح صفحة التفاصيل
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => VolunteerAdminProfailVolunteerScreen(
+                                          onBack: () {
+                                            GetAllVolunteersCubit.get(context)
+                                                .getAllVolunteers(status: statusOptions[selectedStatusKey], program_id:  _showProgramFilters ? selectedProgramId : null);
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text(ConstStrings.Details),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      );
                     },
-                  ),
-
-                  SizedBox(width: 12),
-                  buildSelectableButton(
-                    context: context,
-                    label:"دورات الصغار ",
-                    isSelected: selectedFilter == "دورات الصغار ",
-                    onTap: () {
-                      setState(() {
-                        selectedFilter ="دورات الصغار ";
-                      });
+                    fallback: (context) {
+                      if (state is GetAllVolunteersLoadingState) {
+                        return const Center(
+                            child: CircularProgressIndicator(
+                                color: ConstColors.darkBlue));
+                      } else if (state is GetAllVolunteersErrorState) {
+                        return Center(
+                            child: Text("حدث خطأ: ${state.error}"));
+                      }
+                      return const SizedBox();
                     },
-                  ),
-
-                  SizedBox(width: 12),
-                  buildSelectableButton(
-                    context: context,
-                    label:"دورات الكبار",
-                    isSelected: selectedFilter == "دورات الكبار",
-                    onTap: () {
-                      setState(() {
-                        selectedFilter ="دورات الكبار";
-                      });
-                    },
-                  ),
-
-                  SizedBox(width: 12),
-                  buildSelectableButton(
-                    context: context,
-                    label:"المتطوعين العامين ",
-                    isSelected: selectedFilter == "المتطوعين العامين ",
-                    onTap: () {
-                      setState(() {
-                        selectedFilter ="المتطوعين العامين ";
-                      });
-                    },
-                  ),
-
-                  SizedBox(width: 12),
-
-                ],
+                  );
+                },
               ),
             ),
-          ),
-        ),
-
-        // SizedBox(width: 10),
-        // TextButton(
-        //   onPressed: () {
-        //     // print("الفلاتر المحددة: $selectedFilters - النوع: $selectedPersonType");
-        //   },
-        //   child: Text(ConstStrings.Done,
-        //     style: TextStyle(fontSize: 16,
-        //         fontWeight:FontWeight.bold,
-        //         color: ConstColors.darkBlue ),
-        //   ),
-        // ),
-        SizedBox(width: 10),
-
-        PopupMenuButton<String>(
-          tooltip: ConstStrings.Distribution,
-          onSelected: (value) {
-            if (value == ConstStrings.Summer_outfit) {
-
-              showCustomDialog(
-                  contentBuilder: (setStateDialog)=> [
-                    infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
-                    // inputField(label: "عدد الأطفال", controller: TextEditingController()),
-                    categorySelector(
-                      context: context,
-                      allCategories:allCategories,
-                      selectedCategories: selectedCategories,
-
-                      onCategoriesSelected: (newSelected) {
-                        setState(() {
-                          selectedCategories = newSelected;
-                        });
-                      },      ),
-                    infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
-                    // infoDropdownFormField(
-                    //   label: "الجنس",
-                    //   options: ["ذكر", "أنثى"],
-                    //   selectedValue: selectedGender,
-                    //   onChanged: (value) {
-                    //     setState(() {
-                    //       selectedGender = value;
-                    //     });
-                    //   },
-                    // ),
-
-                  ],
-                  context: context,
-                  title: ConstStrings.Distribution_summer_clothing,
-                  primaryButtonText: ConstStrings.Confirmation,
-                  primaryButtonIcon: Icons.check,
-                  primaryButtonAction: () {},
-                  secondaryButtonText: ConstStrings.Ignore,
-                  secondaryButtonIcon: Icons.undo,
-                  secondaryButtonAction: () => Navigator.pop(context));
-
-
-
-            }
-            else if (value == ConstStrings.WinterClothes) {
-              showCustomDialog(
-                  context: context,
-                  title: ConstStrings.DistributionWinterClothing,
-                  contentBuilder: (setStateDialog)=> [
-                    infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
-                    // inputField(label: "عدد الأطفال", controller: TextEditingController()),
-                    categorySelector(
-                      context: context,
-                      allCategories:allCategories,
-                      selectedCategories: selectedCategories,
-
-                      onCategoriesSelected: (newSelected) {
-                        setState(() {
-                          selectedCategories = newSelected;
-                        });
-                      },      ),
-                    infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
-                    // infoDropdownFormField(
-                    //   label: "الجنس",
-                    //   options: ["ذكر", "أنثى"],
-                    //   selectedValue: selectedGender,
-                    //   onChanged: (value) {
-                    //     setState(() {
-                    //       selectedGender = value;
-                    //     });
-                    //   },
-                    // ),
-
-                  ],
-                  primaryButtonText: ConstStrings.Confirmation,
-                  primaryButtonIcon: Icons.check,
-                  primaryButtonAction: () {},
-                  secondaryButtonText: ConstStrings.Ignore,
-                  secondaryButtonIcon: Icons.undo,
-                  secondaryButtonAction: () => Navigator.pop(context));
-
-
-
-
-            }
-            else if (value == ConstStrings.SummerShoes) {
-              showCustomDialog(
-                  context: context,
-                  title: ConstStrings.DistributionSummerShoes,
-                  contentBuilder: (setStateDialog)=> [
-                    infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
-                    // inputField(label: "عدد الأطفال", controller: TextEditingController()),
-                    categorySelector(
-                      context: context,
-                      allCategories:allCategories,
-                      selectedCategories: selectedCategories,
-
-                      onCategoriesSelected: (newSelected) {
-                        setState(() {
-                          selectedCategories = newSelected;
-                        });
-                      },      ),
-                    infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
-                    // infoDropdownFormField(
-                    //   label: "الجنس",
-                    //   options: ["ذكر", "أنثى"],
-                    //   selectedValue: selectedGender,
-                    //   onChanged: (value) {
-                    //     setState(() {
-                    //       selectedGender = value;
-                    //     });
-                    //   },
-                    // ),
-
-                  ],
-                  primaryButtonText: ConstStrings.Confirmation,
-                  primaryButtonIcon: Icons.check,
-                  primaryButtonAction: () {},
-                  secondaryButtonText: ConstStrings.Ignore,
-                  secondaryButtonIcon: Icons.undo,
-                  secondaryButtonAction: () => Navigator.pop(context));
-
-
-
-            }
-            else if (value == ConstStrings.WinterShoes) {
-              showCustomDialog(
-                  context: context,
-                  title: ConstStrings.DistributionWinterShoes,
-                  contentBuilder: (setStateDialog)=> [
-                    infoDisplay(label: ConstStrings.NumberOfAvailableCoupons, value: "400"),
-                    // inputField(label: "عدد الأطفال", controller: TextEditingController()),
-                    categorySelector(
-                      context: context,
-                      allCategories:allCategories,
-                      selectedCategories: selectedCategories,
-
-                      onCategoriesSelected: (newSelected) {
-                        setState(() {
-                          selectedCategories = newSelected;
-                        });
-                      },      ),
-                    infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
-                    // infoDropdownFormField(
-                    //   label: "الجنس",
-                    //   options: ["ذكر", "أنثى"],
-                    //   selectedValue: selectedGender,
-                    //   onChanged: (value) {
-                    //     setState(() {
-                    //       selectedGender = value;
-                    //     });
-                    //   },
-                    // ),
-
-                  ],
-                  primaryButtonText: ConstStrings.Confirmation,
-                  primaryButtonIcon: Icons.check,
-                  primaryButtonAction: () {},
-                  secondaryButtonText: ConstStrings.Ignore,
-                  secondaryButtonIcon: Icons.undo,
-                  secondaryButtonAction: () => Navigator.pop(context));
-
-
-
-            }
-            else if (value == ConstStrings.Stationery) {
-              showCustomDialog(
-                  context: context,
-                  title: ConstStrings.DistributionStationery,
-                  contentBuilder: (setStateDialog)=> [
-                    infoDisplay(label: ConstStrings.NumberOfAvailableBags, value: "400"),
-                    // inputField(label: "عدد الأطفال", controller: TextEditingController()),
-                    categorySelector(
-                      context: context,
-                      allCategories:allCategories,
-                      selectedCategories: selectedCategories,
-
-                      onCategoriesSelected: (newSelected) {
-                        setState(() {
-                          selectedCategories = newSelected;
-                        });
-                      },      ),
-                    infoDisplay(label:ConstStrings.TotalNumberOfBeneficiaries, value: "20000"),
-                    // infoDropdownFormField(
-                    //   label: "الجنس",
-                    //   options: ["ذكر", "أنثى"],
-                    //   selectedValue: selectedGender,
-                    //   onChanged: (value) {
-                    //     setState(() {
-                    //       selectedGender = value;
-                    //     });
-                    //   },
-                    // ),
-
-                  ],
-                  primaryButtonText: ConstStrings.Confirmation,
-                  primaryButtonIcon: Icons.check,
-                  primaryButtonAction: () {},
-                  secondaryButtonText: ConstStrings.Ignore,
-                  secondaryButtonIcon: Icons.undo,
-                  secondaryButtonAction: () => Navigator.pop(context));
-
-
-
-
-            }
-            else if (value == ConstStrings.Other) {
-              showCustomDialog(
-                  context: context,
-                  title: '',
-                  contentBuilder: (setStateDialog)=> [
-                    inputField(label: ConstStrings.NameOfDistribution, controller: TextEditingController()),
-                    categorySelector(
-                      context: context,
-                      allCategories:allCategories,
-                      selectedCategories: selectedCategories,
-
-                      onCategoriesSelected: (newSelected) {
-                        setState(() {
-                          selectedCategories = newSelected;
-                        });
-                      },      ),
-                    inputField(label: ConstStrings.correspondingValueForDistribution, controller: TextEditingController()),
-
-
-                  ],
-                  primaryButtonText: ConstStrings.Confirmation,
-                  primaryButtonIcon: Icons.check,
-                  primaryButtonAction: () {},
-                  secondaryButtonText: ConstStrings.Ignore,
-                  secondaryButtonIcon: Icons.undo,
-                  secondaryButtonAction: () => Navigator.pop(context));
-
-
-            };
-          },
-
-          itemBuilder: (BuildContext context) => [
-            PopupMenuItem(
-              value: ConstStrings.Summer_outfit,
-              child: Text(ConstStrings.Summer_outfit),
-            ),
-            PopupMenuItem(
-              value: ConstStrings.WinterClothes,
-              child: Text(ConstStrings.WinterClothes),
-            ),
-            PopupMenuItem(
-              value: ConstStrings.SummerShoes,
-              child: Text(ConstStrings.SummerShoes),
-            ),
-            PopupMenuItem(
-              value:ConstStrings.WinterShoes,
-              child: Text(ConstStrings.WinterShoes),
-            ),
-            PopupMenuItem(
-              value: ConstStrings.Stationery,
-              child: Text(ConstStrings.Stationery),
-            ),
-            PopupMenuItem(
-              value:ConstStrings.Other,
-              child: Text(ConstStrings.Other),
-            ),
           ],
-        )
-
-      ],
-    );
-
-  }
-  Widget ListOfFamilies(){
-    return  Expanded(
-      child: GridView.builder(
-        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
-            mainAxisSpacing: 16,
-            crossAxisSpacing: 16,
-            childAspectRatio: 1, // نسبة العرض إلى الارتفاع
-
-            // maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
-            // mainAxisSpacing: 10,
-            // crossAxisSpacing: 10,
-            // childAspectRatio: 1.2, // نسبة العرض إلى الارتفاع
-            mainAxisExtent: 250
         ),
-
-        itemCount: 12,
-        itemBuilder: (context, index) {
-          return Stack(
-            children: [
-              buildCustomCard(
-
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    labeledText("اسم المتطوع", "محمد أحمد"),
-                    labeledText("برناج التطوع ", "كفالة"),
-                    labeledText("الجنس", "ذكر"),
-                    // labeledText(ConstStrings.TotalBalance, "500 ل.س"),
-                  ],
-                ),
-                icon:Icons.person,
-
-              )
-
-                  .animate()
-                  .fade(delay: (100 * index).ms, duration: 300.ms)
-                  .scale(begin: Offset(0.95, 0.95)),
-              Positioned(
-                bottom: 25,
-                left: 20,
-                child: TextButton(
-                  onPressed: () {
-                    Navigat_To(context,VolunteerAdminProfailVolunteerScreen());
-                    // Navigat_To(context,ChildDetailsScreen());
-
-                  },
-                  child: Text(ConstStrings.Details,
-                    // style: TextStyle(color:ConstColors.orange),
-                  ),
-                ),
-              )
-            ],
-          );
-        },
       ),
     );
   }
-
 }
