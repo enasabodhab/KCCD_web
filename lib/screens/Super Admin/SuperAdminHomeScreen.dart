@@ -15,7 +15,9 @@ import 'SuperAdminAddAdmin3.dart';
 import 'SuperAdminAddAdmin4.dart';
 import 'SuperAdminAddAdmin5.dart';
 import 'SuperAdminGetAllAdmin.dart';
+import 'SuperAdminTasksViewScreen.dart';
 import 'SuperAdminViewAllprograms.dart';
+import 'SuperAdminVolunteersManagementScreen.dart';
 
 class Superadminhomescreen extends StatefulWidget {
   const Superadminhomescreen({Key? key}) : super(key: key);
@@ -33,11 +35,12 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
   final List<Widget> screens = [
     SuperadminviewallProgram(),
     AdminManagementScreen(),
-    AlertViewScreen(),
     KafalaCoursesTab(),                 // 3
     AdultsCoursesTab(),                 // 4
-    KidsCoursesTab(),                   // 5
-
+    KidsCoursesTab(),
+    SuperAdminVolunteersManagementScreen(),
+    TasksManagementScreen(),
+    AlertViewScreen(),
   ];
 
   @override
@@ -319,17 +322,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             });
                           },
                         ),
-                        buildMenuItem(
-                          title:" التنبيهات ",
-                          selectedIndex: selectedIndex,
-                          index: 2,
-                          icon: Icons.alarm,
-                          onToggle: () {
-                            setState(() {
-                              selectedIndex = 2;
-                            });
-                          },
-                        ),
+
                         buildSidebarExpandableMenu(
                           title: "الدورات",
                           icon: Icons.menu_book,
@@ -346,7 +339,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                               'icon': Icons.bookmark,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 3;
+                                  selectedIndex = 2;
                                 });
                               },
                             },
@@ -355,7 +348,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                               'icon': Icons.group,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 4;
+                                  selectedIndex =3;
                                 });
                               },
                             },
@@ -364,11 +357,44 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                               'icon': Icons.child_care,
                               'onTap': () {
                                 setState(() {
-                                  selectedIndex = 5;
+                                  selectedIndex =4;
                                 });
                               },
                             },
                           ],
+                        ),
+                        buildMenuItem(
+                          title:" المتطوعين ",
+                          selectedIndex: selectedIndex,
+                          index: 2,
+                          icon: Icons.people_outline_outlined,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex =5;
+                            });
+                          },
+                        ),
+                        buildMenuItem(
+                          title:"  المهام ",
+                          selectedIndex: selectedIndex,
+                          index: 2,
+                          icon: Icons.task,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex =6;
+                            });
+                          },
+                        ),
+                        buildMenuItem(
+                          title:" التنبيهات ",
+                          selectedIndex: selectedIndex,
+                          index: 2,
+                          icon: Icons.alarm,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex =7;
+                            });
+                          },
                         ),
 
 

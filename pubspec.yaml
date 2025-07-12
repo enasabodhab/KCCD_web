@@ -48,6 +48,7 @@ dependencies:
   multiselect_formfield: ^0.1.7
   url_launcher: ^6.3.1
   multi_select_flutter:
+  intl:
   provider:
 
 dev_dependencies:

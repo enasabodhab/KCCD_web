@@ -13,6 +13,7 @@ import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import '../Sponsorship Admin/SponsorshipAdminTasksVolunteerScreen.dart';
 import 'VolunteerAdminRequestsScreen.dart';
+import 'VolunteerAdminTasksVolunteerScreen.dart';
 import 'VolunteerAdminViewAllVolunteerScreen.dart';
 
 
@@ -34,7 +35,7 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
       create:(context) => GetAllVolunteerRequestsCubit(),
       child: VolunteerAdminRequestsScreen(),
     ), // ✅ هذه هي شاشة طلبات التطوع
-    SponsorshipAdminTasksVolunteerScreen(),
+    VolunteerAdminTasksVolunteerScreen(),
 
   ];
 
