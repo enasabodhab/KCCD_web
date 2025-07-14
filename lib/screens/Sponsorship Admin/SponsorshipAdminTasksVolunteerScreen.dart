@@ -280,16 +280,16 @@ class _SponsorshipAdminTasksVolunteerScreenState extends State<SponsorshipAdminT
         return [
           GestureDetector(
             onTap: () {
-              showVolunteerSelectionDialog(
-                context: context,
-                allVolunteers: ["ليلى", "محمد", "سارة", "خالد", "أحمد"],
-                onSelected: (selected) {
-                  setStateDialog(() {
-                    selectedVolunteers = selected;
-                    volunteersController.text = selected.join(", ");
-                  });
-                },
-              );
+              // showVolunteerSelectionDialog(
+              //   context: context,
+              //   allVolunteers: ["ليلى", "محمد", "سارة", "خالد", "أحمد"],
+              //   onSelected: (selected) {
+              //     setStateDialog(() {
+              //       selectedVolunteers = selected;
+              //       volunteersController.text = selected.join(", ");
+              //     });
+              //   },
+              // );
             },
             child: AbsorbPointer(
               child: buildTextFormField(
