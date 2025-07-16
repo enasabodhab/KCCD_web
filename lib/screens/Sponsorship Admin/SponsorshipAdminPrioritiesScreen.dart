@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:kccd_web/component/button_component.dart';
 import 'package:kccd_web/component/card_component.dart';
 import 'package:kccd_web/constant/strings.dart';
-
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import 'package:flutter_animate/flutter_animate.dart';

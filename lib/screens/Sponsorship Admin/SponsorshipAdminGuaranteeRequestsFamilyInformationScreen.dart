@@ -96,24 +96,40 @@ class SponsorshipAdminGuaranteeRequestsFamilyInformationScreen extends Stateless
                   //   ],
                   // ),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // ✅ العمود الأول: معلومات العائلة
+                      Expanded(
+                        child: buildInfoCard(
+                          title: ConstStrings.FamilyInformation,
+                          icon: Icons.family_restroom,
+                          children: [
+                            buildInfoRow(Icons.person, ConstStrings.MotherName, "رانيا الطير"),
+                            buildInfoRow(Icons.family_restroom, ConstStrings.MaritalStatus, "أرملة"),
+                            buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother, "جيدة"),
+                            buildInfoRow(Icons.numbers, ConstStrings.NationalIDforMother, "0987654321"),
+                            buildInfoRow(Icons.person, ConstStrings.FatherName, "محمد العبد الله"),
+                            buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather, "جيدة"),
+                            buildInfoRow(Icons.numbers, ConstStrings.NationalIDforFather, "1234567890"),
+                            buildInfoRow(Icons.child_care, ConstStrings.NumberOfChildren, "5"),
+                          ],
+                        ),
+                      ),
+
+                      const SizedBox(width: 16),
+
+                      // ✅ العمود الثاني: المعيل والوصي + معلومات التواصل
                       Expanded(
                         child: Column(
                           children: [
                             buildInfoCard(
-                              title: ConstStrings.FamilyInformation,
-                              icon: Icons.family_restroom,
+                              title: ConstStrings.ProviderAndGuardianInformation,
+                              icon: Icons.people_outline,
                               children: [
-                                buildInfoRow(Icons.person, ConstStrings.MotherName, "رانيا الطير"),
-                                buildInfoRow(Icons.family_restroom, ConstStrings.MaritalStatus, "ارملة"),
-                                buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother, "جيدة"),
-                                buildInfoRow(Icons.numbers,ConstStrings.NationalIDforMother, "0987654321"),
-                                buildInfoRow(Icons.person,ConstStrings.FatherName , " محمد العبد الله"),
-                                buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather, "جيدة"),
-                                buildInfoRow(Icons.numbers, ConstStrings.NationalIDforFather+" :", "1234567890"),
-                                buildInfoRow(  Icons.family_restroom,ConstStrings.NumberOfChildren+ " :", "5"),
-
-
+                                buildInfoRow(Icons.person, ConstStrings.Provider, "أحمد العبد الله"),
+                                buildInfoRow(Icons.people_alt_outlined, ConstStrings.ProviderKinship, "عم"),
+                                buildInfoRow(Icons.person, ConstStrings.Guardian, "أحمد العبد الله"),
+                                buildInfoRow(Icons.people_alt_outlined, ConstStrings.GuardianKinship, "عم"),
                               ],
                             ),
                             const SizedBox(height: 20),
@@ -122,57 +138,29 @@ class SponsorshipAdminGuaranteeRequestsFamilyInformationScreen extends Stateless
                               icon: Icons.phone,
                               children: [
                                 buildInfoRow(Icons.phone, ConstStrings.landlinePhoneNumber, "12345"),
-                                buildInfoRow(
-                                    Icons.call,ConstStrings.mobileNumberOfGuardian, "09876543"),
-
+                                buildInfoRow(Icons.call, ConstStrings.mobileNumberOfGuardian, "09876543"),
                               ],
                             ),
-
                           ],
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          children: [
-                            buildInfoCard(
-                              title: ConstStrings.ProviderAndGuardianInformation,
-                              icon: Icons.people_outline,
-                              children: [
-                                buildInfoRow(Icons.person,ConstStrings.Provider, "أحمد العبد الله"),
-                                buildInfoRow(
-                                    Icons.people_alt_outlined, ConstStrings.ProviderKinship, "عم"),
-                                buildInfoRow(Icons.person,ConstStrings.Guardian, "أحمد العبد الله"),
-                                buildInfoRow(
-                                    Icons.people_alt_outlined, ConstStrings.GuardianKinship, "عم"),
-                                SizedBox(height: 20),
-
-                              ],
-                            ),
-                            const SizedBox(height: 20),
-
-                            buildInfoCard(
-                              title: ConstStrings.HousingInformation,
-                              icon: Icons.house,
-                              children: [
-                                buildInfoRow(Icons.location_on,ConstStrings.PlaceOfResidence, "الكسوة - الشارع العام"),
-                                buildInfoRow(Icons.location_on,ConstStrings.sector, "2"),
-                                buildInfoRow(Icons.house_outlined,ConstStrings.HousingStatus, "جيدة"),
-                                buildInfoRow(Icons.house_outlined,ConstStrings.NatureHfHousing, "إيجار"),
-                                SizedBox(height: 20),
-
-
-
-                              ],
-                            ),
-
-
-                          ],
-
                         ),
                       ),
                     ],
                   ),
+
+                  const SizedBox(height: 20),
+
+// ✅ معلومات السكن - بعرض الشاشة بالكامل
+                  buildInfoCard(
+                    title: ConstStrings.HousingInformation,
+                    icon: Icons.house,
+                    children: [
+                      buildInfoRow(Icons.location_on, ConstStrings.PlaceOfResidence, "الكسوة - الشارع العام"),
+                      buildInfoRow(Icons.location_on, ConstStrings.sector, "2"),
+                      buildInfoRow(Icons.house_outlined, ConstStrings.HousingStatus, "جيدة"),
+                      buildInfoRow(Icons.house_outlined, ConstStrings.NatureHfHousing, "إيجار"),
+                    ],
+                  ),
+
 
 
 

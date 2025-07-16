@@ -43,19 +43,7 @@ class SetMaxProgramVolunteersCubit extends Cubit<SetMaxProgramVolunteersState>{
     })
         .catchError((error){
 
-      //
-      // print(error.toString());
-      // print(error.toString());
-      // print(error.toString());
-      // print(" Error: ${error.toString()}");
-      // print(error.toString());
-      // print("response: ${error.response!}");
-      // print("response: ${error.data}");
-      // print("response: ${error.data}");
-      //
-      // // addAdminModel2= AddAdminModel.fromJson(error.response!.data);
-      //
-      // emit(AddAdminErrorState(error.toString()));
+
       String errorMessage = 'حدث خطأ غير متوقع';
 
       if (error is DioError) {

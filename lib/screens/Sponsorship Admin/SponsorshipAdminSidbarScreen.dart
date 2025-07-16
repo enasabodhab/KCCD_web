@@ -21,6 +21,7 @@ import 'SponsorshipAdminOtherDistributionsScreen.dart';
 import 'SponsorshipAdminStationeryDistributionsRecordsScreen.dart';
 import 'SponsorshipAdminStationeryDistributionsScreen.dart';
 import 'SponsorshipAdminStationeryInKindDonationsScreen.dart';
+import 'SponsorshipAdminTasksInspectionRequestsScreen.dart';
 import 'SponsorshipAdminTasksVolunteerScreen.dart';
 import 'SponsorshipAdminViewVolunteerScreen.dart';
 
@@ -56,7 +57,9 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     SponsorshipAdminOtherDistributionsRecordsScreen(),
     SponsorshipAdminViewVolunteerScreen(),
     SponsorshipAdminTasksVolunteerScreen(),
+    SponsorshipAdminTasksInspectionRequestsScreen(),
     SponsorshipAdminNotificationsScreen(),
+
   ];
 
   @override
@@ -310,13 +313,25 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           // ConstStrings.guaranteeRequests, 2, Icons.people
                         ),
                         buildMenuItem(
-                          title: 'التنبيهات',
+                          title: ' مهام طلبات الكشف',
                           selectedIndex: selectedIndex,
                           index: 15,
-                          icon:Icons.alarm_on ,
+                          icon:Icons.task ,
                           onToggle: () {
                             setState(() {
                               selectedIndex = 15;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
+                        ),
+                        buildMenuItem(
+                          title: 'التنبيهات',
+                          selectedIndex: selectedIndex,
+                          index: 16,
+                          icon:Icons.alarm_on ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 16;
                             });
                           },
                           // ConstStrings.guaranteeRequests, 2, Icons.people

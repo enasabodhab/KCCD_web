@@ -1,297 +1,4 @@
-// // // // import 'package:flutter/material.dart';
-// // // // import 'package:kccd_web/constant/colors.dart';
-// // // // import 'package:kccd_web/component/card_component.dart';
-// // // //
-// // // // import '../../component/button_component.dart';
-// // // // import '../../constant/strings.dart'; // تأكد من تعديل المسار حسب مشروعك
-// // // //
-// // // // class VolunteerProfileScreen extends StatelessWidget {
-// // // //   final String name = "أحمد محمد";
-// // // //   final String email = "ahmed@gmail.com";
-// // // //   final String phone = "0987654321";
-// // // //   final String sector = " 1";
-// // // //   final String qualifications =
-// // // //       "بكالوريوس في علوم الحاسوب, ماجستير في الذكاء الاصطناعي";
-// // // //   final String skills = "برمجة Flutter, إدارة المشاريع, التصميم الجرافيكي";
-// // // //   final String address = "دمشق - المزة - شارع الجامعة";
-// // // //   final String experiences =
-// // // //       "مطور Flutter في شركة X (2020-2022)\nمدير مشاريع في شركة Y (2022-2023)";
-// // // //   final String volunteerField = "دورات الكبار";
-// // // //
-// // // //   const VolunteerProfileScreen({super.key});
-// // // //
-// // // //   @override
-// // // //   Widget build(BuildContext context) {
-// // // //     final List<Map<String, String>> taskData = [
-// // // //       {
-// // // //         "name": "تدريب على البرمجة",
-// // // //         "type": "عام ",
-// // // //         "date": "2024-06-15",
-// // // //       },
-// // // //       {
-// // // //         "name": "توزيع مساعدات",
-// // // //         "type": " عام",
-// // // //         "date": "2024-05-20",
-// // // //       },
-// // // //       {
-// // // //         "name": "كشف عائلة ",
-// // // //         "type": "كشف",
-// // // //         "date": "2024-04-10",
-// // // //       },
-// // // //     ];
-// // // //     return Directionality(
-// // // //       textDirection: TextDirection.rtl,
-// // // //
-// // // //       child: Scaffold(
-// // // //         appBar: AppBar(
-// // // //           // title: const Text("الملف الشخصي"),
-// // // //           // centerTitle: true,
-// // // //           // backgroundColor: ConstColors.darkBlue,
-// // // //           actions: [
-// // // //
-// // // //             Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
-// // // //               child: Center(
-// // // //                 child: Row(
-// // // //                   children: [
-// // // //                     Padding(
-// // // //                       padding: const EdgeInsets.all(8.0),
-// // // //                       child: customButton(
-// // // //
-// // // //
-// // // //                         icon: Icons.close,
-// // // //
-// // // //                         text: ConstStrings.Refusal,
-// // // //                         color: Colors.white,
-// // // //                         onPressed:(){},
-// // // //                         textColor:Colors.red ,
-// // // //                         iconColor:Colors.red ,
-// // // //                       ),
-// // // //                     ),
-// // // //                     Padding(
-// // // //                       padding: const EdgeInsets.all(8.0),
-// // // //                       child: customButton(
-// // // //                         icon: Icons.check,
-// // // //
-// // // //                         text: ConstStrings.Acceptance,
-// // // //                         color: Colors.white,
-// // // //                         onPressed:(){},
-// // // //                         iconColor: Colors.green,
-// // // //                         textColor: Colors.green,
-// // // //                       ),
-// // // //                     ),
-// // // //                   ],
-// // // //                 ),
-// // // //               ),
-// // // //             ),
-// // // //
-// // // //           ],
-// // // //
-// // // //         ),
-// // // //         body: SingleChildScrollView(
-// // // //           padding: const EdgeInsets.all(16),
-// // // //           child: Directionality(
-// // // //             textDirection: TextDirection.rtl,
-// // // //             child: Column(
-// // // //               children: [
-// // // //                 // البطاقات الرئيسية
-// // // //                 Row(
-// // // //                   children: [
-// // // //                     Expanded(
-// // // //                       child: buildInfoCard(
-// // // //                         title: "المعلومات الأساسية",
-// // // //                         icon: Icons.person,
-// // // //                         children: [
-// // // //                           buildInfoRow(Icons.person, "الاسم", name),
-// // // //                           buildInfoRow(Icons.email, "البريد الإلكتروني", email),
-// // // //                           buildInfoRow(Icons.phone, "رقم الهاتف", phone),
-// // // //                           buildInfoRow(Icons.work, "القطاع", sector),
-// // // //                           buildInfoRow(Icons.work, "القطاع", sector),
-// // // //                         ],
-// // // //                       ),
-// // // //                     ),
-// // // //                     const SizedBox(width: 16),
-// // // //                     Expanded(
-// // // //                       child: Column(
-// // // //                         children: [
-// // // //                           buildInfoCard(
-// // // //                             title: "المؤهلات الدراسية",
-// // // //                             icon: Icons.school,
-// // // //                             children: [
-// // // //                               buildInfoRow(Icons.library_books, "المؤهلات", qualifications),
-// // // //                             ],
-// // // //                           ),
-// // // //                           const SizedBox(height: 20),
-// // // //
-// // // //                           buildInfoCard(
-// // // //                             title: "معلومات إضافية",
-// // // //                             icon: Icons.info,
-// // // //                             children: [
-// // // //                               buildInfoRow(Icons.home, "عنوان السكن", address),
-// // // //                               buildInfoRow(
-// // // //                                   Icons.volunteer_activism, "المجال التطوعي", volunteerField),
-// // // //                             ],
-// // // //                           ),
-// // // //                         ],
-// // // //
-// // // //                       ),
-// // // //                     ),
-// // // //                   ],
-// // // //                 ),
-// // // //
-// // // //                 const SizedBox(height: 16),
-// // // //                 buildInfoCard(
-// // // //                   title: "المهارات والخبرات",
-// // // //                   icon: Icons.star,
-// // // //                   children: [
-// // // //                     buildInfoRow(Icons.build, "المهارات", skills),
-// // // //                     buildInfoRow(
-// // // //                         Icons.work_history, "الخبرات السابقة", experiences),
-// // // //                   ],
-// // // //                 ),
-// // // //
-// // // //                 const SizedBox(height: 16),
-// // // //
-// // // //                 const SizedBox(height: 32),
-// // // //                 Text(
-// // // //                   "المهام التطوعية المنجزة",
-// // // //                   style: TextStyle(
-// // // //                     fontSize: 18,
-// // // //                     fontWeight: FontWeight.bold,
-// // // //                     color: ConstColors.darkBlue,
-// // // //                   ),
-// // // //                 ),
-// // // //                 const SizedBox(height: 12),
-// // // //
-// // // //                 GridView.builder(
-// // // //                   shrinkWrap: true, // ضروري لأنه داخل ScrollView
-// // // //                   physics: NeverScrollableScrollPhysics(), // لمنع Scroll داخلي
-// // // //                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-// // // //                     crossAxisCount: MediaQuery.of(context).size.width > 800 ? 3 : 1,
-// // // //                     crossAxisSpacing: 12,
-// // // //                     mainAxisSpacing: 12,
-// // // //                     childAspectRatio: 2.5,
-// // // //                   ),
-// // // //                   itemCount: taskData.length,
-// // // //                   itemBuilder: (context, index) {
-// // // //                     final task = taskData[index];
-// // // //                     return Card(
-// // // //                       elevation: 3,
-// // // //                       shape: RoundedRectangleBorder(
-// // // //                         borderRadius: BorderRadius.circular(12),
-// // // //                       ),
-// // // //                       child: Padding(
-// // // //                         padding: const EdgeInsets.all(12),
-// // // //                         child: Column(
-// // // //                           crossAxisAlignment: CrossAxisAlignment.start,
-// // // //                           children: [
-// // // //                             Text(
-// // // //                               task["name"] ?? "",
-// // // //                               style: TextStyle(
-// // // //                                 fontSize: 16,
-// // // //                                 fontWeight: FontWeight.bold,
-// // // //                                 color: ConstColors.darkBlue,
-// // // //                               ),
-// // // //                             ),
-// // // //                             const SizedBox(height: 6),
-// // // //                             Row(
-// // // //                               children: [
-// // // //                                 Icon(Icons.category, size: 16, color: ConstColors.orange),
-// // // //                                 const SizedBox(width: 4),
-// // // //                                 Text(task["type"] ?? ""),
-// // // //                               ],
-// // // //                             ),
-// // // //                             const SizedBox(height: 4),
-// // // //                             Row(
-// // // //                               children: [
-// // // //                                 Icon(Icons.date_range, size: 16, color: ConstColors.orange),
-// // // //                                 const SizedBox(width: 4),
-// // // //                                 Text(task["date"] ?? ""),
-// // // //                               ],
-// // // //                             ),
-// // // //                           ],
-// // // //                         ),
-// // // //                       ),
-// // // //                     );
-// // // //                   },
-// // // //                 ),
-// // // //               ],
-// // // //             ),
-// // // //           ),
-// // // //         ),
-// // // //       ),
-// // // //     );
-// // // //   }
-// // // //
-// // // //   // صورة الملف الشخصي
-// // // //
-// // // //   // // بطاقة المعلومات
-// // // //   // Widget _buildInfoCard({
-// // // //   //   required String title,
-// // // //   //   required IconData icon,
-// // // //   //   required List<Widget> children,
-// // // //   // }) {
-// // // //   //   return Card(
-// // // //   //     child: Padding(
-// // // //   //       padding: const EdgeInsets.all(16),
-// // // //   //       child: Column(
-// // // //   //         crossAxisAlignment: CrossAxisAlignment.start,
-// // // //   //         children: [
-// // // //   //           Row(
-// // // //   //             children: [
-// // // //   //               Icon(icon, color: ConstColors.orange),
-// // // //   //               const SizedBox(width: 8),
-// // // //   //               Text(
-// // // //   //                 title,
-// // // //   //                 style: const TextStyle(
-// // // //   //                   fontSize: 18,
-// // // //   //                   fontWeight: FontWeight.bold,
-// // // //   //                   color: ConstColors.darkBlue,
-// // // //   //                 ),
-// // // //   //               ),
-// // // //   //             ],
-// // // //   //           ),
-// // // //   //           const Divider(height: 20),
-// // // //   //           ...children,
-// // // //   //         ],
-// // // //   //       ),
-// // // //   //     ),
-// // // //   //   );
-// // // //   // }
-// // // //   //
-// // // //   // // صف معلومات فردي
-// // // //   // Widget _buildInfoRow(IconData icon, String label, String value) {
-// // // //   //   return Padding(
-// // // //   //     padding: const EdgeInsets.only(bottom: 12),
-// // // //   //     child: Row(
-// // // //   //       crossAxisAlignment: CrossAxisAlignment.start,
-// // // //   //       children: [
-// // // //   //         Icon(icon, size: 20, color: ConstColors.darkBlue),
-// // // //   //         const SizedBox(width: 8),
-// // // //   //         Expanded(
-// // // //   //           child: Column(
-// // // //   //             crossAxisAlignment: CrossAxisAlignment.start,
-// // // //   //             children: [
-// // // //   //               Text(
-// // // //   //                 label,
-// // // //   //                 style: const TextStyle(
-// // // //   //                   fontWeight: FontWeight.bold,
-// // // //   //                   color: Colors.grey,
-// // // //   //                 ),
-// // // //   //               ),
-// // // //   //               const SizedBox(height: 4),
-// // // //   //               Text(
-// // // //   //                 value,
-// // // //   //                 style: const TextStyle(fontSize: 15),
-// // // //   //               ),
-// // // //   //             ],
-// // // //   //           ),
-// // // //   //         ),
-// // // //   //       ],
-// // // //   //     ),
-// // // //   //   );
-// // // //   // }
-// // // // }
-//
+
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -310,6 +17,7 @@ import '../../bloc/RemoveVolunteerFromProgram cubit/RemoveVolunteerFromProgram_s
 import '../../component/card_component.dart';
 import '../../component/components.dart';
 import '../../component/dialog_component.dart';
+import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
 import '../../component/button_component.dart';
 import '../../constant/strings.dart';
@@ -351,7 +59,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                     title: const Text("الملف الشخصي", style: TextStyle(fontSize: 20)),
 
                     actions: [
-                      if (model.status == 'نشط')
+                      if (model.status == 'نشط'||model.status=='متطوع سابق')
                         MultiBlocProvider(
                           providers: [
                             BlocProvider(create: (context) => AddVolunteerToProgramCubit()),
@@ -490,16 +198,16 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                             final _formKey = GlobalKey<FormState>();
                                             final TextEditingController reasonController = TextEditingController();
 
-                                            // final List<ProgramOption> activePrograms = model.programs
-                                            //     .where((program) => program.status == 'نشط')
-                                            //     .map((program) => ProgramOption(program.name, program.id))
-                                            //     .toList();
                                             final List<ProgramOption> activePrograms = model.programs
-                                                .where((program) =>
-                                            program.status == 'نشط' &&
-                                                program.name != 'برنامج المتطوعين') // ✅ استثناء برنامج المتطوعين
+                                                .where((program) => program.status == 'نشط')
                                                 .map((program) => ProgramOption(program.name, program.id))
                                                 .toList();
+                                            // final List<ProgramOption> activePrograms = model.programs
+                                            //     .where((program) =>
+                                            // program.status == 'نشط' &&
+                                            //     program.name != 'برنامج المتطوعين') // ✅ استثناء برنامج المتطوعين
+                                            //     .map((program) => ProgramOption(program.name, program.id))
+                                            //     .toList();
 
 
                                             ProgramOption? selectedProgram;
@@ -539,7 +247,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                                         ),
 
                                                         const SizedBox(height: 20),
-                                                        const Text("يرجى كتابة سبب إزالة المتطوع من البرنامج:", style: TextStyle(color: Colors.grey)),
+                                                         Text("يرجى كتابة سبب إزالة المتطوع من البرنامج:", style: TextStyle(color: Colors.grey[600])),
                                                         const SizedBox(height: 10),
 
                                                         TextFormField(
@@ -550,6 +258,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                                             labelText: "سبب الإزالة",
                                                             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                                                             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                                                            labelStyle: TextStyle(color: Colors.grey[600]),
                                                           ),
                                                           validator: (value) {
                                                             if (value == null || value.trim().isEmpty) {
@@ -643,7 +352,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                           }
                                         },
                                         itemBuilder: (context) => [
-                                          if (model.programs.where((e) => e.status == 'نشط').length <3 )
+                                          if (model.status == 'نشط'&&model.programs.where((e) => e.status == 'نشط').length <3 )
                                             const PopupMenuItem(
                                               value: 'add',
                                               child: Row(
@@ -651,18 +360,18 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                                   Text("إضافة لبرنامج آخر"),
                                                   SizedBox(width: 8),
 
-                                                  Icon(Icons.add, color: Colors.black),
+                                                  Icon(Icons.add, color: Colors.blue),
 
                                                 ],
                                               ),
                                             ),
-                                          if (model.programs.where((e) => e.status == 'نشط').length !=1)
+                                          if (model.status == 'نشط')
 
                                             const PopupMenuItem(
                                             value: 'removeFromProgram',
                                             child: Row(
                                               children: [
-                                                Text("إزالة من برنامج"),
+                                                Text("إزالة من برنامج "),
                                                 SizedBox(width: 8),
 
                                                 Icon(Icons.remove_circle_outline, color: Colors.red),
@@ -893,7 +602,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                               ],
 // ✅ عرض البرامج التي تم إزالة المتطوع منها مع سبب الإزالة (عند كونه "نشط")
                             if (model.programs.isNotEmpty &&
-                                model.status == 'نشط' &&
+                      // (model.status == 'نشط'||model.status=='متطوع سابق')  &&
                                 model.programs.any((program) => program.status != 'نشط' && program.removalReason != null))
                               ...[
                                 const SizedBox(height: 20),
@@ -906,20 +615,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       buildInfoRow(Icons.cancel, program.name, 'سبب الإزالة:'+program.removalReason!),
-                                      // const SizedBox(height: 4),
-                                      // Padding(
-                                      //   padding: const EdgeInsets.only(right: 30.0),
-                                      //   child: Row(
-                                      //     children: [
-                                      //       const Icon(Icons.info_outline, size: 18, color: Colors.grey),
-                                      //       const SizedBox(width: 6),
-                                      //       Expanded(
-                                      //         child: labeledText('سبب الإزالة من ${ program.name}',program.removalReason!),
-                                      //
-                                      //       ),
-                                      //     ],
-                                      //   ),
-                                      // ),
+
                                       const SizedBox(height: 15),
                                     ],
                                   ))
@@ -928,7 +624,9 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                               ],
 
 
-                            if (model.programs.isNotEmpty&&model.status != 'نشط')
+                            if (model.programs.isNotEmpty&&
+                                // model.status != 'نشط'&&
+                      model.programs.any((program) => program.status != 'نشط' && program.removalReason == null))
                               ...[
                                 const SizedBox(height: 20),
 
@@ -957,6 +655,71 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                 ),
                               ],
 
+                            const SizedBox(height: 30),
+                            const Align(
+                              alignment: Alignment.centerRight,
+                              child: Text('المهام التطوعية المنسوبة للمتطوع', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
+                                  color: ConstColors.darkBlue)),
+                            ),
+                            const SizedBox(height: 12),
+                            buildDynamicChildrenTable(
+                              headers: [
+
+                                headerCellForChildrenTable(ConstStrings.TaskNumber, Icons.numbers),
+                                headerCellForChildrenTable(ConstStrings.TaskName, Icons.task_outlined),
+
+                                headerCellForChildrenTable(ConstStrings.TaskDescription, Icons.task_outlined),
+                                headerCellForChildrenTable('تاريخ المهمة', Icons.date_range_outlined),
+
+                                headerCellForChildrenTable(ConstStrings.TaskStatus, Icons.help_outline),
+                                // headerCellForChildrenTable(ConstStrings.AdmissionStatus, Icons.help_outline),
+                              ],
+                              data: [
+
+
+
+                                {
+                                  'number': '1',
+                                  'task': 'كشف',
+                                  'age': 'اجراء شف لطلبات الكفالة',
+                                  'grade': '01/01/2025',
+
+                                  'status': 'غير منفذة',
+
+                                },
+                                {
+                                  'number': '1',
+                                  'task': 'كشف',
+                                  'age': 'اجراء شف لطلبات الكفالة',
+                                  'grade': '01/01/2025',
+
+                                  'status': 'غير منفذة',
+
+                                },    {
+                                  'number': '1',
+                                  'task': 'كشف',
+                                  'age': 'اجراء شف لطلبات الكفالة',
+                                  'grade': '01/01/2025',
+
+                                  'status': 'غير منفذة',
+
+                                },
+
+
+                              ],
+                              rowBuilder: (child) => [
+                                cellForChildrenTable(child['number']!),
+                                cellForChildrenTable(child['task']!),
+
+                                cellForChildrenTable(child['age']!),
+                                cellForChildrenTable(child['grade']!),
+                                cellForChildrenTable(child['status']!,color: child['status']=='منفذة' ?Colors.green :Colors.red),
+
+
+                              ],
+                            ),
+
+                            const SizedBox(height: 80),
 
 
 

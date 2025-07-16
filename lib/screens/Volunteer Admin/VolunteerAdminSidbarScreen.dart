@@ -10,6 +10,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import '../../bloc/GetAllJoiningRequests cubit/GetAllJoiningRequests_cubit.dart';
 import '../../bloc/GetAllVolunteerRequests cubit/GetAllVolunteerRequests_cubit.dart';
 import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
+import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_cubit.dart';
 import '../../component/components.dart';
 
 
@@ -44,13 +45,22 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
       create:(context) => GetAllVolunteerRequestsCubit(),
       child: VolunteerAdminRequestsScreen(),
     ), // ✅ هذه هي شاشة طلبات التطوع
+
     BlocProvider(
       create:(context) => GetAllJoiningRequestsCubit(),
       child: VolunteerAdminAllJoiningRequestsScreen(),
     ),
+
     VolunteerAdminTasksVolunteerScreen(),
 
     SponsorshipAdminTasksVolunteerScreen(),
+    BlocProvider(
+      create:(context) => GetMyCreatedTasksCubit(),
+      child:     VolunteerAdminTasksVolunteerScreen(),
+
+    ),
+
+    // SponsorshipAdminTasksVolunteerScreen(),
 
   ];
 
@@ -106,7 +116,7 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
                           title: "طلبات التطوع",
                           selectedIndex: selectedIndex,
                           index: 1,
-                          icon: Icons.assignment_turned_in_outlined,
+                          icon: Icons.list_alt,
                           onToggle: () {
                             setState(() {
                               selectedIndex = 1;
@@ -117,7 +127,7 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
                           title: "طلبات الانتساب",
                           selectedIndex: selectedIndex,
                           index: 2,
-                          icon: Icons.assignment_turned_in_outlined,
+                          icon: Icons.list_alt,
                           onToggle: () {
                             setState(() {
                               selectedIndex = 2;
@@ -134,7 +144,6 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
                               selectedIndex = 3;
                             });
                           },
-                          // ConstStrings.guaranteeRequests, 2, Icons.people
                         ),
                       ],
                     ),
