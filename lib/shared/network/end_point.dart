@@ -30,13 +30,11 @@ const RemoveVolunteerFromProgram='RemoveVolunteerFromProgram';
 const DeleteVolunteerPermanently='DeleteVolunteerPermanently';
 const CreateTask='CreateTask';
 const GetMyCreatedTasks='GetMyCreatedTasks';
-<<<<<<< HEAD
+
 // const CreateTask='CreateTask';
 // const CreateTask='CreateTask';
-=======
 const AssignTaskToVolunteers='AssignTaskToVolunteers';
 const DeleteTask='DeleteTask';
->>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
 
 
 

@@ -144,19 +144,18 @@ class MyApp extends StatelessWidget {
           ],
         ),
 
-<<<<<<< HEAD
+
        // home: LoginScreen(),
       //  home: SponsorshipAdminSidebarScreen(),
        // home: LoginScreen(),
         //home: SponsorshipAdminSidebarScreen(),
          //home: VolunteerAdminSidbarScreen(),
-=======
+
         home: LoginScreen(),
       //  home: SponsorshipAdminSidebarScreen(),
        // home: LoginScreen(),
         // home: SponsorshipAdminSidebarScreen(),
         // home: LibraryAdminhomescreen(),
->>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
         //    home: Superadminhomescreen(),
 
 
