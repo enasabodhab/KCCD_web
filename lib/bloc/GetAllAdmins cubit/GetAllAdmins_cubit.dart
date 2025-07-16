@@ -7,7 +7,7 @@ import '../../shared/network/end_point.dart';
 import '../../shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'GetAllAdmins_state.dart';
 
-class AllAdminsCubit extends Cubit<AllAdminsStates>{
+class AllAdminsCubit extends Cubit<AllAdminsState>{
   AllAdminsCubit() : super(AllAdminsInitialState());
   late  GetAllAdminsModel AllAdminsModel  ;
   static AllAdminsCubit get(context) => BlocProvider.of(context);

@@ -10,8 +10,8 @@ const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
 const GETALLADMIN='GetAllAdmins';
 const GETPROGRAMBYID='GetProgrambyID';
- const SetKCCDProgramWorkTimes='SetKCCDProgramWorkTimes';
- const SetMaxProgramVolunteers='SetMaxProgramVolunteers';
+const SetKCCDProgramWorkTimes='SetKCCDProgramWorkTimes';
+const SetMaxProgramVolunteers='SetMaxProgramVolunteers';
 const UpdateMaxProgramVolunteers='UpdateMaxProgramVolunteers';
 const GetVolunteerRequestByID='GetVolunteerRequestByID';
 const RejectVolunteerRequest='RejectVolunteerRequest';
@@ -32,6 +32,10 @@ const CreateTask='CreateTask';
 const GetMyCreatedTasks='GetMyCreatedTasks';
 const AssignTaskToVolunteers='AssignTaskToVolunteers';
 const DeleteTask='DeleteTask';
+const GetTaskByID='GetTaskByID';
+const GetVolunteerTasksForAdmin='GetVolunteerTasksForAdmin';
+
+
 
 
 

@@ -105,7 +105,7 @@ class _VolunteerAdminTasksVolunteerScreenState
                     indicatorColor: ConstColors.darkBlue,
                     dividerColor: Colors.white,
                     tabs: const [
-                      Tab(text: 'المهام المُنشأة '),
+                      Tab(text: 'المهام قيد الانتظار'),
                       Tab(text: 'المهام غير الجاهزة'),
                       Tab(text: 'المهام قيد التنفيذ'),
                       Tab(text: 'المهام المنفذة'),
@@ -292,7 +292,7 @@ class _VolunteerAdminTasksVolunteerScreenState
   Widget buildPendingTasksTab(BuildContext context,String status) {
     final screenHeight = MediaQuery.of(context).size.height;
 
-    return BlocBuilder<GetMyCreatedTasksCubit, GetMyCreatedTasksStates>(
+    return BlocBuilder<GetMyCreatedTasksCubit, GetMyCreatedTasksState>(
       builder: (context, state) {
         return Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 1),
@@ -374,6 +374,8 @@ class _VolunteerAdminTasksVolunteerScreenState
                                   child: (task.totalAssigned !=0)
                                       ? TextButton(
                                     onPressed: () {
+                                      saveThing.task_Id=task.id;
+
                                       Navigat_To(context,
                                           VolunteerAdminTaskDetailsScreen());
                                     },

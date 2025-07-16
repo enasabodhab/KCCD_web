@@ -16,6 +16,7 @@ import '../../bloc/SetMaxProgramVolunteers cubit/SetMaxProgramVolunteers_state.d
 import '../../bloc/UpdateMaxProgramVolunteers cubit/UpdateMaxProgramVolunteers_cubit.dart';
 import '../../bloc/UpdateMaxProgramVolunteers cubit/UpdateMaxProgramVolunteers_state.dart';
 import '../../component/button_component.dart';
+import '../../component/card_component.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../models/SetMaxProgramVolunteers_model.dart';
@@ -588,7 +589,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         builder: (context) {
           final getCubit = GetProgrambyIDCubit.get(context); // ✅ خزنا الكيوبت هون
 
-          return BlocConsumer<GetProgrambyIDCubit,GetProgrambyIDStates>(
+          return BlocConsumer<GetProgrambyIDCubit,GetProgrambyIDState>(
 
             listener: (context, state) {
 
@@ -662,20 +663,20 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
                               child: Column(
                                 children: [
-                                  _buildInfoItem(
+                                  buildInfoItem(
                                     icon: Icons.flag,
                                     label: "اسم البرنامج",
                                     // value: widget.program.title,
                                     value: model.data.ProgramName
                                   ),
                                   const SizedBox(height: 20),
-                                  _buildInfoItem(
+                                  buildInfoItem(
                                     icon: Icons.admin_panel_settings,
                                     label: "اسم الأدمن",
                                     value: model.data.Admin,
                                   ),
                                   const SizedBox(height: 20),
-                                  _buildInfoItem(
+                                  buildInfoItem(
                                     icon: Icons.groups,
                                     label: "عدد المتطوعين في البرنامج",
                                     // value: numParticipants.toString(),
@@ -704,41 +705,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     );
   }
 
-  Widget _buildInfoItem({
-    required IconData icon,
-    required String label,
-    required String value,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, color: ConstColors.darkBlue, size: 22),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  color: Colors.grey.shade700,
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
+
 
   Widget _buildVolunteersSection(GetProgrambyIDModel model,GetProgrambyIDCubit getCubit) {
     return Row(

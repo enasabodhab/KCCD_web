@@ -7,7 +7,7 @@ import '../../shared/network/end_point.dart';
 import '../../shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'GetMyCreatedTasks_state.dart';
 
-class GetMyCreatedTasksCubit extends Cubit<GetMyCreatedTasksStates>{
+class GetMyCreatedTasksCubit extends Cubit<GetMyCreatedTasksState>{
   GetMyCreatedTasksCubit() : super(GetMyCreatedTasksInitialState());
   late  GetMyCreatedTasksModel getMyCreatedTasksModel  ;
   static GetMyCreatedTasksCubit get(context) => BlocProvider.of(context);

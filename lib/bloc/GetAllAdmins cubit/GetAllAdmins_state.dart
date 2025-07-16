@@ -1,11 +1,11 @@
-abstract class AllAdminsStates{}
-class AllAdminsInitialState extends AllAdminsStates {}
+abstract class AllAdminsState{}
+class AllAdminsInitialState extends AllAdminsState {}
 
-class AllAdminsLoadingState extends AllAdminsStates {}
+class AllAdminsLoadingState extends AllAdminsState {}
 
-class AllAdminsSuccessState extends AllAdminsStates {}
+class AllAdminsSuccessState extends AllAdminsState {}
 
-class AllAdminsErrorState extends AllAdminsStates {
+class AllAdminsErrorState extends AllAdminsState {
   final String error;
 
   AllAdminsErrorState(this.error);

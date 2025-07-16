@@ -7,7 +7,7 @@ import '../../shared/network/end_point.dart';
 import '../../shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'GetProgrambyID_state.dart';
 
-class GetProgrambyIDCubit extends Cubit<GetProgrambyIDStates>{
+class GetProgrambyIDCubit extends Cubit<GetProgrambyIDState>{
   GetProgrambyIDCubit() : super(GetProgrambyIDInitialState());
   late  GetProgrambyIDModel programbyIDModel  ;
   static GetProgrambyIDCubit get(context) => BlocProvider.of(context);

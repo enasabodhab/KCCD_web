@@ -16,39 +16,7 @@ class SponsorshipAdminGuaranteeRequestsScreen extends StatefulWidget {
 
 class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdminGuaranteeRequestsScreen> {
   final TextEditingController searchController = TextEditingController();
-  // TextEditingController nameController = TextEditingController();
-  // TextEditingController nationalIDforMotherController = TextEditingController();
-  // TextEditingController FatherNameController = TextEditingController();
-  // TextEditingController nationalIDforFatherController = TextEditingController();
-  // TextEditingController NameOfProviderController = TextEditingController();
-  // TextEditingController NameOfGuardianController = TextEditingController();
-  // TextEditingController homePlaceController = TextEditingController();
-  // TextEditingController mobileNumberController = TextEditingController();
-  // TextEditingController landlinePhoneNumberController = TextEditingController();
-  //
-  //
-  // String selectedAnswerForMotherProvider = "";
-  // String? selectedHealthStatuOfMother ;
-  // String selectedAnswerForMotherGuardian = "";
-  // String? selectedMaritalStatus ;
-  //
-  // String selectedAnswerForFatherProvider = "";
-  // String? selectedHealthStatuOfFather ;
-  // String selectedAnswerForFatherGuardian = "";
-  //
-  // String? selectedRelationshipOfProvider ;
-  //
-  // String? selectedRelationshipOfGuardian ;
-  //
-  // String? selectedNumberOfChildren ;
-  // String? selectedNatureHfHousing ;
-  // String? selectedHousingStatus ;
-  //
-  // bool showGuardianDialog = true;
-  // bool showProviderDialog = true;
-  //
-  // bool hideGuardianStep = false;
-  // bool hideProviderStep = false;
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;

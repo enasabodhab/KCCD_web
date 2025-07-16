@@ -1,11 +1,11 @@
-abstract class GetVolunteerByIDStates{}
-class GetVolunteerByIDInitialState extends GetVolunteerByIDStates {}
+abstract class GetVolunteerByIDState{}
+class GetVolunteerByIDInitialState extends GetVolunteerByIDState {}
 
-class GetVolunteerByIDLoadingState extends GetVolunteerByIDStates {}
+class GetVolunteerByIDLoadingState extends GetVolunteerByIDState {}
 
-class GetVolunteerByIDSuccessState extends GetVolunteerByIDStates {}
+class GetVolunteerByIDSuccessState extends GetVolunteerByIDState {}
 
-class GetVolunteerByIDErrorState extends GetVolunteerByIDStates {
+class GetVolunteerByIDErrorState extends GetVolunteerByIDState {
   final String error;
 
   GetVolunteerByIDErrorState(this.error);
