@@ -2,8 +2,20 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+<<<<<<< HEAD
 import '../../bloc/CreateTask cubit/CreateTask_cubit.dart';
 import '../../bloc/CreateTask cubit/CreateTask_state.dart';
+=======
+import 'package:kccd_web/Save_thing.dart';
+import 'package:kccd_web/bloc/AssignTaskToVolunteers%20cubit/AssignTaskToVolunteers_cubit.dart';
+import '../../bloc/AssignTaskToVolunteers cubit/AssignTaskToVolunteers_state.dart';
+import '../../bloc/CreateTask cubit/CreateTask_cubit.dart';
+import '../../bloc/CreateTask cubit/CreateTask_state.dart';
+import '../../bloc/DeleteTask cubit/DeleteTask_cubit.dart';
+import '../../bloc/DeleteTask cubit/DeleteTask_state.dart';
+import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
+import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_state.dart';
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
 import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_cubit.dart';
 import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_state.dart';
 import '../../component/button_component.dart';
@@ -73,6 +85,7 @@ class _VolunteerAdminTasksVolunteerScreenState
     super.dispose();
   }
 
+<<<<<<< HEAD
   // @override
   // void initState() {
   //   super.initState();
@@ -115,6 +128,8 @@ class _VolunteerAdminTasksVolunteerScreenState
   //     },
   //   ]);
   // }
+=======
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +155,11 @@ class _VolunteerAdminTasksVolunteerScreenState
                     indicatorColor: ConstColors.darkBlue,
                     dividerColor: Colors.white,
                     tabs: const [
+<<<<<<< HEAD
                       Tab(text: 'المهام المُنشأة للقيام بها'),
+=======
+                      Tab(text: 'المهام المُنشأة '),
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
                       Tab(text: 'المهام غير الجاهزة'),
                       Tab(text: 'المهام قيد التنفيذ'),
                       Tab(text: 'المهام المنفذة'),
@@ -151,10 +170,17 @@ class _VolunteerAdminTasksVolunteerScreenState
                   child: TabBarView(
                     controller: _tabController,
                     children: [
+<<<<<<< HEAD
                       buildPendingTasksTab(context),
                       buildPendingTasksTab(context),
                       buildPendingTasksTab(context),
                       buildPendingTasksTab(context),
+=======
+                      buildPendingTasksTab(context, 'to_do'),
+                      buildPendingTasksTab(context,'not_ready'),
+                      buildPendingTasksTab(context,'in_progress'),
+                      buildPendingTasksTab(context, 'done'),
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
 
 
                     ],
@@ -168,7 +194,11 @@ class _VolunteerAdminTasksVolunteerScreenState
                 listener:(context, state)  {
                   if(state is CreateTaskSuccessState){
                     Navigator.of(context).pop(); // إغلاق النافذة
+<<<<<<< HEAD
                     GetMyCreatedTasksCubit.get(context).getMyCreatedTasks();
+=======
+                    GetMyCreatedTasksCubit.get(context).getMyCreatedTasks(  status : 'to_do');
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
 
                     final model = CreateTaskCubit.get(context).createTaskModel;
                     if (model != null) {
@@ -324,7 +354,7 @@ class _VolunteerAdminTasksVolunteerScreenState
     );
   }
 
-  Widget buildPendingTasksTab(BuildContext context) {
+  Widget buildPendingTasksTab(BuildContext context,String status) {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return BlocBuilder<GetMyCreatedTasksCubit, GetMyCreatedTasksStates>(
@@ -372,9 +402,17 @@ class _VolunteerAdminTasksVolunteerScreenState
                       if (list.isEmpty) {
                         return Column(
                           mainAxisAlignment: MainAxisAlignment.center,
+<<<<<<< HEAD
 
                           children: [
                             const Center(child: Text(" لا توجد مهام ")),
+=======
+                          crossAxisAlignment: CrossAxisAlignment.center,
+
+                          children: [
+                            SizedBox(height: 200,),
+                             Center(child: Text(" لا توجد مهام ")),
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
                           ],
                         );
                       }
@@ -418,6 +456,7 @@ class _VolunteerAdminTasksVolunteerScreenState
                                           fontWeight: FontWeight.normal),
                                     ),
                                   )
+<<<<<<< HEAD
                                       : TextButton(
                                     onPressed: () {
                                       _showAssignDialog(context, index);
@@ -442,6 +481,164 @@ class _VolunteerAdminTasksVolunteerScreenState
                                     ),
                                   ),
                                   isIcon: true,
+=======
+                                      :    BlocProvider(
+                                    create: (context) => AssignTaskToVolunteersCubit(),
+                                    child: BlocConsumer<AssignTaskToVolunteersCubit, AssignTaskToVolunteersState>(
+                                      listener: (context, state) {
+                                        if (state is AssignTaskToVolunteersSuccessState) {
+                                          Navigator.of(context).pop();
+                                          GetMyCreatedTasksCubit.get(context).getMyCreatedTasks(status: 'to_do');
+
+                                          final model = AssignTaskToVolunteersCubit.get(context).assignTaskToVolunteersModel;
+                                          if (model != null) {
+                                            showTopLeftSnackbar(context, model.message);
+                                          }
+                                        } else if (state is AssignTaskToVolunteersErrorState) {
+                                          showTopLeftSnackbar(context, state.error, isError: true);
+                                        }
+                                      },
+                                      builder: (context, state) {
+                                        return BlocProvider(
+                                          create: (_) => GetAllVolunteersCubit()..getAllVolunteers(status: "نشط",program_id: 1),
+                                          child: BlocBuilder<GetAllVolunteersCubit, GetAllVolunteersStates>(
+                                            builder: (context, volunteerState) {
+                                              return TextButton(
+                                                onPressed: () {
+                                                  saveThing.task_Id=task.id;
+                                                  final volunteersController = TextEditingController();
+                                                  List<int> selectedVolunteerIds = [];
+                                                  bool isAssignToAll = false;
+
+
+                                                  showCustomDialog(
+                                                    context: context,
+                                                    title: "إسناد المهمة",
+                                                    contentBuilder: (setStateDialog) {
+                                                      return [
+                                                        GestureDetector(
+                                                          onTap: () async {
+                                                            final allVolunteers = GetAllVolunteersCubit.get(context)
+                                                                .getAllVolunteersModel
+                                                                .volunteers;
+
+                                                            await showVolunteerSelectionDialog(
+                                                              context: context,
+                                                              allVolunteers: allVolunteers,
+                                                              onSelected: ({
+                                                                required bool assignToAll,
+                                                                required List<int> selectedIds,
+                                                                required List<String> selectedNames,
+                                                              }) {
+                                                                setStateDialog(() {
+                                                                  selectedVolunteerIds = selectedIds;
+                                                                  isAssignToAll = assignToAll;
+                                                                  volunteersController.text = assignToAll
+                                                                      ? "تم اختيار كل المتطوعين"
+                                                                      : selectedNames.join(", ");
+                                                                });
+                                                              },
+                                                            );
+                                                          },
+
+                                                          child: AbsorbPointer(
+                                                            child: buildTextFormField(
+                                                              prefixIcon: Icons.people,
+                                                              controller: volunteersController,
+                                                              label: "اختر المتطوعين",
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        const SizedBox(height: 30),
+                                                      ];
+                                                    },
+                                                    primaryButtonText: "إسناد",
+                                                    primaryButtonIcon: Icons.check,
+
+                                                    primaryButtonAction: () {
+                                                      if (isAssignToAll) {
+                                                        AssignTaskToVolunteersCubit.get(context).assignTaskToVolunteers(
+                                                          assign_to_all: true
+                                                        );
+                                                      } else if (selectedVolunteerIds.isNotEmpty) {
+                                                        AssignTaskToVolunteersCubit.get(context).assignTaskToVolunteers(
+                                                          assign_to_all: false,
+                                                          volunteer_ids: selectedVolunteerIds,
+                                                        );
+                                                      }
+                                                    },
+
+                                                    secondaryButtonText: "إلغاء",
+                                                    secondaryButtonIcon: Icons.cancel,
+                                                    secondaryButtonAction: () {
+                                                      Navigator.of(context).pop();
+                                                    },
+                                                  );
+                                                },
+                                                child: const Text("إسناد المهمة",
+                                                    style: TextStyle(fontSize: 14, color: Colors.blue)),
+                                              );
+                                            },
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+
+
+
+                                ),
+                                BlocProvider(
+                                  create: (context) => DeleteTaskCubit(),
+
+                                  child: BlocConsumer<DeleteTaskCubit, DeleteTaskState>(
+                            listener: (context, state) {
+                            if (state is DeleteTaskSuccessState) {
+                            Navigator.of(context).pop(); // إغلاق النافذة
+                            GetMyCreatedTasksCubit.get(context).getMyCreatedTasks(status: status);
+                            showTopLeftSnackbar(context, DeleteTaskCubit.get(context).deleteTaskModel!.message);
+                            } else if (state is DeleteTaskErrorState) {
+                            Navigator.of(context).pop(); // إغلاق النافذة
+                            showTopLeftSnackbar(context, state.error, isError: true);
+                            }
+                            },
+                            builder:(context, state){
+                               return CustomTableCell(
+                                 child: Tooltip(
+                                   message: ConstStrings.DeleteTask,
+                                   child: IconButton(
+                                     icon: const Icon(Icons.delete, color: Colors.red),
+                                     onPressed: () {
+                                       saveThing.task_Id=task.id;
+
+                                       showCustomDialog(
+                                         customHeight: 250,
+                                         customWidth: 250,
+                                         context: context,
+                                         title: "تأكيد حذف المهمة",
+                                         contentBuilder: (_) => [
+                                           const Text("هل أنت متأكد من حذف هذه المهمة؟",
+                                               style: TextStyle(fontSize: 16)),
+                                         ],
+                                         primaryButtonText: "تأكيد",
+                                         primaryButtonIcon: Icons.check,
+                                         primaryButtonAction: () {
+                                           DeleteTaskCubit.get(context).deleteTask();
+                                         },
+                                         secondaryButtonText: "تجاهل",
+                                         secondaryButtonIcon: Icons.cancel,
+                                         secondaryButtonAction: () {
+                                           Navigator.of(context).pop(); // فقط أغلق النافذة
+                                         },
+                                       );
+                                     },
+                                   ),
+                                 ),
+                                 isIcon: true,
+                               );
+                            },
+                                  ),
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
                                 ),
                               ],
                             );
@@ -459,6 +656,7 @@ class _VolunteerAdminTasksVolunteerScreenState
                     },
                   ),
                 ],
+<<<<<<< HEAD
               ),
             ),
           ),
@@ -516,7 +714,66 @@ class _VolunteerAdminTasksVolunteerScreenState
       secondaryButtonIcon: Icons.cancel,
       secondaryButtonAction: () {
         Navigator.of(context).pop();
+=======
+              ),
+            ),
+          ),
+        );
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
       },
     );
   }
+
+  // void _showAssignDialog(BuildContext context, int taskIndex) {
+  //   final volunteersController = TextEditingController();
+  //   List<String> selectedVolunteers = [];
+  //
+  //   showCustomDialog(
+  //     context: context,
+  //     title: "إسناد المهمة",
+  //     contentBuilder: (setStateDialog) {
+  //       return [
+  //         GestureDetector(
+  //           onTap: () {
+  //             showVolunteerSelectionDialog(
+  //               context: context,
+  //               allVolunteers: ["ليلى", "محمد", "سارة", "خالد", "أحمد"],
+  //               onSelected: (selected) {
+  //                 setStateDialog(() {
+  //                   selectedVolunteers = selected;
+  //                   volunteersController.text = selected.join(", ");
+  //                 });
+  //               },
+  //             );
+  //           },
+  //           child: AbsorbPointer(
+  //             child: buildTextFormField(
+  //               prefixIcon: Icons.people,
+  //               controller: volunteersController,
+  //               label: "اختر المتطوعين",
+  //             ),
+  //           ),
+  //         ),
+  //         const SizedBox(height: 30),
+  //       ];
+  //     },
+  //     primaryButtonText: "إسناد",
+  //     primaryButtonIcon: Icons.check,
+  //     primaryButtonAction: () {
+  //       if (volunteersController.text.isNotEmpty) {
+  //         // setState(() {
+  //         //   stores[taskIndex]['isAssigned'] = "true";
+  //         //   stores[taskIndex]['assignedVolunteers'] =
+  //         //       volunteersController.text;
+  //         // });
+  //         Navigator.of(context).pop();
+  //       }
+  //     },
+  //     secondaryButtonText: "إلغاء",
+  //     secondaryButtonIcon: Icons.cancel,
+  //     secondaryButtonAction: () {
+  //       Navigator.of(context).pop();
+  //     },
+  //   );
+  // }
 }

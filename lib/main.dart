@@ -20,6 +20,7 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'bloc/GetAllVolunteerRequests cubit/GetAllVolunteerRequests_cubit.dart';
+import 'bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
 import 'bloc/GetProgrambyID cubit/GetProgrambyID_cubit.dart';
 import 'bloc/login cubit/login_cubit.dart';
 
@@ -40,7 +41,7 @@ class MyApp extends StatelessWidget {
       providers: [
 
         BlocProvider(create: (context) =>LoginCubit()),
-         // BlocProvider(create: (context) =>GetAllVolunteerRequestsCubit()),
+          BlocProvider(create: (context) =>GetAllVolunteersCubit()),
 
 
 
@@ -143,11 +144,19 @@ class MyApp extends StatelessWidget {
           ],
         ),
 
+<<<<<<< HEAD
        // home: LoginScreen(),
       //  home: SponsorshipAdminSidebarScreen(),
        // home: LoginScreen(),
         //home: SponsorshipAdminSidebarScreen(),
          //home: VolunteerAdminSidbarScreen(),
+=======
+        home: LoginScreen(),
+      //  home: SponsorshipAdminSidebarScreen(),
+       // home: LoginScreen(),
+        // home: SponsorshipAdminSidebarScreen(),
+        // home: LibraryAdminhomescreen(),
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
         //    home: Superadminhomescreen(),
 
 

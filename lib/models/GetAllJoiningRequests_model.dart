@@ -32,7 +32,7 @@ class VolunteerRequestModel {
   late String createdAt;
   late String updatedAt;
 
-  late VolunteerModel volunteer;
+  late VolunteerjoiningModel volunteer;
   late List<ProgramJoiningRequestModel> programs;
 
   VolunteerRequestModel.fromJson(Map<String, dynamic> json) {
@@ -42,7 +42,7 @@ class VolunteerRequestModel {
     createdAt = json['created_at'] ?? '';
     updatedAt = json['updated_at'] ?? '';
 
-    volunteer = VolunteerModel.fromJson(json['volunteer']);
+    volunteer = VolunteerjoiningModel.fromJson(json['volunteer']);
     programs = [];
 
     if (json['k_c_c_d_programs_joining_requests'] != null) {
@@ -52,7 +52,7 @@ class VolunteerRequestModel {
     }
   }
 }
-class VolunteerModel {
+class VolunteerjoiningModel {
   late int id;
   late int userId;
   late int sectorId;
@@ -83,7 +83,7 @@ class VolunteerModel {
   late String updatedAt;
   late String age;
 
-  VolunteerModel.fromJson(Map<String, dynamic> json) {
+  VolunteerjoiningModel.fromJson(Map<String, dynamic> json) {
     id = json['id'] ?? 0;
     userId = json['UserID'] ?? 0;
     sectorId = json['SectorID'] ?? 0;

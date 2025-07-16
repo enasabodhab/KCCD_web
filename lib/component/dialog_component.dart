@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/component/button_component.dart';
 
 import '../constant/colors.dart';
+import '../models/GetAllVolunteers_model.dart';
 
 
 void showCustomDialog({
@@ -508,18 +509,26 @@ Widget yesNoSelectorFormField({
 }
 
 
-void showVolunteerSelectionDialog({
+
+
+Future<void> showVolunteerSelectionDialog({
   required BuildContext context,
-  required List<String> allVolunteers,
-  required Function(List<String>) onSelected,
-}) {
-  List<String> selectedVolunteers = [];
-  TextEditingController searchController = TextEditingController();
+  required List<VolunteerModel> allVolunteers,
+  required Function({
+  required bool assignToAll,
+  required List<int> selectedIds,
+  required List<String> selectedNames,
+  }) onSelected,
+}) async {
+  List<int> selectedIds = [];
+  List<String> selectedNames = [];
+
+  final TextEditingController searchController = TextEditingController();
   bool allSelected = false;
 
   final double screenWidth = MediaQuery.of(context).size.width;
 
-  showDialog(
+  await showDialog(
     context: context,
     barrierDismissible: false,
     builder: (context) {
@@ -534,13 +543,18 @@ void showVolunteerSelectionDialog({
             padding: const EdgeInsets.all(20),
             child: StatefulBuilder(
               builder: (context, setState) {
+                // ✅ فلترة المتطوعين
+                List<VolunteerModel> filteredVolunteers = allVolunteers
+                    .where((v) => v.fullName.contains(searchController.text))
+                    .toList();
+
                 return Column(
                   children: [
                     // ✅ العنوان
                     Column(
                       children: [
                         const Text(
-                          " اختر متطوعين لإنجاز المهمة",
+                          "اختر متطوعين لإنجاز المهمة",
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -560,6 +574,7 @@ void showVolunteerSelectionDialog({
                         Expanded(
                           child: TextField(
                             controller: searchController,
+                            onChanged: (_) => setState(() {}),
                             decoration: InputDecoration(
                               hintText: "ابحث عن متطوع",
                               prefixIcon: const Icon(Icons.search),
@@ -577,9 +592,11 @@ void showVolunteerSelectionDialog({
                           onPressed: () {
                             setState(() {
                               if (allSelected) {
-                                selectedVolunteers.clear();
+                                selectedIds.clear();
+                                selectedNames.clear();
                               } else {
-                                selectedVolunteers = List.from(allVolunteers);
+                                selectedIds = allVolunteers.map((v) => v.volunteerId).toList();
+                                selectedNames = allVolunteers.map((v) => v.fullName).toList();
                               }
                               allSelected = !allSelected;
                             });
@@ -602,19 +619,22 @@ void showVolunteerSelectionDialog({
                     // ✅ قائمة المتطوعين
                     Expanded(
                       child: ListView(
-                        children: allVolunteers.map((volunteer) {
+                        children: filteredVolunteers.map((volunteer) {
+                          final isSelected = selectedIds.contains(volunteer.volunteerId);
                           return CheckboxListTile(
-                            value: selectedVolunteers.contains(volunteer),
+                            value: isSelected,
                             onChanged: (val) {
                               setState(() {
                                 if (val == true) {
-                                  selectedVolunteers.add(volunteer);
+                                  selectedIds.add(volunteer.volunteerId);
+                                  selectedNames.add(volunteer.fullName);
                                 } else {
-                                  selectedVolunteers.remove(volunteer);
+                                  selectedIds.remove(volunteer.volunteerId);
+                                  selectedNames.remove(volunteer.fullName);
                                 }
                               });
                             },
-                            title: Text(volunteer),
+                            title: Text(volunteer.fullName),
                             controlAffinity: ListTileControlAffinity.leading,
                           );
                         }).toList(),
@@ -630,7 +650,7 @@ void showVolunteerSelectionDialog({
                         customButton(
                           textColor: Colors.white,
                           iconColor: Colors.white,
-                          text: "تجاهل",
+                          text: "إلغاء",
                           icon: Icons.cancel,
                           color: ConstColors.orange,
                           onPressed: () => Navigator.pop(context),
@@ -643,7 +663,11 @@ void showVolunteerSelectionDialog({
                           color: ConstColors.orange,
                           onPressed: () {
                             Navigator.pop(context);
-                            onSelected(selectedVolunteers);
+                            if (allSelected || selectedIds.length == allVolunteers.length) {
+                              onSelected(assignToAll: true, selectedIds: [], selectedNames: []);
+                            } else {
+                              onSelected(assignToAll: false, selectedIds: selectedIds, selectedNames: selectedNames);
+                            }
                           },
                         ),
                       ],

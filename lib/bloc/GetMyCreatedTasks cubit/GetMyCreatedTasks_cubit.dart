@@ -28,7 +28,11 @@ class GetMyCreatedTasksCubit extends Cubit<GetMyCreatedTasksStates>{
             (value){
           getMyCreatedTasksModel=GetMyCreatedTasksModel.fromJson(value.data);
 
+<<<<<<< HEAD
            print(value.data);
+=======
+           // print(value.data);
+>>>>>>> 64c70390a47dfa595922d84989e98bb3861740b9
 
 
           emit(GetMyCreatedTasksSuccessState());
