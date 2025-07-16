@@ -6,12 +6,15 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 
+import '../../Save_thing.dart';
 import '../../bloc/AddVolunteerToProgram cubit/AddVolunteerToProgram_cubit.dart';
 import '../../bloc/AddVolunteerToProgram cubit/AddVolunteerToProgram_state.dart';
 import '../../bloc/DeleteVolunteerPermanently cubit/DeleteVolunteerPermanently_cubit.dart';
 import '../../bloc/DeleteVolunteerPermanently cubit/DeleteVolunteerPermanently_state.dart';
 import '../../bloc/GetVolunteerByID cubit/GetVolunteerByID_cubit.dart';
 import '../../bloc/GetVolunteerByID cubit/GetVolunteerByID_state.dart';
+import '../../bloc/GetVolunteerTasksForAdmin cubit/GetVolunteerTasksForAdmin_cubit.dart';
+import '../../bloc/GetVolunteerTasksForAdmin cubit/GetVolunteerTasksForAdmin_state.dart';
 import '../../bloc/RemoveVolunteerFromProgram cubit/RemoveVolunteerFromProgram_cubit.dart';
 import '../../bloc/RemoveVolunteerFromProgram cubit/RemoveVolunteerFromProgram_state.dart';
 import '../../component/card_component.dart';
@@ -22,18 +25,38 @@ import '../../constant/colors.dart';
 import '../../component/button_component.dart';
 import '../../constant/strings.dart';
 import '../../models/GetVolunteerByID_model.dart';
+import 'VolunteerAdminTaskDetailsScreen.dart';
 
 class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
   final VoidCallback? onBack;
 
   const VolunteerAdminProfailVolunteerScreen({super.key, this.onBack});
 
+  String getTaskStatusText(String status) {
+    switch (status) {
+      case 'to_do':
+        return 'قيد الانتظار';
+      case 'in_progress':
+        return 'قيد التنفيذ';
+      case 'done':
+        return 'منفذة';
+      case 'not_ready':
+        return 'غير جاهزة';
+      default:
+        return 'غير معروف';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => GetVolunteerByIDCubit()..getVolunteerByID(),
-      child:  BlocConsumer<GetVolunteerByIDCubit,GetVolunteerByIDStates>(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+        create: (context) => GetVolunteerByIDCubit()..getVolunteerByID(),),
+        BlocProvider(
+          create: (context) => GetVolunteerTasksForAdminCubit()..getVolunteerTasksForAdmin(),),
+      ],
+      child: BlocConsumer<GetVolunteerByIDCubit,GetVolunteerByIDState>(
           listener: (context, state) {
 
           },
@@ -600,7 +623,7 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                                 ),
 
                               ],
-// ✅ عرض البرامج التي تم إزالة المتطوع منها مع سبب الإزالة (عند كونه "نشط")
+      // ✅ عرض البرامج التي تم إزالة المتطوع منها مع سبب الإزالة (عند كونه "نشط")
                             if (model.programs.isNotEmpty &&
                       // (model.status == 'نشط'||model.status=='متطوع سابق')  &&
                                 model.programs.any((program) => program.status != 'نشط' && program.removalReason != null))
@@ -658,65 +681,92 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
                             const SizedBox(height: 30),
                             const Align(
                               alignment: Alignment.centerRight,
-                              child: Text('المهام التطوعية المنسوبة للمتطوع', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
+                              child: Text('المهام التطوعية المنسوبة للمتطوع',
+                                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,
                                   color: ConstColors.darkBlue)),
                             ),
                             const SizedBox(height: 12),
-                            buildDynamicChildrenTable(
-                              headers: [
+                            BlocBuilder<GetVolunteerTasksForAdminCubit,GetVolunteerTasksForAdminState>(
+                              builder: (context, state) {
 
-                                headerCellForChildrenTable(ConstStrings.TaskNumber, Icons.numbers),
-                                headerCellForChildrenTable(ConstStrings.TaskName, Icons.task_outlined),
+                                return  ConditionalBuilder(
+                                  condition:  state is! GetVolunteerTasksForAdminLoadingState,
+                                  builder: (context) {
+                                    final modelTask = GetVolunteerTasksForAdminCubit.get(context).getVolunteerTasksForAdminModel;
+                                    if (modelTask.tasks.isEmpty) {
+                                      return Center(
+                                        child: Text(
+                                          'لا يوجد مهام مسندة لهذا المتطوع',
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.grey.shade700,
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                    return Align(
+                                      alignment: Alignment.centerRight,
 
-                                headerCellForChildrenTable(ConstStrings.TaskDescription, Icons.task_outlined),
-                                headerCellForChildrenTable('تاريخ المهمة', Icons.date_range_outlined),
+                                      child: buildDynamicChildrenTable(
+                                        headers: [
+                                          headerCellForChildrenTable(ConstStrings.TaskName, Icons.task_outlined),
+                                          headerCellForChildrenTable(ConstStrings.TaskDescription, Icons.task_outlined, width: 500),
+                                          headerCellForChildrenTable('تاريخ المهمة', Icons.date_range_outlined),
+                                          headerCellForChildrenTable(ConstStrings.TaskStatus, Icons.help_outline),
+                                          headerCellForChildrenTable('الإجراء', Icons.remove_red_eye), // العمود الجديد
+                                        ],
 
-                                headerCellForChildrenTable(ConstStrings.TaskStatus, Icons.help_outline),
-                                // headerCellForChildrenTable(ConstStrings.AdmissionStatus, Icons.help_outline),
-                              ],
-                              data: [
+                                        data: modelTask.tasks.map((task) {
+                                          return {
+                                            'id': task.taskId.toString(), // أضفنا الآي دي هون
+
+                                            'task': task.taskTitle ?? 'غير محدد',
+                                            'age': task.taskDescription ?? 'بدون وصف',
+                                            'grade': task.dueDate ?? 'لا يوجد تاريخ',
+                                            'status': getTaskStatusText(task.status),
+                                          };
+                                        }).toList(),
+                                        rowBuilder: (child) => [
+                                          cellForChildrenTable(child['task']!),
+                                          cellForChildrenTable(child['age']!, width: 500),
+                                          cellForChildrenTable(child['grade']!),
+                                          cellForChildrenTable(
+                                            child['status']!,
+                                            color: child['status'] == 'منفذة' ? Colors.green : Colors.red,
+                                          ),
+                                          Container(
+                                            width: 170,
+                                            child: TextButton(
+                                              onPressed: () {
+                                                saveThing.task_Id = int.tryParse(child['id'] ?? '0') ?? 0;
+
+                                                Navigat_To(context,
+                                                    VolunteerAdminTaskDetailsScreen());                                                print('عرض تفاصيل المهمة رقم ${child['number']}');
+                                              },
+                                              child: Text(
+                                                'عرض التفاصيل...',
+                                                // style: TextStyle(
+                                                //   color: ConstColors.darkBlue,
+                                                //   fontWeight: FontWeight.bold,
+                                                // ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+
+                                      ),
+                                    );
 
 
-
-                                {
-                                  'number': '1',
-                                  'task': 'كشف',
-                                  'age': 'اجراء شف لطلبات الكفالة',
-                                  'grade': '01/01/2025',
-
-                                  'status': 'غير منفذة',
-
-                                },
-                                {
-                                  'number': '1',
-                                  'task': 'كشف',
-                                  'age': 'اجراء شف لطلبات الكفالة',
-                                  'grade': '01/01/2025',
-
-                                  'status': 'غير منفذة',
-
-                                },    {
-                                  'number': '1',
-                                  'task': 'كشف',
-                                  'age': 'اجراء شف لطلبات الكفالة',
-                                  'grade': '01/01/2025',
-
-                                  'status': 'غير منفذة',
-
-                                },
+                                  },
+                                  fallback:(contex)=>Center(child: CircularProgressIndicator(color: ConstColors.darkBlue ,)) ,
 
 
-                              ],
-                              rowBuilder: (child) => [
-                                cellForChildrenTable(child['number']!),
-                                cellForChildrenTable(child['task']!),
-
-                                cellForChildrenTable(child['age']!),
-                                cellForChildrenTable(child['grade']!),
-                                cellForChildrenTable(child['status']!,color: child['status']=='منفذة' ?Colors.green :Colors.red),
+                                );
 
 
-                              ],
+                              },
                             ),
 
                             const SizedBox(height: 80),

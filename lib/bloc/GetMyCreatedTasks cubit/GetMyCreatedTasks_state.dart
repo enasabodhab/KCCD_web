@@ -1,11 +1,11 @@
-abstract class GetMyCreatedTasksStates{}
-class GetMyCreatedTasksInitialState extends GetMyCreatedTasksStates {}
+abstract class GetMyCreatedTasksState{}
+class GetMyCreatedTasksInitialState extends GetMyCreatedTasksState {}
 
-class GetMyCreatedTasksLoadingState extends GetMyCreatedTasksStates {}
+class GetMyCreatedTasksLoadingState extends GetMyCreatedTasksState {}
 
-class GetMyCreatedTasksSuccessState extends GetMyCreatedTasksStates {}
+class GetMyCreatedTasksSuccessState extends GetMyCreatedTasksState {}
 
-class GetMyCreatedTasksErrorState extends GetMyCreatedTasksStates {
+class GetMyCreatedTasksErrorState extends GetMyCreatedTasksState {
   final String error;
 
   GetMyCreatedTasksErrorState(this.error);

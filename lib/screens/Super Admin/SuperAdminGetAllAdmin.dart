@@ -42,7 +42,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
 
     return BlocProvider(
       create: (context) => AllAdminsCubit()..getAllAdmins(),
-      child:  BlocConsumer<AllAdminsCubit,AllAdminsStates>(
+      child:  BlocConsumer<AllAdminsCubit,AllAdminsState>(
         listener: (context, state) {
 
         },
@@ -206,7 +206,6 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                                         primaryButtonAction: () {
                                                           saveThing.admin_Id=manager.id;
                                                           if (_formKey.currentState!.validate()) {
-                                                            // Navigator.of(context).pop(); // إغلاق النافذة
 
                                                             UpdateAdminInformationCubit.get(context).updateAdminInformation(
                                                                  FullName: nameController.text,
@@ -232,19 +231,6 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
 
                                           ),
                                         ),
-                                        // CustomTableCell(
-                                        //   child: Tooltip(
-                                        //     message:'حذف المدير',
-                                        //
-                                        //     child: IconButton(
-                                        //       icon: const Icon(Icons.delete, color: Colors.red),
-                                        //       onPressed: () {
-                                        //         // عملية الحذف
-                                        //       },
-                                        //     ),
-                                        //   ),
-                                        //   isIcon: true,
-                                        // ),
                                         BlocProvider(
                                           create: (context) => DeleteAdminCubit(),
                                           child: BlocConsumer<DeleteAdminCubit, DeleteAdminState>(

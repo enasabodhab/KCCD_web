@@ -42,31 +42,33 @@ Widget buildDynamicChildrenTable({
     ),
   );
 }
-Widget headerCellForChildrenTable(String text, IconData icon) {
+Widget headerCellForChildrenTable(String text, IconData icon, {double width = 170}) {
   return Container(
-    width: 170,
-
-    child: Center(
-      child: Row(
-        children: [
-          Icon(icon, size: 16,
-          color: ConstColors.orange,),
-          SizedBox(width: 4),
-          Text(text, style: TextStyle(fontWeight: FontWeight.bold,
-          color: ConstColors.darkBlue)),
-        ],
-      ),
+    width: width,
+    child: Row(
+      children: [
+        Icon(icon, size: 16, color: ConstColors.orange),
+        SizedBox(width: 4),
+        Flexible(
+          child: Text(
+            text,
+            style: TextStyle(fontWeight: FontWeight.bold, color: ConstColors.darkBlue),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
     ),
   );
 }
 
 
-Widget cellForChildrenTable(String text, {Color color = Colors.black}) {
+Widget cellForChildrenTable(String text, {Color color = Colors.black, double width = 170}) {
   return Container(
-    width: 170,
+    width: width,
     child: Text(
       text,
       style: TextStyle(color: color),
+      overflow: TextOverflow.ellipsis,
     ),
   );
 }
