@@ -87,6 +87,7 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                           icon: Icons.bookmark_add,
                           isExpanded: showCourseSubmenu,
                           isSidebarExpanded: isSidebarExpanded,
+                          selectedIndex: selectedIndex,
                           onToggle: () {
                             setState(() {
                               showCourseSubmenu = !showCourseSubmenu;
@@ -96,6 +97,8 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                             {
                               'label': "طلبات الاشتراك",
                               'icon': Icons.bookmark,
+                              'index': 1, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 1;
@@ -105,6 +108,8 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                             {
                               'label': "المشتركين",
                               'icon': Icons.group,
+                              'index': 2, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 2;

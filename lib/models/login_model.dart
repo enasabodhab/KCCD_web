@@ -1,23 +1,48 @@
+// class LoginModel {
+//   late String message;
+//   late User user;
+//   late String token;
+//   late String token_type;
+//   late Role role;
+//   // late Permissions permissions;
+//
+//
+//   LoginModel.fromJson(Map<String, dynamic> json) {
+//     message = json['message'];
+//     user = (json['user'] != null ? User.fromJson(json['user']): null)!;
+//     token = json['token'];
+//     token_type = json['token_type'];
+//     role = (json['role'] != null ? Role.fromJson(json['role']): null)!;
+//     // permissions = (json['permissions'] != null ? Permissions.fromJson(json['permissions']): null)!;
+//
+//   }
+// }
 class LoginModel {
   late String message;
   late User user;
   late String token;
   late String token_type;
-  late Role role;
+  late List<Role> roles;
 
   LoginModel.fromJson(Map<String, dynamic> json) {
     message = json['message'];
-    user = (json['user'] != null ? User.fromJson(json['user']): null)!;
+    user = User.fromJson(json['user']);
     token = json['token'];
     token_type = json['token_type'];
-    role = (json['role'] != null ? Role.fromJson(json['role']): null)!;
+    roles = (json['roles'] as List)
+        .map((e) => Role.fromJson(e))
+        .toList();
   }
 }
+
 class User {
   late int id;
   late int KCCDProgramID;
-  late String FullName;
-  late String PhoneNumber;
+  late String FirstName;
+  late String FatherName;
+  late String LastName;
+
+   String? PhoneNumber;
   late String email;
   late  String email_verified_at;
   late String created_at;
@@ -26,7 +51,10 @@ class User {
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     KCCDProgramID = json['KCCDProgramID']?? 0;
-    FullName = json['FullName'];
+    FirstName = json['FirstName']?? '';
+    FatherName = json['FatherName']?? '';
+    LastName = json['LastName']?? '';
+
     PhoneNumber = json['PhoneNumber']?? '';
     email = json['email'];
     email_verified_at = json['email_verified_at']?? '';
@@ -42,4 +70,7 @@ class Role {
     RoleID = json['RoleID'];
     RoleName = json['RoleName'];
   }
+}
+class Permissions {
+
 }

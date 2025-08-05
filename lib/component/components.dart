@@ -10,6 +10,8 @@ Widget buildSidebarExpandableMenu({
   required IconData icon,
   required bool isExpanded,
   required bool isSidebarExpanded,
+  required int selectedIndex, // أضيفي هذا البارامتر
+
   required VoidCallback onToggle,
   required List<Map<String, dynamic>> subItems,
 }) {
@@ -52,13 +54,15 @@ Widget buildSidebarExpandableMenu({
           ),
         ),
       ),
-
-      // ✅ العناصر الفرعية
+// ✅ العناصر الفرعية
       if (isExpanded)
         Column(
           children: subItems.map((item) {
+            final isSelected = selectedIndex == item['index']; // تأكد من وجود index في subItems
             return Material(
-              color: Colors.transparent,
+              color: isSelected
+                  ? ConstColors.lightBloue.withOpacity(0.3)
+                  : Colors.transparent,
               child: InkWell(
                 onTap: item['onTap'],
                 splashColor: ConstColors.lightBloue.withOpacity(0.3),
@@ -66,9 +70,18 @@ Widget buildSidebarExpandableMenu({
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final isNarrow = constraints.maxWidth < 200;
-
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
+                      decoration: BoxDecoration(
+                        border: isSelected
+                            ? Border(
+                          left: BorderSide(
+                            color: Colors.white,
+                            width: 5,
+                          ),
+                        )
+                            : null,
+                      ),
                       child: isNarrow
                           ? Center(child: Icon(item['icon'], color: Colors.white, size: 20))
                           : Row(
@@ -78,7 +91,12 @@ Widget buildSidebarExpandableMenu({
                           Expanded(
                             child: Text(
                               item['label'],
-                              style: const TextStyle(color: Colors.white),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -91,29 +109,119 @@ Widget buildSidebarExpandableMenu({
             );
           }).toList(),
         ),
+      // // ✅ العناصر الفرعية
+      // if (isExpanded)
+      //   Column(
+      //     children: subItems.map((item) {
+      //       return Material(
+      //         color: Colors.transparent,
+      //         child: InkWell(
+      //           onTap: item['onTap'],
+      //           splashColor: ConstColors.lightBloue.withOpacity(0.3),
+      //           highlightColor: ConstColors.lightBloue.withOpacity(0.1),
+      //           child: LayoutBuilder(
+      //             builder: (context, constraints) {
+      //               final isNarrow = constraints.maxWidth < 200;
+      //
+      //               return Container(
+      //                 padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 10),
+      //                 child: isNarrow
+      //                     ? Center(child: Icon(item['icon'], color: Colors.white, size: 20))
+      //                     : Row(
+      //                   children: [
+      //                     Icon(item['icon'], color: Colors.white, size: 20),
+      //                     const SizedBox(width: 12),
+      //                     Expanded(
+      //                       child: Text(
+      //                         item['label'],
+      //                         style: const TextStyle(color: Colors.white),
+      //                         overflow: TextOverflow.ellipsis,
+      //                       ),
+      //                     ),
+      //                   ],
+      //                 ),
+      //               );
+      //             },
+      //           ),
+      //         ),
+      //       );
+      //     }).toList(),
+      //   ),
     ],
   );
 }
 
+// Widget buildMenuItem({
+//   required String title,
+//   required int selectedIndex,
+//   required  int index,
+//   required IconData icon,
+//   required  VoidCallback onToggle,
+// }) {
+//   return LayoutBuilder(
+//     builder: (context, constraints) {
+//       final isNarrow = constraints.maxWidth < 100;
+//
+//       return Material(
+//         color: selectedIndex == index ? ConstColors.darkBlue : Colors.transparent,
+//         child: InkWell(
+//           onTap: onToggle,
+//           splashColor: ConstColors.lightBloue.withOpacity(0.3),
+//           highlightColor: ConstColors.lightBloue.withOpacity(0.1),
+//           child: Container(
+//             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+//             child: isNarrow
+//                 ? Center(child: Icon(icon, color: Colors.white))
+//                 : Row(
+//               children: [
+//                 Icon(icon, color: Colors.white),
+//                 const SizedBox(width: 12),
+//                 Expanded(
+//                   child: Text(
+//                     title,
+//                     style: const TextStyle(color: Colors.white),
+//                     overflow: TextOverflow.ellipsis,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       );
+//     },
+//   );
+// }
 Widget buildMenuItem({
   required String title,
   required int selectedIndex,
-  required  int index,
+  required int index,
   required IconData icon,
-  required  VoidCallback onToggle,
+  required VoidCallback onToggle,
 }) {
   return LayoutBuilder(
     builder: (context, constraints) {
       final isNarrow = constraints.maxWidth < 100;
 
       return Material(
-        color: selectedIndex == index ? ConstColors.darkBlue : Colors.transparent,
+        color: selectedIndex == index
+            ? ConstColors.lightBloue.withOpacity(0.3)
+            : Colors.transparent,
         child: InkWell(
           onTap: onToggle,
           splashColor: ConstColors.lightBloue.withOpacity(0.3),
           highlightColor: ConstColors.lightBloue.withOpacity(0.1),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              border: selectedIndex == index
+                  ? Border(
+                left: BorderSide(
+                  color: Colors.white,
+                  width: 5,
+                ),
+              )
+                  : null,
+            ),
             child: isNarrow
                 ? Center(child: Icon(icon, color: Colors.white))
                 : Row(
@@ -123,7 +231,12 @@ Widget buildMenuItem({
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: selectedIndex == index
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -135,7 +248,6 @@ Widget buildMenuItem({
     },
   );
 }
-
 void showTopLeftSnackbar(BuildContext context, String message, {bool isError = false}) {
   final overlay = Overlay.of(context);
   late OverlayEntry overlayEntry;
