@@ -198,7 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
           print(state.loginModel.message);
           saveThing.token=state.loginModel.token;
-
           if(state.loginModel.role.RoleID==1){
             Navigat_To(context, Superadminhomescreen());
           }else if(state.loginModel.role.RoleID==2){

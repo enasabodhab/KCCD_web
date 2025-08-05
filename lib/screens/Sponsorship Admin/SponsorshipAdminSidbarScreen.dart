@@ -1,14 +1,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminPrioritiesScreen.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSosScreen.dart';
 import 'package:responsive_framework/responsive_framework.dart';
+import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_cubit.dart';
 import '../../component/components.dart';
 
 
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import '../Volunteer Admin/VolunteerAdminTasksVolunteerScreen.dart';
 import 'SponsorshipAdminChecklistScreen.dart';
 import 'SponsorshipAdminClothingAndShoseDistributionsRecordsScreen.dart';
 import 'SponsorshipAdminClothingAndShoseInKindDonationsScreen.dart';
@@ -38,9 +41,6 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
   bool showDistributionsSubmenu = false;
   bool showDistributionRecordsSubmenu = false;
 
-
-
-
   final List<Widget> screens = [
     SponsorshipAdminFamiliesScreen(),
     SponsorshipAdminPrioritiesScreen(),
@@ -55,8 +55,13 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     SponsorshipAdminClothingAndShoseDistributionsRecordsScreen(),
     SponsorshipAdminStationeryDistributionsRecordsScreen(),
     SponsorshipAdminOtherDistributionsRecordsScreen(),
+    ////////////
     SponsorshipAdminViewVolunteerScreen(),
-    SponsorshipAdminTasksVolunteerScreen(),
+    BlocProvider(
+      create:(context) => GetMyCreatedTasksCubit(),
+      child:     VolunteerAdminTasksVolunteerScreen(),
+
+    ),    ///////////////////////
     SponsorshipAdminTasksInspectionRequestsScreen(),
     SponsorshipAdminNotificationsScreen(),
 

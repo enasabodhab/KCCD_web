@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../component/tableComponents.dart';
-import '../../component/dialog_component.dart'; // إذا كنت ترغب بإضافة تنبيه جديد لاحقًا
+import '../../component/dialog_component.dart';
 import '../../constant/colors.dart';
 
 class AlertsScreen extends StatefulWidget {
@@ -11,7 +11,7 @@ class AlertsScreen extends StatefulWidget {
 }
 
 class _AlertsScreenState extends State<AlertsScreen> {
-  final List<Map<String, String>> alerts = [
+  List<Map<String, String>> alerts = [
     {
       'description': 'انتهاء صلاحية اشتراك أحمد العلي.',
       'date': '2025-07-10',
@@ -26,6 +26,12 @@ class _AlertsScreenState extends State<AlertsScreen> {
     },
   ];
 
+  void deleteAlert(int index) {
+    setState(() {
+      alerts.removeAt(index);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -37,14 +43,6 @@ class _AlertsScreenState extends State<AlertsScreen> {
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           backgroundColor: ConstColors.darkBlue,
-          actions: [
-            // إذا أردت زر لإضافة تنبيه مستقبلاً
-            // IconButton(
-            //   onPressed: () {},
-            //   icon: const Icon(Icons.add),
-            //   tooltip: 'إضافة تنبيه جديد',
-            // )
-          ],
         ),
         body: Padding(
           padding: const EdgeInsets.all(16),
@@ -58,13 +56,21 @@ class _AlertsScreenState extends State<AlertsScreen> {
                   buildCustomTableHeader([
                     const CustomTableCell(text: 'الوصف', textColor: ConstColors.darkBlue),
                     const CustomTableCell(text: 'تاريخ التنبيه', textColor: ConstColors.darkBlue),
+                    const CustomTableCell(text: ' ', textColor: ConstColors.darkBlue),
                   ]),
                   const SizedBox(height: 8),
-                  ...alerts.map(
-                        (alert) => buildCustomTableRow(
+                  ...alerts.asMap().entries.map(
+                        (entry) => buildCustomTableRow(
                       cells: [
-                        CustomTableCell(text: alert['description'] ?? ''),
-                        CustomTableCell(text: alert['date'] ?? ''),
+                        CustomTableCell(text: entry.value['description'] ?? ''),
+                        CustomTableCell(text: entry.value['date'] ?? ''),
+                        CustomTableCell(
+                          child: IconButton(
+                            icon: const Icon(Icons.delete, color: Colors.red),
+                            tooltip: "حذف التنبيه",
+                            onPressed: () => deleteAlert(entry.key),
+                          ),
+                        ),
                       ],
                     ),
                   ),

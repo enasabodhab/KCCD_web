@@ -5,6 +5,7 @@ import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import 'AlertsScreenLibrary.dart';
+import 'BookingRequestsScreen.dart';
 import 'LibraryAdminLibrarySections.dart';
 import 'SubscribersScreen.dart';
 import 'SubscriptionRequestsScreen.dart';
@@ -27,6 +28,7 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
     LibrarySectionsScreen(),
     SubscriptionRequestsScreen(),
     SubscribersScreen(),
+    BookingRequestsScreen(),
     AlertsScreen()
   ];
 
@@ -114,13 +116,24 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                           ],
                         ),
                         buildMenuItem(
-                          title:" التنبيهات ",
+                          title:" الكتب المستعارة ",
                           selectedIndex: selectedIndex,
                           index: 3,
-                          icon: Icons.alarm,
+                          icon: Icons.book_outlined,
                           onToggle: () {
                             setState(() {
                               selectedIndex = 3;
+                            });
+                          },
+                        ),
+                        buildMenuItem(
+                          title:" التنبيهات ",
+                          selectedIndex: selectedIndex,
+                          index: 4,
+                          icon: Icons.alarm,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 4;
                             });
                           },
                         ),
