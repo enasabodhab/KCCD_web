@@ -24,7 +24,7 @@ class User {
   late String FatherName;
   late String LastName;
 
-   String? PhoneNumber;
+  String? PhoneNumber;
   late String email;
   late  String email_verified_at;
   late String created_at;
@@ -56,3 +56,5 @@ class Role {
 class Permissions {
 
 }
+
+

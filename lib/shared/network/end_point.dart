@@ -2,9 +2,7 @@ import '../../Save_thing.dart';
 
 
 
-const BaseUrl = 'http://127.0.0.1:8000/api/';
-
-
+const BaseUrl = 'http://192.168.1.104:8000/api/';
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
@@ -49,3 +47,6 @@ const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
 
 
 
+/////////////// الكفالة
+const String GetAllFamilies = "GetAllFamilies";
+const String GetFamilyByID='GetFamilyByID';

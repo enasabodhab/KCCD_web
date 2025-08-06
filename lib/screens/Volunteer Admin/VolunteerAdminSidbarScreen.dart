@@ -45,15 +45,11 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
       create:(context) => GetAllVolunteerRequestsCubit(),
       child: VolunteerAdminRequestsScreen(),
     ), // ✅ هذه هي شاشة طلبات التطوع
-
     BlocProvider(
       create:(context) => GetAllJoiningRequestsCubit(),
       child: VolunteerAdminAllJoiningRequestsScreen(),
     ),
-
-
     VolunteerAdminTasksVolunteerScreen(),
-
     SponsorshipAdminTasksVolunteerScreen(),
     BlocProvider(
       create:(context) => GetMyCreatedTasksCubit(),

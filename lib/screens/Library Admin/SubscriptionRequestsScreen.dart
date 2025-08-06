@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../component/tableComponents.dart';
-import '../../component/dialog_component.dart'; // تأكد من إضافة هذا
 import '../../constant/colors.dart';
 
 class SubscriptionRequestsScreen extends StatefulWidget {
@@ -11,81 +10,42 @@ class SubscriptionRequestsScreen extends StatefulWidget {
 }
 
 class _SubscriptionRequestsScreenState extends State<SubscriptionRequestsScreen> {
-  final List<Map<String, String>> requests = [
+  final List<Map<String, String>> subscribers = [
     {
       'name': 'أحمد العلي',
       'type': 'مكفول',
+      'requestDate': '2024-07-25',
+      'expiryDate': '2024-07-28',
     },
     {
       'name': 'سارة إبراهيم',
       'type': 'متطوع',
+      'requestDate': '2024-07-26',
+      'expiryDate': '2024-07-29',
     },
     {
       'name': 'ليلى حسن',
       'type': 'مستخدم عادي',
+      'requestDate': '2024-07-27',
+      'expiryDate': '2024-07-30',
     },
   ];
 
-  final TextEditingController nameController = TextEditingController();
-  String selectedType = 'مكفول';
-  final List<String> types = ['مكفول', 'متطوع', 'مستخدم عادي'];
+  void _deleteSubscriber(int index) {
+    setState(() {
+      subscribers.removeAt(index);
+    });
+  }
 
-  void _showAddRequestDialog() {
-    nameController.clear();
-    selectedType = types[0];
-
-    showCustomDialog(
-      context: context,
-      title: 'إضافة طلب اشتراك جديد',
-      customWidth: 400,
-      customHeight: 320,
-      contentBuilder: (setStateDialog) => [
-        TextFormField(
-          controller: nameController,
-          decoration: const InputDecoration(
-            labelText: 'اسم المشترك',
-            border: OutlineInputBorder(),
-          ),
-          validator: (value) =>
-          value == null || value.isEmpty ? 'الحقل مطلوب' : null,
-        ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          value: selectedType,
-          items: types.map((type) {
-            return DropdownMenuItem<String>(
-              value: type,
-              child: Text(type),
-            );
-          }).toList(),
-          onChanged: (value) {
-            setStateDialog(() {
-              selectedType = value ?? types[0];
-            });
-          },
-          decoration: const InputDecoration(
-            labelText: 'نوع المشترك',
-            border: OutlineInputBorder(),
-          ),
-        ),
-      ],
-      primaryButtonText: 'إضافة',
-      primaryButtonIcon: Icons.add,
-      primaryButtonAction: () {
-        if (nameController.text.trim().isNotEmpty) {
-          setState(() {
-            requests.add({
-              'name': nameController.text.trim(),
-              'type': selectedType,
-            });
-          });
-          Navigator.of(context).pop();
-        }
-      },
-      secondaryButtonText: 'إلغاء',
-      secondaryButtonIcon: Icons.close,
-      secondaryButtonAction: () => Navigator.of(context).pop(),
+  void _acceptSubscriber(int index) {
+    final acceptedUser = subscribers[index];
+    // هنا يمكنك تنفيذ منطق القبول مثل إضافته لقائمة المشتركين الرسميين مثلاً
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('تم قبول الطلب للمستخدم: ${acceptedUser['name']}')),
     );
+    setState(() {
+      subscribers.removeAt(index);
+    });
   }
 
   @override
@@ -99,64 +59,67 @@ class _SubscriptionRequestsScreenState extends State<SubscriptionRequestsScreen>
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           backgroundColor: ConstColors.darkBlue,
-          actions: [
-            IconButton(
-              onPressed: _showAddRequestDialog,
-              icon: const Icon(Icons.add),
-              tooltip: 'إضافة طلب اشتراك',
-            )
-          ],
         ),
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Align(
             alignment: Alignment.topRight,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 600),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  buildCustomTableHeader([
-                    const CustomTableCell(text: 'اسم المشترك', textColor: ConstColors.darkBlue),
-                    const CustomTableCell(text: 'نوع المشترك', textColor: ConstColors.darkBlue),
-                    const CustomTableCell(isIcon: true),
-                    const CustomTableCell(isIcon: true),
-                  ]),
-                  const SizedBox(height: 8),
-                  ...requests.map(
-                        (request) => buildCustomTableRow(
-                      cells: [
-                        CustomTableCell(text: request['name'] ?? ''),
-                        CustomTableCell(text: request['type'] ?? ''),
-                        CustomTableCell(
-                          isIcon: true,
-                          child: Tooltip(
-                            message: 'قبول الطلب',
-                            child: IconButton(
-                              icon: const Icon(Icons.check_circle, color: Colors.green),
-                              onPressed: () {
-                                // منطق القبول
-                              },
-                            ),
-                          ),
-                        ),
-                        CustomTableCell(
-                          isIcon: true,
-                          child: Tooltip(
-                            message: 'رفض الطلب',
-                            child: IconButton(
-                              icon: const Icon(Icons.cancel, color: Colors.red),
-                              onPressed: () {
-                                // منطق الرفض
-                              },
-                            ),
-                          ),
-                        ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                double tableWidth = constraints.maxWidth > 1050 ? 1050 : constraints.maxWidth;
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: tableWidth),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        buildCustomTableHeader([
+                          const CustomTableCell(text: 'اسم المشترك', textColor: ConstColors.darkBlue),
+                          const CustomTableCell(text: 'نوع المشترك', textColor: ConstColors.darkBlue),
+                          const CustomTableCell(text: 'تاريخ إرسال الطلب', textColor: ConstColors.darkBlue),
+                          const CustomTableCell(text: 'انتهاء صلاحية الطلب', textColor: ConstColors.darkBlue),
+                          const CustomTableCell(isIcon: true), // زر القبول
+                          const CustomTableCell(isIcon: true), // زر الحذف
+                        ]),
+                        const SizedBox(height: 8),
+                        ...subscribers.asMap().entries.map((entry) {
+                          final index = entry.key;
+                          final subscriber = entry.value;
+                          return buildCustomTableRow(
+                            cells: [
+                              CustomTableCell(text: subscriber['name'] ?? ''),
+                              CustomTableCell(text: subscriber['type'] ?? ''),
+                              CustomTableCell(text: subscriber['requestDate'] ?? ''),
+                              CustomTableCell(text: subscriber['expiryDate'] ?? ''),
+                              CustomTableCell(
+                                isIcon: true,
+                                child: Tooltip(
+                                  message: 'قبول الطلب',
+                                  child: IconButton(
+                                    icon: const Icon(Icons.check_circle, color: Colors.green),
+                                    onPressed: () => _acceptSubscriber(index),
+                                  ),
+                                ),
+                              ),
+                              CustomTableCell(
+                                isIcon: true,
+                                child: Tooltip(
+                                  message: 'حذف الطلب',
+                                  child: IconButton(
+                                    icon: const Icon(Icons.delete, color: Colors.red),
+                                    onPressed: () => _deleteSubscriber(index),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        }).toList(),
                       ],
                     ),
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ),

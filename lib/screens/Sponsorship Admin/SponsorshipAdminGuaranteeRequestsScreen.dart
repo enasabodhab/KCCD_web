@@ -41,7 +41,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
       child: Column(
         children: [
           screenWidth >= 800
-           ?Row(
+              ?Row(
             children: [
               Expanded(
                 child: buildSearchField(
@@ -88,7 +88,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
             ],
           )
 
-        : Row(
+              : Row(
             children: [
               Expanded(
                 child: buildSearchField(
@@ -101,14 +101,14 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
               Tooltip(
                 message: ConstStrings.RaisedForExamination,
                 child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: ConstColors.orange,
-                    padding: EdgeInsets.symmetric(horizontal:  12 , vertical: 20),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                  ),
-                  onPressed: () {},
-                  icon: const Icon(Icons.upload_sharp, color: Colors.white),
-                  label: Text('')
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: ConstColors.orange,
+                      padding: EdgeInsets.symmetric(horizontal:  12 , vertical: 20),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
+                    onPressed: () {},
+                    icon: const Icon(Icons.upload_sharp, color: Colors.white),
+                    label: Text('')
 
                 ),
               ),
@@ -190,7 +190,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                 left: 20,
                 child: TextButton(
                   onPressed: () {
-                    Navigat_To(context, SponsorshipAdminGuaranteeRequestsFamilyInformationScreen());
+                    Navigat_To(context, SponsorshipAdminGuaranteeRequestsFamilyInformationScreen(familyId:1,));
                   },
                   child: Text(ConstStrings.Details,
                     // style: TextStyle(color:ConstColors.orange),
