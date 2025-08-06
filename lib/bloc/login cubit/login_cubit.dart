@@ -33,8 +33,9 @@ void login({
 
      loginModel= LoginModel.fromJson(value.data);
     print(loginModel!.message);
-    print(loginModel!.role.RoleID);
-    print(loginModel!.role.RoleName);
+    print(loginModel!.roles.first.RoleID);
+    print(loginModel!.roles.first.RoleName);
+
     emit(LoginSuccessState(loginModel!));
   }).catchError((error){
     String errorMessage = 'حدث خطأ غير متوقع';

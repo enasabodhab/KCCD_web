@@ -107,6 +107,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           icon: Icons.people,
                           isExpanded: showFamilySubmenu,
                           isSidebarExpanded: isSidebarExpanded,
+                          selectedIndex: selectedIndex,
                           onToggle: () {
                             setState(() {
                               showFamilySubmenu = !showFamilySubmenu;
@@ -117,6 +118,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label': ConstStrings.categories,
                               'icon': Icons.people_outline,
+                              'index': 0, // أضيفي هذا
+
                               'onTap': () {
                                 print('التصنيفات');
                                 setState(() {
@@ -127,6 +130,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label':ConstStrings.priorities,
                               'icon': Icons.people_outline,
+                              'index': 1, // أضيفي هذا
+
                               'onTap': () {
                                 print('الأولويات');
                                 setState(() {
@@ -138,6 +143,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label': ConstStrings.SOS,
                               'icon': Icons.people_outline,
+                              'index': 2, // أضيفي هذا
+
                               'onTap': () {
                                 print('SOS');
                                 setState(() {
@@ -176,6 +183,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           icon: Icons.volunteer_activism_sharp,
                           isExpanded: showInKindDonationsSubmenu,
                           isSidebarExpanded: isSidebarExpanded,
+                          selectedIndex: selectedIndex,
                           onToggle: () {
                             setState(() {
                               showInKindDonationsSubmenu = !showInKindDonationsSubmenu;
@@ -186,6 +194,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label': ConstStrings.ClothingAndShoes,
                               'icon': Icons.checkroom,
+                              'index': 5, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 5;
@@ -195,6 +205,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label':ConstStrings.Stationery,
                               'icon': Icons.menu_book,
+                              'index': 6, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 6;
@@ -210,6 +222,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           icon: Icons.volunteer_activism_outlined,
                           isExpanded: showDistributionsSubmenu,
                           isSidebarExpanded: isSidebarExpanded,
+                          selectedIndex: selectedIndex,
                           onToggle: () {
                             setState(() {
                               showDistributionsSubmenu = !showDistributionsSubmenu;
@@ -220,6 +233,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label': ConstStrings.ClothingAndShoes,
                               'icon': Icons.checkroom,
+                              'index': 7, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 7;
@@ -229,6 +244,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label':ConstStrings.Stationery,
                               'icon': Icons.menu_book,
+                              'index': 8, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 8;
@@ -239,6 +256,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label':ConstStrings.Other,
                               'icon': Icons.info_outline,
+                              'index': 9, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 9;
@@ -254,6 +273,7 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           icon: Icons.file_copy_outlined,
                           isExpanded: showDistributionRecordsSubmenu,
                           isSidebarExpanded: isSidebarExpanded,
+                          selectedIndex: selectedIndex,
                           onToggle: () {
                             setState(() {
                               showDistributionRecordsSubmenu = !showDistributionRecordsSubmenu;
@@ -264,6 +284,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label': ConstStrings.ClothingAndShoes,
                               'icon': Icons.checkroom,
+                              'index': 10, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 10;
@@ -273,6 +295,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label':ConstStrings.Stationery,
                               'icon': Icons.menu_book,
+                              'index': 11, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 11;
@@ -283,6 +307,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                             {
                               'label':ConstStrings.Other,
                               'icon': Icons.info_outline,
+                              'index': 12, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 12;

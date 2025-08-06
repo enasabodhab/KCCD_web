@@ -7,7 +7,7 @@ import '../../shared/network/end_point.dart';
 import '../../shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'GetJoiningRequestByID_state.dart';
 
-class GetJoiningRequestByIDCubit extends Cubit<GetJoiningRequestByIDStates>{
+class GetJoiningRequestByIDCubit extends Cubit<GetJoiningRequestByIDState>{
   GetJoiningRequestByIDCubit() : super(GetJoiningRequestByIDInitialState());
   late  GetJoiningRequestByIDModel getJoiningRequestByIDModel  ;
   static GetJoiningRequestByIDCubit get(context) => BlocProvider.of(context);

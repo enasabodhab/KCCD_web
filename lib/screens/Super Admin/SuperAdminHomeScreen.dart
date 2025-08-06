@@ -328,6 +328,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                           icon: Icons.menu_book,
                           isExpanded: showCourseSubmenu,
                           isSidebarExpanded: isSidebarExpanded,
+                          selectedIndex: selectedIndex,
                           onToggle: () {
                             setState(() {
                               showCourseSubmenu = !showCourseSubmenu;
@@ -337,6 +338,8 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             {
                               'label': "دورات الكفالة",
                               'icon': Icons.bookmark,
+                              'index': 2, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex = 2;
@@ -346,6 +349,8 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             {
                               'label': "دورات الكبار",
                               'icon': Icons.group,
+                              'index': 3, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex =3;
@@ -355,6 +360,8 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             {
                               'label': "دورات الصغار",
                               'icon': Icons.child_care,
+                              'index': 4, // أضيفي هذا
+
                               'onTap': () {
                                 setState(() {
                                   selectedIndex =4;
@@ -366,7 +373,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                         buildMenuItem(
                           title:" المتطوعين ",
                           selectedIndex: selectedIndex,
-                          index: 2,
+                          index: 5,
                           icon: Icons.people_outline_outlined,
                           onToggle: () {
                             setState(() {
@@ -377,7 +384,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                         buildMenuItem(
                           title:"  المهام ",
                           selectedIndex: selectedIndex,
-                          index: 2,
+                          index: 6,
                           icon: Icons.task,
                           onToggle: () {
                             setState(() {
@@ -388,7 +395,7 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                         buildMenuItem(
                           title:" التنبيهات ",
                           selectedIndex: selectedIndex,
-                          index: 2,
+                          index: 7,
                           icon: Icons.alarm,
                           onToggle: () {
                             setState(() {

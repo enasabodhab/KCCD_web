@@ -29,7 +29,7 @@ class VolunteerAdminVolunteerProfileForRequestsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => GetJoiningRequestByIDCubit()..getJoiningRequestByID(),
-      child:  BlocConsumer<GetJoiningRequestByIDCubit,GetJoiningRequestByIDStates>(
+      child:  BlocConsumer<GetJoiningRequestByIDCubit,GetJoiningRequestByIDState>(
           listener: (context, state) {
 
           },

@@ -198,25 +198,19 @@ class _LoginScreenState extends State<LoginScreen> {
 
           print(state.loginModel.message);
           saveThing.token=state.loginModel.token;
-          if(state.loginModel.role.RoleID==1){
+
+          if(state.loginModel.roles.first.RoleID==1){
             Navigat_To(context, Superadminhomescreen());
-          }else if(state.loginModel.role.RoleID==2){
-                   if(state.loginModel.user.KCCDProgramID==1){
-                      Navigat_To(context, VolunteerAdminSidbarScreen());
-                   }else if(state.loginModel.user.KCCDProgramID==2){
-                           Navigat_To(context, SponsorshipAdminSidebarScreen());
-                   }
+          }else if(state.loginModel.roles.first.RoleID==2){
+            if(state.loginModel.user.KCCDProgramID==1){
+              Navigat_To(context, VolunteerAdminSidbarScreen());
+            }else if(state.loginModel.user.KCCDProgramID==2){
+              Navigat_To(context, SponsorshipAdminSidebarScreen());
+            }
 
           }
 
-        }else  if (state is LoginErrorState){
-          print("Error message :"+state.error);
-
-          showTopLeftSnackbar(context,state.error, isError: true);
-
-
-        }
-      },
+        }},
       builder: (context, state) {
         return  Card(
           elevation: 8,
