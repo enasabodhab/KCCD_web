@@ -20,10 +20,9 @@ class CreateFamilySponsorshipRequestCubit extends Cubit<CreateFamilySponsorshipR
   void createFamilySponsorshipRequest({
     required int userId,
     required int numberOfChildren,
-    // required int FamilyBookNumber,
-
+    required int FamilyBookNumber,
     required int sectorId,
-    required String landLineNumber,
+    required String? landLineNumber,
     required String address,
     required String housingCondition,
     required String housingType,
@@ -33,8 +32,7 @@ class CreateFamilySponsorshipRequestCubit extends Cubit<CreateFamilySponsorshipR
 
     Map<String, dynamic> requestData = {
       "UserID": userId,
-      // "FamilyBookNumber": FamilyBookNumber,
-
+      "FamilyBookNumber": FamilyBookNumber,
       "NumberOfChildren": numberOfChildren,
       "SectorID": sectorId,
       "LandLineNumber": landLineNumber,

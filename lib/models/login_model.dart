@@ -1,22 +1,4 @@
-// class LoginModel {
-//   late String message;
-//   late User user;
-//   late String token;
-//   late String token_type;
-//   late Role role;
-//   // late Permissions permissions;
-//
-//
-//   LoginModel.fromJson(Map<String, dynamic> json) {
-//     message = json['message'];
-//     user = (json['user'] != null ? User.fromJson(json['user']): null)!;
-//     token = json['token'];
-//     token_type = json['token_type'];
-//     role = (json['role'] != null ? Role.fromJson(json['role']): null)!;
-//     // permissions = (json['permissions'] != null ? Permissions.fromJson(json['permissions']): null)!;
-//
-//   }
-// }
+
 class LoginModel {
   late String message;
   late User user;

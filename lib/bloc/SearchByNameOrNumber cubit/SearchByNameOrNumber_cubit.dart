@@ -25,7 +25,7 @@ class SearchByNameOrNumberCubit extends Cubit<SearchByNameOrNumberState>{
     ).then(
             (value){
           searchByNameOrNumberModel=SearchByNameOrNumberModel.fromJson(value.data);
-          print(value.data);
+          // print(value.data);
 
 
 
