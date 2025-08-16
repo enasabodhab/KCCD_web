@@ -89,7 +89,8 @@ Widget buildCustomTableRow({
     decoration: BoxDecoration(
       border: Border.all(color: Colors.teal.shade100),
     ),
-    child: Row(children: cells),
+    child:
+    Row(children: cells),
   );
 }
 class CustomTableCell extends StatelessWidget {

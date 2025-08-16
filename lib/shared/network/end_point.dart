@@ -2,7 +2,7 @@ import '../../Save_thing.dart';
 
 
 
-const BaseUrl = 'http://192.168.1.104:8000/api/';
+const BaseUrl = 'http://127.0.0.1:8000/api/';
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
@@ -32,21 +32,39 @@ const AssignTaskToVolunteers='AssignTaskToVolunteers';
 const DeleteTask='DeleteTask';
 const GetTaskByID='GetTaskByID';
 const GetVolunteerTasksForAdmin='GetVolunteerTasksForAdmin';
-const SearchByNameOrNumber='SearchByNameOrNumber';
-const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
-
-
-
-
-
-
-
-
 
 
 
 
 
 /////////////// الكفالة
+const SearchByNameOrNumber='SearchByNameOrNumber';
+const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
+const GetAllSponsorshipRequests='GetAllSponsorshipRequests';
+const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
+const ActivateDetection='ActivateDetection';
+// const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
+// const GetAllSponsorshipRequests='GetAllSponsorshipRequests';
+// const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
+//
+
+
 const String GetAllFamilies = "GetAllFamilies";
 const String GetFamilyByID='GetFamilyByID';
+
+
+
+
+
+
+
+
+
+/////////////////////  المكتبة
+const String ShowRequestSubscription = "subscription/requests";
+const String deleteRequestSubscription = "subscription/delete";
+const String ApproveRequestSubscription = "subscription/approve";
+
+const String showSubscribeUsersInLibrary = "subscriptions";
+const String cancelSubscribeForUser = "subscriptions/cancel";
+const String renewSubscribeForUser = "subscriptions/renew";

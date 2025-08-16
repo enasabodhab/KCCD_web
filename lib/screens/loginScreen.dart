@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../bloc/login cubit/login_cubit.dart';
 import '../bloc/login cubit/login_state.dart';
 import '../component/components.dart';
+import 'Library Admin/LibraryAdminHomeScreen.dart';
 import 'Sponsorship Admin/SponsorshipAdminSidbarScreen.dart';
 import 'Super Admin/SuperAdminAddAdmin1.dart';
 import 'Super Admin/SuperAdminHomeScreen.dart';
@@ -204,8 +205,16 @@ class _LoginScreenState extends State<LoginScreen> {
           }else if(state.loginModel.roles.first.RoleID==2){
             if(state.loginModel.user.KCCDProgramID==1){
               Navigat_To(context, VolunteerAdminSidbarScreen());
+              saveThing.program_Id=1;
+
             }else if(state.loginModel.user.KCCDProgramID==2){
               Navigat_To(context, SponsorshipAdminSidebarScreen());
+              saveThing.program_Id=2;
+
+            }else if(state.loginModel.user.KCCDProgramID==5){
+              Navigat_To(context, LibraryAdminhomescreen());
+              saveThing.program_Id=5;
+
             }
 
           }
@@ -327,63 +336,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   SizedBox(height: 30),
 
-                  // ElevatedButton(
-                  //   onPressed: isLoading
-                  //       ? null
-                  //       : () async {
-                  //     if (formKey.currentState!.validate()) {
-                  //       setState(() => isLoading = true);
-                  //       await Future.delayed(Duration(seconds: 1));
-                  //
-                  //       final password = passwordController.text;
-                  //       setState(() => isLoading = false);
-                  //
-                  //       if (password == '111111') {
-                  //         Navigat_To(context, SponsorshipAdminSidebarScreen());
-                  //       } else if (password == '222222') {
-                  //         Navigat_To(context, Superadminhomescreen());
-                  //
-                  //       } else {
-                  //         ScaffoldMessenger.of(context).showSnackBar(
-                  //           SnackBar(
-                  //             content: Text("كلمة المرور غير صحيحة"),
-                  //             backgroundColor: Colors.red.shade600,
-                  //             behavior: SnackBarBehavior.floating,
-                  //             shape: RoundedRectangleBorder(
-                  //               borderRadius: BorderRadius.circular(10),
-                  //             ),
-                  //           ),
-                  //         );
-                  //       }
-                  //     }
-                  //   },
-                  //   style: ElevatedButton.styleFrom(
-                  //     backgroundColor: ConstColors.orange,
-                  //     foregroundColor: Colors.white,
-                  //     padding: EdgeInsets.symmetric(vertical: 16),
-                  //     elevation: 4,
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(10),
-                  //     ),
-                  //     shadowColor: ConstColors.orange.withOpacity(0.3),
-                  //   ),
-                  //   child: isLoading
-                  //       ? SizedBox(
-                  //     height: 20,
-                  //     width: 20,
-                  //     child: CircularProgressIndicator(
-                  //       strokeWidth: 2,
-                  //       valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                  //     ),
-                  //   )
-                  //       : Text(
-                  //     ConstStrings.loginTitle,
-                  //     style: TextStyle(
-                  //       fontSize: 16,
-                  //       fontWeight: FontWeight.bold,
-                  //     ),
-                  //   ),
-                  // ),
+
                   ConditionalBuilder(
                     condition: state is! LoginLodingState,
                     builder: (context) => ElevatedButton(

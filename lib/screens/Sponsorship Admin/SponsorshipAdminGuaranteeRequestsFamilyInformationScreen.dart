@@ -1,120 +1,159 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kccd_web/bloc/GetSponsorshipRequestByID%20cubit/GetSponsorshipRequestByID_cubit.dart';
 import 'package:kccd_web/constant/strings.dart';
-import '../../bloc/FamilyinformationinthesponsorshipRequests/GetFamilyByIdCubit.dart';
-import '../../bloc/FamilyinformationinthesponsorshipRequests/GetFamilyByIdState.dart';
+import '../../bloc/GetSponsorshipRequestByID cubit/GetSponsorshipRequestByID_state.dart';
 import '../../component/card_component.dart';
+import '../../constant/colors.dart';
 import '../../models/FamilyinformationinthesponsorshipRequestsModel.dart';
 
 class SponsorshipAdminGuaranteeRequestsFamilyInformationScreen extends StatelessWidget {
-  final int familyId;
-  const SponsorshipAdminGuaranteeRequestsFamilyInformationScreen({super.key, required this.familyId});
+  final int requestId;
+  const SponsorshipAdminGuaranteeRequestsFamilyInformationScreen({super.key, required this.requestId});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => GetFamilyByIdCubit()..fetchFamilyById(familyId),
+      create: (_) => GetSponsorshipRequestByIDCubit()..getSponsorshipRequestByID(SponsorshipRequestByID: requestId),
       child: Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
           appBar: AppBar(
             title: const Text("ملف العائلة", style: TextStyle(fontSize: 20)),
           ),
-          body: BlocBuilder<GetFamilyByIdCubit, GetFamilyByIdState>(
+          body: BlocBuilder<GetSponsorshipRequestByIDCubit, GetSponsorshipRequestByIDState>(
             builder: (context, state) {
-              if (state is GetFamilyByIdLoading) {
-                return const Center(child: CircularProgressIndicator());
-              } else if (state is GetFamilyByIdError) {
-                return Center(child: Text(state.error));
-              } else if (state is GetFamilyByIdSuccess) {
-                final family = state.familyData.family;
+                if (state is GetSponsorshipRequestByIDSuccessState) {
 
-                if (family == null) {
-                  return const Center(child: Text("لا توجد بيانات للعائلة"));
+                  String localizeMotherHealthStatus(String? status) {
+                    switch (status?.trim()) {
+                      case 'سليم':
+                        return 'سليمة';
+                      case 'متوفي':
+                        return 'متوفية';
+                      case 'ذو إعاقة حركية':
+                        return 'ذات إعاقة حركية';
+                      case 'كبير في السن':
+                        return 'كبيرة في السن';
+                      case 'مريض مرض خطير':
+                        return 'مريضة مرض خطير';
+                      case 'مريض مرض بسيط':
+                        return 'مريضة مرض بسيط';
+                        default:
+                        return status ?? '';
+                    }
+                  }
+                  String localizeMothercauseOfDeath(String? status) {
+                    switch (status?.trim()) {
+                      case 'شهيد':
+                        return 'شهيدة';
+                      case 'وفاة طبيعية':
+                        return 'وفاة طبيعية';
+
+                      default:
+                        return status ?? '';
+                    }
+                  }
+
+
+
+                return   ConditionalBuilder(
+                  condition:  state is! GetSponsorshipRequestByIDLoadingState,
+                  builder: (context) {
+                    final model =GetSponsorshipRequestByIDCubit.get(context).getSponsorshipRequestByIDModel;
+                    return  Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: ListView(
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: buildInfoCard(
+                                  title: ConstStrings.FamilyInformation,
+                                  icon: Icons.family_restroom,
+                                  children: [
+                                    buildInfoRow(Icons.person, ConstStrings.MotherName,model.sponsorshipRequest.familyMembers[0].threePartName),
+                                    buildInfoRow(Icons.family_restroom, ConstStrings.MaritalStatus, model.sponsorshipRequest.familyMembers[0].maritalStatus??''),
+                                    buildInfoRow(
+                                      Icons.heart_broken_outlined,
+                                      ConstStrings.healthStatuOfMother,
+                                      localizeMotherHealthStatus(model.sponsorshipRequest.familyMembers[0].healthStatus),
+                                    ),
+                                    if (model.sponsorshipRequest.familyMembers[0].healthStatus=='متوفي')
+                                    buildInfoRow(Icons.heart_broken_outlined, ConstStrings.causeOfDeath, localizeMothercauseOfDeath(model.sponsorshipRequest.familyMembers[0].causeOfDeath)),
+
+                                    buildInfoRow(Icons.numbers, ConstStrings.NationalIDforMother, model.sponsorshipRequest.familyMembers[0].nationalNumber),
+                                    const Divider(),
+                                    buildInfoRow(Icons.person, ConstStrings.FatherName, model.sponsorshipRequest.familyMembers[1].threePartName),
+                                    buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather, model.sponsorshipRequest.familyMembers[1].healthStatus??''),
+                                    if (model.sponsorshipRequest.familyMembers[1].healthStatus=='متوفي')
+
+                                    buildInfoRow(Icons.heart_broken_outlined, ConstStrings.causeOfDeath, model.sponsorshipRequest.familyMembers[1].causeOfDeath??''),
+
+                                    buildInfoRow(Icons.numbers, ConstStrings.NationalIDforFather, model.sponsorshipRequest.familyMembers[1].nationalNumber??''),
+                                    const Divider(),
+                                    buildInfoRow(Icons.child_care, ConstStrings.NumberOfChildren, model.sponsorshipRequest.numberOfChildren.toString()),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    buildInfoCard(
+                                      title: ConstStrings.ProviderAndGuardianInformation,
+                                      icon: Icons.people_outline,
+                                      children: [
+                                        buildInfoRow(Icons.person, ConstStrings.Provider, model.sponsorshipRequest.sponsorName),
+                                        buildInfoRow(Icons.people_alt_outlined, ConstStrings.ProviderKinship, model.sponsorshipRequest.sponsorRelationshipType),
+                                        buildInfoRow(Icons.person, ConstStrings.Guardian, model.sponsorshipRequest.trusteeName),
+                                        buildInfoRow(Icons.people_alt_outlined, ConstStrings.GuardianKinship,model.sponsorshipRequest.trusteeRelationshipType),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 20),
+                                    buildInfoCard(
+                                      title: ConstStrings.ContactInformation,
+                                      icon: Icons.phone,
+                                      children: [
+                                        buildInfoRow(Icons.phone, ConstStrings.landlinePhoneNumber,model.sponsorshipRequest.landLineNumber??'لا يوجد'),
+                                        buildInfoRow(Icons.call, ConstStrings.mobileNumberOfGuardian, model.sponsorshipRequest.userPhoneNumber),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          buildInfoCard(
+                            title: ConstStrings.HousingInformation,
+                            icon: Icons.house,
+                            children: [
+                              buildInfoRow(Icons.location_on, ConstStrings.PlaceOfResidence, model.sponsorshipRequest.address),
+                              buildInfoRow(Icons.location_city, ConstStrings.sector, model.sponsorshipRequest.sectorId.toString()),
+                              buildInfoRow(Icons.house_outlined, ConstStrings.HousingStatus, model.sponsorshipRequest.housingCondition),
+                              buildInfoRow(Icons.apartment, ConstStrings.NatureHfHousing, model.sponsorshipRequest.housingType),
+                            ],
+                          ),
+                          const SizedBox(height: 80),
+                        ],
+                      ),
+                    );
+                  },
+                  fallback:(contex)=>Center(child: CircularProgressIndicator(color: ConstColors.darkBlue ,)) ,
+
+
+                );
+
+
+
+              }
+                else {
+                  return const Center(child: CircularProgressIndicator());
                 }
 
-                // البحث عن الأم والأب بطريقة أكثر أماناً
-                final mother = family.familyMembers?.firstWhere(
-                      (m) => m.relationshipType == "الأم",
-                  orElse: () => FamilyMember(),
-                );
-
-                final father = family.familyMembers?.firstWhere(
-                      (m) => m.relationshipType == "الأب",
-                  orElse: () => FamilyMember(),
-                );
-
-                return Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: ListView(
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: buildInfoCard(
-                              title: ConstStrings.FamilyInformation,
-                              icon: Icons.family_restroom,
-                              children: [
-                                buildInfoRow(Icons.person, ConstStrings.MotherName, mother?.threePartName ?? 'غير معروف'),
-                                buildInfoRow(Icons.family_restroom, ConstStrings.MaritalStatus, mother?.maritalStatus ?? 'غير معروف'),
-                                buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother, mother?.healthStatus ?? 'غير معروف'),
-                                buildInfoRow(Icons.numbers, ConstStrings.NationalIDforMother, mother?.nationalNumber ?? 'غير معروف'),
-                                const Divider(),
-                                buildInfoRow(Icons.person, ConstStrings.FatherName, father?.threePartName ?? 'غير معروف'),
-                                buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather, father?.healthStatus ?? 'غير معروف'),
-                                buildInfoRow(Icons.numbers, ConstStrings.NationalIDforFather, father?.nationalNumber ?? 'غير معروف'),
-                                const Divider(),
-                                buildInfoRow(Icons.child_care, ConstStrings.NumberOfChildren, family.numberOfChildren?.toString() ?? '0'),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                buildInfoCard(
-                                  title: ConstStrings.ProviderAndGuardianInformation,
-                                  icon: Icons.people_outline,
-                                  children: [
-                                    buildInfoRow(Icons.person, ConstStrings.Provider, family.trusteeName ?? 'غير معروف'),
-                                    buildInfoRow(Icons.people_alt_outlined, ConstStrings.ProviderKinship, 'غير معروف'),
-                                    buildInfoRow(Icons.person, ConstStrings.Guardian, family.trusteeName ?? 'غير معروف'),
-                                    buildInfoRow(Icons.people_alt_outlined, ConstStrings.GuardianKinship, 'غير معروف'),
-                                  ],
-                                ),
-                                const SizedBox(height: 20),
-                                buildInfoCard(
-                                  title: ConstStrings.ContactInformation,
-                                  icon: Icons.phone,
-                                  children: [
-                                    buildInfoRow(Icons.phone, ConstStrings.landlinePhoneNumber, family.landLineNumber ?? 'غير معروف'),
-                                    buildInfoRow(Icons.call, ConstStrings.mobileNumberOfGuardian, family.userPhoneNumber ?? 'غير معروف'),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      buildInfoCard(
-                        title: ConstStrings.HousingInformation,
-                        icon: Icons.house,
-                        children: [
-                          buildInfoRow(Icons.location_on, ConstStrings.PlaceOfResidence, family.address ?? 'غير معروف'),
-                          buildInfoRow(Icons.location_city, ConstStrings.sector, family.sectorId?.toString() ?? 'غير معروف'),
-                          buildInfoRow(Icons.house_outlined, ConstStrings.HousingStatus, family.housingCondition ?? 'غير معروف'),
-                          buildInfoRow(Icons.apartment, ConstStrings.NatureHfHousing, family.housingType ?? 'غير معروف'),
-                        ],
-                      ),
-                      const SizedBox(height: 80),
-                    ],
-                  ),
-                );
-              }
-
-              return const SizedBox.shrink();
             },
           ),
         ),
