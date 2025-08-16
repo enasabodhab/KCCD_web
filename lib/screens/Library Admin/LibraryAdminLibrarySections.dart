@@ -1,233 +1,19 @@
-// import 'package:flutter/material.dart';
-// import '../../component/dialog_component.dart';
-// import '../../component/tableComponents.dart';
-// import '../../constant/colors.dart';
-// import 'SectionBooksScreen.dart';
-//
-// class LibrarySectionsScreen extends StatefulWidget {
-//   const LibrarySectionsScreen({super.key});
-//
-//   @override
-//   State<LibrarySectionsScreen> createState() => _LibrarySectionsScreenState();
-// }
-//
-// class _LibrarySectionsScreenState extends State<LibrarySectionsScreen> {
-//   final List<Map<String, dynamic>> sections = [
-//     {
-//       'title': 'الكتب العلمية',
-//       'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-//       'booksCount': 120,
-//     },
-//     {
-//       'title': 'الكتب الأدبية',
-//       'description': 'روايات وقصص من الأدب العربي والعالمي.',
-//       'booksCount': 95,
-//     },
-//     {
-//       'title': 'كتب البرمجة والتقنية',
-//       'description': 'لغات برمجة مثل Python، Java وFlutter.',
-//       'booksCount': 60,
-//     },
-//     {
-//       'title': 'كتب الأطفال',
-//       'description': 'قصص مصورة وتعليمية للأطفال.',
-//       'booksCount': 80,
-//     },
-//   ];
-//
-//   List<Map<String, dynamic>> filteredSections = [];
-//
-//   final TextEditingController titleController = TextEditingController();
-//   final TextEditingController descController = TextEditingController();
-//   final TextEditingController searchController = TextEditingController();
-//
-//   @override
-//   void initState() {
-//     super.initState();
-//     filteredSections = List.from(sections);
-//   }
-//
-//   void _filterSections(String query) {
-//     setState(() {
-//       filteredSections = sections.where((section) {
-//         return section['title'].toString().contains(query) ||
-//             section['description'].toString().contains(query);
-//       }).toList();
-//     });
-//   }
-//
-//   void _showAddSectionDialog() {
-//     titleController.clear();
-//     descController.clear();
-//
-//     showCustomDialog(
-//       context: context,
-//       title: 'إضافة قسم جديد',
-//       customWidth: 400,
-//       customHeight: 300,
-//       contentBuilder: (_) => [
-//         TextFormField(
-//           controller: titleController,
-//           decoration: const InputDecoration(
-//             labelText: 'اسم القسم',
-//             border: OutlineInputBorder(),
-//           ),
-//         ),
-//         const SizedBox(height: 16),
-//         TextFormField(
-//           controller: descController,
-//           decoration: const InputDecoration(
-//             labelText: 'وصف القسم',
-//             border: OutlineInputBorder(),
-//           ),
-//         ),
-//       ],
-//       primaryButtonText: 'إضافة',
-//       primaryButtonIcon: Icons.add,
-//       primaryButtonAction: () {
-//         setState(() {
-//           sections.add({
-//             'title': titleController.text,
-//             'description': descController.text,
-//             'booksCount': 0,
-//           });
-//           _filterSections(searchController.text);
-//         });
-//         Navigator.of(context).pop();
-//       },
-//       secondaryButtonText: 'إلغاء',
-//       secondaryButtonIcon: Icons.close,
-//       secondaryButtonAction: () => Navigator.pop(context),
-//     );
-//   }
-//
-//   void _deleteSection(int index) {
-//     showCustomDialog(
-//       context: context,
-//       title: "تأكيد الحذف",
-//       customHeight: 250,
-//       customWidth: 300,
-//       contentBuilder: (_) => [
-//         const Text("هل أنت متأكد من حذف هذا القسم؟"),
-//       ],
-//       primaryButtonText: "حذف",
-//       primaryButtonIcon: Icons.delete,
-//       primaryButtonAction: () {
-//         setState(() {
-//           sections.removeAt(index);
-//           _filterSections(searchController.text);
-//         });
-//         Navigator.of(context).pop();
-//       },
-//       secondaryButtonText: "إلغاء",
-//       secondaryButtonIcon: Icons.cancel,
-//       secondaryButtonAction: () {
-//         Navigator.of(context).pop();
-//       },
-//     );
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Directionality(
-//       textDirection: TextDirection.rtl,
-//       child: Scaffold(
-//         appBar: AppBar(
-//           title: const Text("أقسام المكتبة", style: TextStyle(fontWeight: FontWeight.bold)),
-//           backgroundColor: ConstColors.darkBlue,
-//           actions: [
-//             IconButton(
-//               onPressed: _showAddSectionDialog,
-//               icon: const Icon(Icons.add),
-//               tooltip: 'إضافة قسم جديد',
-//             )
-//           ],
-//         ),
-//         body: Padding(
-//           padding: const EdgeInsets.all(16),
-//           child: Align(
-//             alignment: Alignment.centerLeft,
-//             child: SizedBox(
-//               width: 750, // العرض الثابت لكل من مربع البحث والجدول
-//               child: Column(
-//                 crossAxisAlignment: CrossAxisAlignment.start,
-//                 children: [
-//                   // مربع البحث
-//                   TextField(
-//                     controller: searchController,
-//                     onChanged: _filterSections,
-//                     decoration: InputDecoration(
-//                       prefixIcon: const Icon(Icons.search),
-//                       hintText: 'ابحث عن قسم...',
-//                       filled: true,
-//                       fillColor: Colors.grey[100],
-//                       border: OutlineInputBorder(
-//                         borderRadius: BorderRadius.circular(10),
-//                         borderSide: BorderSide.none,
-//                       ),
-//                     ),
-//                   ),
-//                   const SizedBox(height: 20),
-//                   buildCustomTableHeader([
-//                     CustomTableCell(text: "اسم التصنيف", textColor: ConstColors.darkBlue),
-//                     CustomTableCell(text: "وصف التصنيف", textColor: ConstColors.darkBlue),
-//                     CustomTableCell(text: "عدد الكتب", textColor: ConstColors.darkBlue),
-//                     CustomTableCell(text: "", isIcon: true),
-//                     CustomTableCell(text: "", isIcon: true),
-//                   ]),
-//                   const SizedBox(height: 8),
-//                   ...filteredSections.asMap().entries.map((entry) {
-//                     final index = entry.key;
-//                     final section = entry.value;
-//                     return buildCustomTableRow(
-//                       cells: [
-//                         CustomTableCell(text: section['title']),
-//                         CustomTableCell(text: section['description']),
-//                         CustomTableCell(text: section['booksCount'].toString()),
-//                         CustomTableCell(
-//                           isIcon: true,
-//                           child: SizedBox(
-//                             width: 60,
-//                             child: IconButton(
-//                               icon: const Icon(Icons.visibility, color: ConstColors.orange),
-//                               tooltip: "عرض التفاصيل",
-//                               onPressed: () {
-//                                 Navigator.push(
-//                                   context,
-//                                   MaterialPageRoute(
-//                                     builder: (_) => SectionBooksScreen(sectionTitle: section['title']),
-//                                   ),
-//                                 );
-//                               },
-//                             ),
-//                           ),
-//                         ),
-//                         CustomTableCell(
-//                           isIcon: true,
-//                           child: Tooltip(
-//                             message: "حذف القسم",
-//                             child: IconButton(
-//                               icon: const Icon(Icons.delete, color: Colors.red),
-//                               onPressed: () => _deleteSection(index),
-//                             ),
-//                           ),
-//                         ),
-//                       ],
-//                     );
-//                   }).toList(),
-//                 ],
-//               ),
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../Save_thing.dart';
+import '../../bloc/AddLibrarySection cubit/AddLibrarySectionState.dart';
+import '../../bloc/AddLibrarySection cubit/Addlibrary_section_cubit.dart';
+import '../../bloc/AllSectionsLibrary/AllSectionsCubit.dart';
+import '../../bloc/AllSectionsLibrary/AllSectionsState.dart';
+import '../../bloc/DeleteSection/DeleteSectionCubit.dart';
+import '../../bloc/DeleteSection/DeleteSectionState.dart';
+import '../../component/button_component.dart';
+import '../../component/components.dart';
 import '../../component/dialog_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
+import '../../models/DeleteSectionModel.dart';
 import 'SectionBooksScreen.dart';
 
 class LibrarySectionsScreen extends StatefulWidget {
@@ -238,225 +24,275 @@ class LibrarySectionsScreen extends StatefulWidget {
 }
 
 class _LibrarySectionsScreenState extends State<LibrarySectionsScreen> {
-  // ... (بقية المتغيرات والدوال تبقى كما هي)
-  final List<Map<String, dynamic>> sections = [
-    {
-      'title': 'الكتب العلمية',
-      'description': 'كتب في الفيزياء والكيمياء والرياضيات.',
-      'booksCount': 120,
-    },
-    {
-      'title': 'الكتب الأدبية',
-      'description': 'روايات وقصص من الأدب العربي والعالمي.',
-      'booksCount': 95,
-    },
-    {
-      'title': 'كتب البرمجة والتقنية',
-      'description': 'لغات برمجة مثل Python، Java وFlutter.',
-      'booksCount': 60,
-    },
-    {
-      'title': 'كتب الأطفال',
-      'description': 'قصص مصورة وتعليمية للأطفال.',
-      'booksCount': 80,
-    },
-  ];
-
-  List<Map<String, dynamic>> filteredSections = [];
-
-  final TextEditingController titleController = TextEditingController();
-  final TextEditingController descController = TextEditingController();
-  final TextEditingController searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
 
   @override
-  void initState() {
-    super.initState();
-    filteredSections = List.from(sections);
-  }
-
-  void _filterSections(String query) {
-    setState(() {
-      filteredSections = sections.where((section) {
-        return section['title'].toString().contains(query) ||
-            section['description'].toString().contains(query);
-      }).toList();
-    });
-  }
-
-  void _showAddSectionDialog() {
-    titleController.clear();
-    descController.clear();
-
-    showCustomDialog(
-      context: context,
-      title: 'إضافة قسم جديد',
-      customWidth: 400,
-      customHeight: 300,
-      contentBuilder: (_) => [
-        TextFormField(
-          controller: titleController,
-          decoration: const InputDecoration(
-            labelText: 'اسم القسم',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        const SizedBox(height: 16),
-        TextFormField(
-          controller: descController,
-          decoration: const InputDecoration(
-            labelText: 'وصف القسم',
-            border: OutlineInputBorder(),
-          ),
-        ),
-      ],
-      primaryButtonText: 'إضافة',
-      primaryButtonIcon: Icons.add,
-      primaryButtonAction: () {
-        setState(() {
-          sections.add({
-            'title': titleController.text,
-            'description': descController.text,
-            'booksCount': 0,
-          });
-          _filterSections(searchController.text);
-        });
-        Navigator.of(context).pop();
-      },
-      secondaryButtonText: 'إلغاء',
-      secondaryButtonIcon: Icons.close,
-      secondaryButtonAction: () => Navigator.pop(context),
-    );
-  }
-
-  void _deleteSection(int index) {
-    showCustomDialog(
-      context: context,
-      title: "تأكيد الحذف",
-      customHeight: 250,
-      customWidth: 300,
-      contentBuilder: (_) => [
-        const Text("هل أنت متأكد من حذف هذا القسم؟"),
-      ],
-      primaryButtonText: "حذف",
-      primaryButtonIcon: Icons.delete,
-      primaryButtonAction: () {
-        setState(() {
-          sections.removeAt(index);
-          _filterSections(searchController.text);
-        });
-        Navigator.of(context).pop();
-      },
-      secondaryButtonText: "إلغاء",
-      secondaryButtonIcon: Icons.cancel,
-      secondaryButtonAction: () {
-        Navigator.of(context).pop();
-      },
-    );
-  }
- @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text("أقسام المكتبة", style: TextStyle(fontWeight: FontWeight.bold)),
-          backgroundColor: ConstColors.darkBlue,
-          actions: [
-            IconButton(
-              onPressed: _showAddSectionDialog,
-              icon: const Icon(Icons.add),
-              tooltip: 'إضافة قسم جديد',
-            )
-          ],
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Align(
-            alignment: Alignment.topRight, // تغيير إلى topRight
-            child: SizedBox(
-              width: 750,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end, // تغيير إلى end
-                children: [
-                  SizedBox(
-                    width: 750,
-                    child: TextField(
-                      controller: searchController,
-                      onChanged: _filterSections,
-                      textAlign: TextAlign.right, // محاذاة النص لليمين
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search),
-                        hintText: 'ابحث عن قسم...',
-                        filled: true,
-                        fillColor: Colors.grey[100],
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                          borderSide: BorderSide.none,
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AllSectionsCubit()..getAllSections()),
+        BlocProvider(create: (context) => DeleteSectionCubit()),
+      ],
+      child: BlocConsumer<AllSectionsCubit, AllSectionsState>(
+        listener: (context, state) {},
+        builder: (context, state) {
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              appBar: AppBar(
+                title: const Text("أقسام المكتبة"),
+                automaticallyImplyLeading: false,
+              ),
+              body: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: 16,
+                      top: 10,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              width: 800,
+                              child: buildCustomTableHeader([
+                                CustomTableCell(
+                                    text: "اسم القسم",
+                                    textColor: ConstColors.darkBlue),
+                                CustomTableCell(
+                                    text: "وصف القسم",
+                                    textColor: ConstColors.darkBlue),
+                                CustomTableCell(
+                                    text: "عدد الكتب",
+                                    textColor: ConstColors.darkBlue),
+                                CustomTableCell(text: "", isIcon: true),
+                                CustomTableCell(text: "", isIcon: true),
+                              ]),
+                            ),
+                            const SizedBox(height: 7),
+                            SizedBox(
+                              width: 800,
+                              height: screenHeight * 0.74,
+                              child: ConditionalBuilder(
+                                condition: state is! AllSectionsLoadingState,
+                                builder: (context) {
+                                  final sections =
+                                      AllSectionsCubit.get(context)
+                                          .allSectionsModel
+                                          .sections;
+
+                                  if (sections.isEmpty) {
+                                    return const Center(
+                                      child: Text(
+                                        'لا توجد أقسام لعرضها',
+                                        style: TextStyle(
+                                          fontFamily: "Cairo",
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    );
+                                  }
+
+                                  return ListView.builder(
+                                    itemCount: sections.length,
+                                    itemBuilder: (context, index) {
+                                      final section = sections[index];
+                                      return buildCustomTableRow(
+                                        cells: [
+                                          CustomTableCell(
+                                              text: section.sectionName ?? ""),
+                                          CustomTableCell(
+                                              text: section.description ?? ""),
+                                          CustomTableCell(
+                                              text: section.booksCount.toString()),
+                                          CustomTableCell(
+                                            isIcon: true,
+                                            child: IconButton(
+                                              icon: const Icon(
+                                                Icons.visibility,
+                                                color: ConstColors.orange,
+                                              ),
+                                              onPressed: () {
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (_) =>
+                                                        SectionBooksScreen(
+                                                          sectionTitle: section.sectionName,
+                                                          sectionId: section.id,
+                                                        ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                          // ✅ تعديل زر الحذف ليعمل مع BlocProvider.value
+                                          CustomTableCell(
+                                            isIcon: true,
+                                            child: BlocProvider.value(
+                                              value: DeleteSectionCubit.get(context),
+                                              child: BlocConsumer<DeleteSectionCubit, DeleteSectionState>(
+                                                listener: (context, state) {
+                                                  if (state is DeleteSectionSuccessState) {
+                                                    Navigator.of(context).pop(); // إغلاق الـ Dialog
+                                                    showTopLeftSnackbar(
+                                                        context, state.deleteSectionModel.message);
+                                                    AllSectionsCubit.get(context).getAllSections();
+                                                  } else if (state is DeleteSectionErrorState) {
+                                                    Navigator.of(context).pop(); // إغلاق الـ Dialog
+                                                    showTopLeftSnackbar(context, state.error, isError: true);
+                                                  }
+                                                },
+                                                builder: (context, state) {
+                                                  return Tooltip(
+                                                    message: 'حذف القسم',
+                                                    child: IconButton(
+                                                      icon: const Icon(Icons.delete, color: Colors.red),
+                                                      onPressed: () {
+                                                        saveThing.sectionId = section.id;
+                                                        showCustomDialog(
+                                                          customHeight: 250,
+                                                          customWidth: 250,
+                                                          context: context,
+                                                          title: "تأكيد حذف القسم",
+                                                          contentBuilder: (_) => [
+                                                            const Text(
+                                                              "هل أنت متأكد أنك تريد حذف هذا القسم؟",
+                                                              style: TextStyle(fontSize: 16),
+                                                            ),
+                                                          ],
+                                                          primaryButtonText: "تأكيد",
+                                                          primaryButtonIcon: Icons.check,
+                                                          primaryButtonAction: () {
+                                                            DeleteSectionCubit.get(context).deleteSection();
+                                                          },
+                                                          secondaryButtonText: "تجاهل",
+                                                          secondaryButtonIcon: Icons.cancel,
+                                                          secondaryButtonAction: () {
+                                                            Navigator.of(context).pop();
+                                                          },
+                                                        );
+                                                      },
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+                                },
+                                fallback: (context) => const Center(
+                                  child: CircularProgressIndicator(
+                                      color: ConstColors.darkBlue),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Container(
-                      width: 750,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        border: Border.all(color: Colors.grey[300]!),
-                      ),
-                      child: Column(
-                        children: [
-                          // رأس الجدول
-                          buildCustomTableHeader([
-                            CustomTableCell(text: "اسم القسم", textColor: ConstColors.darkBlue),
-                            CustomTableCell(text: "وصف القسم", textColor: ConstColors.darkBlue),
-                            CustomTableCell(text: "عدد الكتب في القسم", textColor: ConstColors.darkBlue),
-                            CustomTableCell(text: "", isIcon: true),
-                            CustomTableCell(text: "", isIcon: true),
-                          ]),
-                          // محتوى الجدول
-                          ...filteredSections.asMap().entries.map((entry) {
-                            final index = entry.key;
-                            final section = entry.value;
-                            return buildCustomTableRow(
-                              cells: [
-                                CustomTableCell(text: section['title'],),
-                                CustomTableCell(text: section['description'],),
-                                CustomTableCell(text: section['booksCount'].toString(),),
-                                CustomTableCell(
-                                  isIcon: true,
-                                  child: IconButton(
-                                    icon: const Icon(Icons.visibility, color: ConstColors.orange),
-                                    onPressed: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) => SectionBooksScreen(sectionTitle: section['title']),
+
+                    // ✅ زر "إضافة قسم جديد"
+                    BlocProvider(
+                      create: (context) => AddSectionCubit(),
+                      child: BlocConsumer<AddSectionCubit, AddSectionState>(
+                        listener: (context, state) {
+                          if (state is AddSectionSuccessState) {
+                            Navigator.of(context).pop();
+                            AllSectionsCubit.get(context).getAllSections();
+                            showTopLeftSnackbar(context,
+                                "تم إضافة القسم بنجاح");
+                          } else if (state is AddSectionErrorState) {
+                            showTopLeftSnackbar(
+                                context, state.error, isError: true);
+                          }
+                        },
+                        builder: (context, state) {
+                          return Positioned(
+                            bottom: 16,
+                            left: 16,
+                            child: customButton(
+                              textColor: Colors.white,
+                              iconColor: Colors.white,
+                              color: ConstColors.orange,
+                              onPressed: () {
+                                final _formKey = GlobalKey<FormState>();
+                                final titleController = TextEditingController();
+                                final descController = TextEditingController();
+
+                                showCustomDialog(
+                                  context: context,
+                                  title: "إضافة قسم جديد",
+                                  contentBuilder: (setStateDialog) {
+                                    return [
+                                      SingleChildScrollView(
+                                        child: Form(
+                                          key: _formKey,
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              const SizedBox(height: 6),
+                                              Text(
+                                                "يرجى إدخال اسم القسم ووصفه.",
+                                                style: TextStyle(
+                                                    color: Colors.grey[600]),
+                                              ),
+                                              const SizedBox(height: 40),
+                                              buildTextFormField(
+                                                controller: titleController,
+                                                label: "اسم القسم",
+                                                keyboardType: TextInputType.text,
+                                              ),
+                                              const SizedBox(height: 20),
+                                              buildTextFormField(
+                                                controller: descController,
+                                                label: "وصف القسم",
+                                                keyboardType: TextInputType.text,
+                                              ),
+                                              const SizedBox(height: 30),
+                                            ],
+                                          ),
                                         ),
+                                      ),
+                                    ];
+                                  },
+                                  primaryButtonText: "حفظ",
+                                  primaryButtonIcon: Icons.save,
+                                  primaryButtonAction: () {
+                                    if (_formKey.currentState!.validate()) {
+                                      AddSectionCubit.get(context).addSection(
+                                        SectionName: titleController.text,
+                                        description: descController.text,
                                       );
-                                    },
-                                  ),
-                                ),
-                                CustomTableCell(
-                                  isIcon: true,
-                                  child: IconButton(
-                                    icon: const Icon(Icons.delete, color: Colors.red),
-                                    onPressed: () => _deleteSection(index),
-                                  ),
-                                ),
-                              ],
-                            );
-                          }).toList(),
-                        ],
+                                    }
+                                  },
+                                  secondaryButtonText: "تجاهل",
+                                  secondaryButtonIcon: Icons.cancel,
+                                  secondaryButtonAction: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                );
+                              },
+                              text: "إضافة قسم جديد",
+                              icon: Icons.add,
+                            ),
+                          );
+                        },
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

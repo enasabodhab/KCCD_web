@@ -2,7 +2,7 @@ import '../../Save_thing.dart';
 
 
 
-const BaseUrl = 'http://192.168.1.104:8000/api/';
+const BaseUrl = 'http://192.168.1.111:8000/api/';
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
@@ -34,8 +34,11 @@ const GetTaskByID='GetTaskByID';
 const GetVolunteerTasksForAdmin='GetVolunteerTasksForAdmin';
 const SearchByNameOrNumber='SearchByNameOrNumber';
 const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
-
-
+const String ADD_SECTION = 'library-sections/Add_Section';
+const GETALLSECTIONS = 'library-sections/Show_All_Section';
+const ShowOneBookByID='showOneBookByID';
+const DeleteBook='DeleteBook';
+const DeleteSection ='library-sections/deleteSection';
 
 
 

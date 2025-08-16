@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../bloc/login cubit/login_cubit.dart';
 import '../bloc/login cubit/login_state.dart';
 import '../component/components.dart';
+import 'Library Admin/LibraryAdminHomeScreen.dart';
 import 'Sponsorship Admin/SponsorshipAdminSidbarScreen.dart';
 import 'Super Admin/SuperAdminAddAdmin1.dart';
 import 'Super Admin/SuperAdminHomeScreen.dart';
@@ -198,9 +199,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
           print(state.loginModel.message);
           saveThing.token=state.loginModel.token;
-
           if(state.loginModel.roles.first.RoleID==1){
-            Navigat_To(context, Superadminhomescreen());
+            Navigat_To(context, LibraryAdminhomescreen());
           }else if(state.loginModel.roles.first.RoleID==2){
             if(state.loginModel.user.KCCDProgramID==1){
               Navigat_To(context, VolunteerAdminSidbarScreen());
