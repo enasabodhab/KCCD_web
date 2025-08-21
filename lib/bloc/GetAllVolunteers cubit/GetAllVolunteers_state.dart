@@ -1,11 +1,11 @@
-abstract class GetAllVolunteersStates{}
-class GetAllVolunteersInitialState extends GetAllVolunteersStates {}
+abstract class GetAllVolunteersState{}
+class GetAllVolunteersInitialState extends GetAllVolunteersState {}
 
-class GetAllVolunteersLoadingState extends GetAllVolunteersStates {}
+class GetAllVolunteersLoadingState extends GetAllVolunteersState {}
 
-class GetAllVolunteersSuccessState extends GetAllVolunteersStates {}
+class GetAllVolunteersSuccessState extends GetAllVolunteersState {}
 
-class GetAllVolunteersErrorState extends GetAllVolunteersStates {
+class GetAllVolunteersErrorState extends GetAllVolunteersState {
   final String error;
 
   GetAllVolunteersErrorState(this.error);

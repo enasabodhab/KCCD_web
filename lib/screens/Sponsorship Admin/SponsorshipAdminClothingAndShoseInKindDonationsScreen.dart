@@ -1,6 +1,10 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
+import '../../bloc/AddShop cubit/AddShop_cubit.dart';
+import '../../bloc/AddShop cubit/AddShop_state.dart';
 import '../../component/button_component.dart';
 import '../../component/components.dart';
 import '../../component/dialog_component.dart';
@@ -168,154 +172,242 @@ class SponsorshipAdminClothingAndShoseInKindDonationsScreen extends StatelessWid
             ),
           ),
         ),
-        Positioned(
-          bottom: 16,
-          left: 16,
-          child: customButton(
-            textColor:  Colors.white,
-            iconColor:  Colors.white,
-            color: ConstColors.orange,
-            onPressed: (){
-              final _formKey = GlobalKey<FormState>();
-              final StoreNameController = TextEditingController();
-              final AddresController = TextEditingController();
-              String? selectedTypeStore;
-              String? selectedTypeGender;
-              String? selectedTypeAge;
-
-
-
-
-              showCustomDialog(
-                context: context,
-                title: "إضافة محل جديد",
-                contentBuilder: (setStateDialog) {
-                  return [
-                    SingleChildScrollView(
-                      child: Form(
-                        key: _formKey,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 6),
-                            Text(
-                              "يرجى إدخال معلومات المحل الشريك:",
-                              style: TextStyle(color: Colors.grey[600]),
-                            ),
-                            const SizedBox(height: 40),
-
-                            buildTextFormField(
-                              prefixIcon: Icons.store_mall_directory_outlined,
-                              controller: StoreNameController,
-                              label:ConstStrings.StoreName,
-                              keyboardType: TextInputType.text,
-
-                            ),
-                            const SizedBox(height: 20),
-
-                            buildDropdownField(
-                              label:ConstStrings.TypeOfStore ,
-                              items: ['لباس', 'حذاء'],
-                              prefixIcon: Icons.checkroom,
-
-                              selectedValue: selectedTypeStore,
-                              onChanged: (value) {
-                                selectedTypeStore = value;
-                              },
-                            ),
-                            const SizedBox(height: 20),
-
-                            buildDropdownField(
-                              label:ConstStrings.Gender ,
-                              items: ['ذكر', 'أنثى'],
-                              prefixIcon: Icons.perm_identity,
-
-                              selectedValue: selectedTypeGender,
-                              onChanged: (value) {
-                                selectedTypeGender = value;
-                              },
-                            ),
-                            const SizedBox(height: 20),
-
-                            buildDropdownField(
-                              label:ConstStrings.age ,
-                              items: ['6-13', '14-20','20 و ما فوق','كل الأعمار'],
-                              prefixIcon: Icons.date_range,
-
-                              selectedValue: selectedTypeAge,
-                              onChanged: (value) {
-                                selectedTypeAge = value;
-                              },
-                            ),
-                            const SizedBox(height: 20),
-                            buildTextFormField(
-                              prefixIcon: Icons.location_on,
-
-                              controller: AddresController,
-                              label: ConstStrings.Address,
-                              keyboardType: TextInputType.text,
-                            ),
-
-
-                        // buildTextFormField(
-                            //   prefixIcon: Icons.people_outline,
-                            //
-                            //   controller: TaskDescriptionController,
-                            //   label: "اختر المتطوعين  ",
-                            //   keyboardType: TextInputType.text,
-                            // ),
-                            // GestureDetector(
-                            //   onTap: () {
-                            //     showVolunteerSelectionDialog(
-                            //       context: context,
-                            //       allVolunteers: [ "ليلى", "محمد", "سارة", "خالد", "ليلى", "محمد", "سارة", "خالد","أحمد", "ليلى", "محمد", "سارة", "خالد"], // استبدلها لاحقًا بالبيانات من API
-                            //       onSelected: (selected) {
-                            //         setStateDialog(() {
-                            //           volunteersController.text = "تم اختيار ${selected.length} متطوع${selected.length == 1 ? '' : 'ين'}";
-                            //           // volunteersController.text = selected.join(", ");
-                            //
-                            //         });
-                            //       },
-                            //     );
-                            //   },
-                            //   child: AbsorbPointer(
-                            //     child: buildTextFormField(
-                            //       prefixIcon: Icons.people_outline,
-                            //       controller: volunteersController,
-                            //       label: "اختر المتطوعين",
-                            //     ),
-                            //   ),
-                            // ),
-
-
-                            const SizedBox(height: 30),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ];
-                },
-
-                primaryButtonText: "حفظ",
-                primaryButtonIcon: Icons.save,
-                primaryButtonAction: () {
-                  if (_formKey.currentState!.validate()) {
-
-                  }
-                },
-
-                secondaryButtonText: "تجاهل",
-                secondaryButtonIcon: Icons.cancel,
-                secondaryButtonAction: () {
-                  Navigator.of(context).pop(); // إغلاق النافذة فقط
-                },
-              );
-
+        BlocProvider(
+          create: (context) => AddShopCubit(),
+          child: BlocConsumer<AddShopCubit,AddShopState>(
+            listener: (context, state) {
+              if (state is AddShopSuccessState) {
+                Navigator.of(context).pop();
+                showTopLeftSnackbar(context, AddShopCubit.get(context).addShopModel!.message);
+              }
+              if (state is AddShopErrorState) {
+                showTopLeftSnackbar(context, state.error, isError: true);
+              }
             },
-            text:ConstStrings.Add_Store ,
-            icon: Icons.add,
-          ),
+            builder: (context, state) {
+              return  Positioned(
+                bottom: 16,
+                left: 16,
+                child: customButton(
+                  textColor:  Colors.white,
+                  iconColor:  Colors.white,
+                  color: ConstColors.orange,
+                  onPressed: (){
+                    final _formKey = GlobalKey<FormState>();
+                    final StoreNameController = TextEditingController();
+                    final AddresController = TextEditingController();
+                    final PhoneNumberController = TextEditingController();
+                    final LandLineNumberController = TextEditingController();
+                    // String? selectedTypeStore;
+                    // String? selectedTypeGender;
+                    // String? selectedTypeAge;
 
+                    final Map<String, int> stoeTypes = {
+                      'لباس': 1,
+                      'حذاء': 2,
+                    };
+                    List<int> selectedStoreTypesIDs = [];
+
+                    var phoneMaskFormatter = MaskTextInputFormatter(
+                        mask: '009639########',
+                        filter: { "#": RegExp(r'[0-9]') },
+                        type: MaskAutoCompletionType.lazy
+                    );
+                    var LandLineNumberMaskFormatter = MaskTextInputFormatter(
+                        mask: '011#######',
+                        filter: { "#": RegExp(r'[0-9]') },
+                        type: MaskAutoCompletionType.lazy
+                    );
+                    showCustomDialog(
+                      context: context,
+                      title: "إضافة محل جديد",
+                      contentBuilder: (setStateDialog) {
+                        return [
+                          SingleChildScrollView(
+                            child: Form(
+                              key: _formKey,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    "يرجى إدخال معلومات المحل الشريك:",
+                                    style: TextStyle(color: Colors.grey[600]),
+                                  ),
+                                  const SizedBox(height: 40),
+
+
+                                  inputFormFieldWithIcon(
+                                      label: ConstStrings.StoreName,
+                                      controller: StoreNameController,
+                                      icon: Icons.store_mall_directory_outlined,
+                                      hint: ConstStrings.StoreName,
+
+                                      validator: (val) {
+                                        if (val == null || val.isEmpty) return "يرجى إدخال اسم المحل";
+                                        return null;
+
+                                      }
+                                  ),
+                                  const SizedBox(height: 20),
+
+                                  // buildDropdownField(
+                                  //   label:ConstStrings.TypeOfStore ,
+                                  //   items: ['لباس', 'حذاء'],
+                                  //   prefixIcon: Icons.checkroom,
+                                  //
+                                  //   selectedValue: selectedTypeStore,
+                                  //   onChanged: (value) {
+                                  //     selectedTypeStore = value;
+                                  //   },
+                                  // ),
+                                  MultiSelectDialog<int>(
+                                    context: context,
+                                    title: ConstStrings.TypeOfStore,
+                                    label: ConstStrings.TypeOfStore,
+                                    items: stoeTypes,
+                                    selectedValues: selectedStoreTypesIDs,
+                                    onSelectionChanged: (values) {
+                                      setStateDialog(() {
+                                        selectedStoreTypesIDs = values.cast<int>();
+                                      });
+                                    },
+                                    prefixIcon: Icons.checkroom,
+                                    chipColor: Colors.blue,
+                                  ),
+
+                                  // buildDropdownField(
+                                  //   label:ConstStrings.Gender ,
+                                  //   items: ['ذكر', 'أنثى'],
+                                  //   prefixIcon: Icons.perm_identity,
+                                  //
+                                  //   selectedValue: selectedTypeGender,
+                                  //   onChanged: (value) {
+                                  //     selectedTypeGender = value;
+                                  //   },
+                                  // ),
+                                  // const SizedBox(height: 20),
+                                  //
+                                  // buildDropdownField(
+                                  //   label:ConstStrings.age ,
+                                  //   items: ['6-13', '14-20','20 و ما فوق','كل الأعمار'],
+                                  //   prefixIcon: Icons.date_range,
+                                  //
+                                  //   selectedValue: selectedTypeAge,
+                                  //   onChanged: (value) {
+                                  //     selectedTypeAge = value;
+                                  //   },
+                                  // ),
+                                  const SizedBox(height: 20),
+
+                                  inputFormFieldWithIcon(
+                                      label: ConstStrings.Address,
+                                      controller: AddresController,
+                                      icon: Icons.location_on,
+                                      hint: ConstStrings.Address,
+
+                                      validator: (val) {
+                                        if (val == null || val.isEmpty) return "يرجى إدخال العنوان";
+                                        return null;
+
+                                      }
+                                  ),
+                                  const SizedBox(height: 20),
+
+                                  // inputFormFieldWithIcon(
+                                  //     label:  'رقم الموبايل',
+                                  //     controller: PhoneNumberController,
+                                  //     icon: Icons.phone,
+                                  //     hint:  'رقم الموبايل',
+                                  //
+                                  //     validator: (val) {
+                                  //       if (val == null || val.isEmpty) return "يرجى إدخال رقم الموبايل";
+                                  //       if (val.length != 14) return " رقم الموبايل يجب أن يحتوي 14 رقم";
+                                  //       return null;
+                                  //     }
+                                  // ),
+                                  inputFormFieldWithIcon(
+                                      label: '009639XXXXXXXXX',
+                                      controller: PhoneNumberController,
+                                      icon: Icons.phone,
+                                      hint: 'رقم الموبايل',
+                                      inputFormatters: [phoneMaskFormatter], // إضافة قناع الإدخال هنا
+                                      keyboardType: TextInputType.phone,
+                                      validator: (val) {
+                                        if (val == null || val.isEmpty) return "يرجى إدخال رقم الموبايل";
+                                        if (val.length != 14) return "رقم الموبايل يجب أن يحتوي 14 رقم";
+                                        if (!val.startsWith('009639')) return "يجب أن يبدأ الرقم بـ 009639";
+                                        return null;
+                                      }
+                                  ),
+                                  const SizedBox(height: 20),
+
+                                  inputFormFieldWithIcon(
+                                      label: "رقم الهاتف الأرضي إن وجد",
+                                      controller: LandLineNumberController,
+                                      icon: Icons.phone,
+                                      inputFormatters: [LandLineNumberMaskFormatter], // إضافة قناع الإدخال هنا
+
+                                      hint: "رقم الهاتف الأرضي إن وجد",
+
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return null; // رقم الهاتف الأرضي اختياري
+
+                                        }
+                                        if (value.length != 10) {
+                                          return 'يجب أن يتكون رقم الهاتف من 10 أرقام';
+                                        }
+                                        if (!value.startsWith('011')) return "يجب أن يبدأ الرقم بـ 011";
+
+                                        if (!RegExp(r'^[0-9]+$').hasMatch(value)) {
+                                          return 'يجب أن يحتوي رقم الهاتف على أرقام فقط';
+                                        }
+                                        return null;
+                                      }
+                                  ),
+
+
+
+
+
+                                  const SizedBox(height: 30),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ];
+                      },
+
+                      primaryButtonText: "حفظ",
+                      primaryButtonIcon: Icons.save,
+                      primaryButtonAction: () {
+                        if (_formKey.currentState!.validate()) {
+                          AddShopCubit.get(context).addShop(
+                              Types: selectedStoreTypesIDs,
+                              ShopName: StoreNameController.text,
+                              Address: AddresController.text,
+                              PhoneNumber: PhoneNumberController.text,
+                              LandLineNumber: LandLineNumberController.text);
+
+                        }
+                      },
+
+                      secondaryButtonText: "تجاهل",
+                      secondaryButtonIcon: Icons.cancel,
+                      secondaryButtonAction: () {
+                        Navigator.of(context).pop(); // إغلاق النافذة فقط
+                      },
+                    );
+
+                  },
+                  text:ConstStrings.Add_Store ,
+                  icon: Icons.add,
+                ),
+
+              );
+            },
+          ),
         ),
       ],
     );

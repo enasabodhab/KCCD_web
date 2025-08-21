@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/component/button_component.dart';
 
@@ -322,6 +323,55 @@ Widget infoDropdownFormField({
   );
 }
 
+// Widget inputFormFieldWithIcon({
+//   required String label,
+//   required TextEditingController controller,
+//   required IconData icon,
+//   String? hint,
+//   String? Function(String?)? validator,
+//   TextInputType keyboardType = TextInputType.text,
+// }) {
+//   return Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       // Text(label, style: GoogleFonts.cairo(fontSize: 13)),
+//       const SizedBox(height: 6),
+//       TextFormField(
+//         controller: controller,
+//         keyboardType: keyboardType,
+//         textDirection: TextDirection.rtl,
+//         validator: validator,
+//         style: const TextStyle(
+//           color: Colors.black,
+//           fontSize: 14,
+//         ),
+//         decoration: InputDecoration(
+//           labelText: hint,
+//           labelStyle: GoogleFonts.cairo(fontSize: 13),
+//           hintTextDirection: TextDirection.rtl,
+//           prefixIcon: Icon(icon, color: Colors.grey),
+//           filled: true,
+//           fillColor: ConstColors.darkWhite,
+//           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+//           enabledBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8),
+//             borderSide: BorderSide(color: Colors.grey.shade400),
+//           ),
+//           focusedBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8),
+//             borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+//           ),
+//           border: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8),
+//             borderSide: BorderSide(color: Colors.grey.shade400),
+//           ),
+//         ),
+//       ),
+//       const SizedBox(height: 20),
+//     ],
+//   );
+// }
+
 Widget inputFormFieldWithIcon({
   required String label,
   required TextEditingController controller,
@@ -329,17 +379,20 @@ Widget inputFormFieldWithIcon({
   String? hint,
   String? Function(String?)? validator,
   TextInputType keyboardType = TextInputType.text,
+  List<TextInputFormatter>? inputFormatters, // إضافة هذه الخاصية
+  void Function(String)? onChanged, // إضافة على سبيل الاحتياط
 }) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      // Text(label, style: GoogleFonts.cairo(fontSize: 13)),
       const SizedBox(height: 6),
       TextFormField(
         controller: controller,
         keyboardType: keyboardType,
         textDirection: TextDirection.rtl,
         validator: validator,
+        inputFormatters: inputFormatters, // استخدام inputFormatters هنا
+        onChanged: onChanged, // استخدام onChanged إذا أضفتها
         style: const TextStyle(
           color: Colors.black,
           fontSize: 14,
@@ -370,8 +423,6 @@ Widget inputFormFieldWithIcon({
     ],
   );
 }
-
-
 
 Widget yesNoSelector({
   required String label,

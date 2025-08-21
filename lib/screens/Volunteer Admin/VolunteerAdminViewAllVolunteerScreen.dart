@@ -172,7 +172,7 @@ class _VolunteerAdminViewAllVolunteerScreenState
 
             /// ✅ قائمة المتطوعين
             Expanded(
-              child: BlocBuilder<GetAllVolunteersCubit, GetAllVolunteersStates>(
+              child: BlocBuilder<GetAllVolunteersCubit, GetAllVolunteersState>(
                 builder: (context, state) {
                   return ConditionalBuilder(
                     condition: state is GetAllVolunteersSuccessState,

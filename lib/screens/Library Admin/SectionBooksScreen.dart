@@ -16,6 +16,10 @@ import '../../bloc/SearchBooks/SearchBooksState.dart';
 import '../../component/dialog_component.dart';
 import '../../models/ShowAllBooksModel.dart' as ShowAllBooks;
 import '../../shared/network/end_point.dart';
+import 'package:image_picker/image_picker.dart';
+
+import 'addBook.dart';
+
 
 class SectionBooksScreen extends StatefulWidget {
   final String sectionTitle;
@@ -40,6 +44,26 @@ class _SectionBooksScreenState extends State<SectionBooksScreen> {
   late AddBookCubit _addBookCubit;
   late DeleteBookCubit _deleteBookCubit;
   late SearchBooksCubit _searchBooksCubit;
+
+  final ImagePicker _imagePicker = ImagePicker();
+
+
+  File? image;
+
+  final ImagePicker picker = ImagePicker();
+
+
+
+
+
+  Future<void> pickImage() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    setState(() {
+      if (pickedFile != null) {
+        image = File(pickedFile.path);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -96,6 +120,15 @@ class _SectionBooksScreenState extends State<SectionBooksScreen> {
                   IconButton(
                     icon: const Icon(Icons.refresh),
                     onPressed: () => cubit.getAllBooks(widget.sectionId),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    onPressed:
+                    //     () {
+                    //   showAddBooksDialog(context);
+                    // },
+                    _showAddBookDialog,
+                    tooltip: 'إضافة كتاب جديد',
                   ),
                 ],
               ),
@@ -477,5 +510,556 @@ class _SectionBooksScreenState extends State<SectionBooksScreen> {
 
     overlay?.insert(overlayEntry);
     Future.delayed(const Duration(seconds: 3), () => overlayEntry.remove());
+  }
+
+  void _showAddBookDialog() {
+    final List<Map<String, dynamic>> newBooks = [];
+    final titleController = TextEditingController();
+    final descController = TextEditingController();
+    final authorController = TextEditingController();
+    final pagesController = TextEditingController();
+    String? selectedImagePath;
+    String reservationStatus = 'متاح';
+    String bookCondition = 'جيدة';
+
+    showCustomDialog(
+      context: context,
+      title: 'إضافة كتاب جديد',
+      customWidth: 550,
+      customHeight: 750,
+      contentBuilder: (setStateDialog) {
+        Future<void> _pickImage() async {
+          try {
+            final XFile? image = await _imagePicker.pickImage(source: ImageSource.gallery);
+            if (image != null) {
+              selectedImagePath = image.path;
+              setStateDialog(() {});
+            }
+          } catch (e) {
+            print("خطأ في اختيار الصورة: $e");
+          }
+        }
+
+        void addCurrentBook() {
+          if (titleController.text.trim().isEmpty || selectedImagePath == null) return;
+
+          newBooks.add({
+            'title': titleController.text.trim(),
+            'description': descController.text.trim(),
+            'author': authorController.text.trim(),
+            'pages': pagesController.text.trim(),
+            'reservation': reservationStatus,
+            'condition': bookCondition,
+            'image': selectedImagePath!,
+          });
+
+          titleController.clear();
+          descController.clear();
+          authorController.clear();
+          pagesController.clear();
+          selectedImagePath = null;
+          setStateDialog(() {});
+        }
+
+        return [
+          _buildImagePickerCard(),
+          const SizedBox(height: 20),
+          _buildBookInfoFields(titleController, descController, authorController, pagesController),
+          const SizedBox(height: 20),
+          _buildConditionDropdowns(
+            reservationStatus,
+            bookCondition,
+                (val) {
+              reservationStatus = val;
+              setStateDialog(() {});
+            },
+                (val) {
+              bookCondition = val;
+              setStateDialog(() {});
+            },
+          ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  icon: const Icon(Icons.add_circle_outline),
+                  label: const Text('إضافة كتاب آخر'),
+                  onPressed: () {
+                    addCurrentBook();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('تمت إضافة كتاب (${newBooks.length})'),
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: ConstColors.darkBlue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.save),
+                  label: const Text('حفظ الكتب'),
+                  onPressed: () {
+                    // if (titleController.text.trim().isNotEmpty && selectedImagePath != null) {
+                    //   addCurrentBook();
+                    // }
+                    //
+                    // if (newBooks.isNotEmpty) {
+                    //   setState(() {
+                    //     books.addAll(newBooks);
+                    //   });
+                    //   Navigator.of(context).pop();
+                    // } else {
+                    //   ScaffoldMessenger.of(context).showSnackBar(
+                    //     const SnackBar(
+                    //       content: Text('الرجاء إضافة كتاب واحد على الأقل'),
+                    //       duration: Duration(seconds: 2),
+                    //     ),
+                    //   );
+                    // }
+                  },
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: ConstColors.orange,
+                    side: BorderSide(color: ConstColors.orange),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (newBooks.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                'عدد الكتب الجاهزة للحفظ: ${newBooks.length}',
+                style: TextStyle(
+                  color: Colors.grey.shade600,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+        ];
+      },
+      primaryButtonText: 'حفظ الكتب',
+      primaryButtonIcon: Icons.save,
+      primaryButtonAction: () {
+        // if (titleController.text.trim().isNotEmpty && selectedImagePath != null) {
+        //   newBooks.add({
+        //     'title': titleController.text.trim(),
+        //     'description': descController.text.trim(),
+        //     'author': authorController.text.trim(),
+        //     'pages': pagesController.text.trim(),
+        //     'reservation': reservationStatus,
+        //     'condition': bookCondition,
+        //     'image': selectedImagePath!,
+        //   });
+        // }
+        //
+        // if (newBooks.isNotEmpty) {
+        //   setState(() {
+        //     books.addAll(newBooks);
+        //   });
+        //   Navigator.of(context).pop();
+        // }
+      },
+      secondaryButtonText: 'إلغاء',
+      secondaryButtonIcon: Icons.close,
+      secondaryButtonAction: () => Navigator.pop(context),
+    );
+  }
+  Widget _buildImagePickerCard(
+      ) {
+    return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Colors.grey.shade200),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: const [
+                Icon(Icons.image, color: ConstColors.darkBlue),
+                SizedBox(width: 8),
+                Text('غلاف الكتاب', style: TextStyle(fontWeight: FontWeight.bold)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (image != null)
+              Container(
+                height: 200, // ارتفاع ثابت
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: FittedBox(
+                    fit: BoxFit.contain, // سيظهر الصورة كاملة مع الحفاظ على النسب
+                    child: Image.file(image!),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.upload),
+                label: const Text('اختر صورة الغلاف'),
+                onPressed: pickImage,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: ConstColors.orange,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+//   void _showAddBookDialog() {
+//     final List<Map<String, dynamic>> newBooks = [];
+//     final titleController = TextEditingController();
+//     final descController = TextEditingController();
+//     final authorController = TextEditingController();
+//     final pagesController = TextEditingController();
+//     String? selectedImagePath;
+//     String reservationStatus = 'متاح';
+//     String bookCondition = 'جيدة';
+//
+//     showCustomDialog(
+//       context: context,
+//       title: 'إضافة كتاب جديد',
+//       customWidth: 550,
+//       customHeight: 750,
+//       contentBuilder: (setStateDialog) {
+//         Future<void> _pickImage() async {
+//           try {
+//             final XFile? image = await _imagePicker.pickImage(source: ImageSource.gallery);
+//             if (image != null) {
+//               selectedImagePath = image.path;
+//               setStateDialog(() {});
+//             }
+//           } catch (e) {
+//             print("خطأ في اختيار الصورة: $e");
+//           }
+//         }
+//
+//         void addCurrentBook() {
+//           if (titleController.text.trim().isEmpty || selectedImagePath == null) return;
+//
+//           newBooks.add({
+//             'title': titleController.text.trim(),
+//             'description': descController.text.trim(),
+//             'author': authorController.text.trim(),
+//             'pages': pagesController.text.trim(),
+//             'reservation': reservationStatus,
+//             'condition': bookCondition,
+//             'image': selectedImagePath!,
+//           });
+//
+//           titleController.clear();
+//           descController.clear();
+//           authorController.clear();
+//           pagesController.clear();
+//           selectedImagePath = null;
+//           setStateDialog(() {});
+//         }
+//
+//         return [
+//           _buildImagePickerCard(_pickImage, selectedImagePath, setStateDialog),
+//           const SizedBox(height: 20),
+//           _buildBookInfoFields(titleController, descController, authorController, pagesController),
+//           const SizedBox(height: 20),
+//           _buildConditionDropdowns(
+//             reservationStatus,
+//             bookCondition,
+//                 (val) {
+//               reservationStatus = val;
+//               setStateDialog(() {});
+//             },
+//                 (val) {
+//               bookCondition = val;
+//               setStateDialog(() {});
+//             },
+//           ),
+//           const SizedBox(height: 24),
+//           Row(
+//             children: [
+//               Expanded(
+//                 child: ElevatedButton.icon(
+//                   icon: const Icon(Icons.add_circle_outline),
+//                   label: const Text('إضافة كتاب آخر'),
+//                   onPressed: () {
+//                     addCurrentBook();
+//                     ScaffoldMessenger.of(context).showSnackBar(
+//                       SnackBar(
+//                         content: Text('تمت إضافة كتاب (${newBooks.length})'),
+//                         duration: const Duration(seconds: 2),
+//                       ),
+//                     );
+//                   },
+//                   style: ElevatedButton.styleFrom(
+//                     backgroundColor: ConstColors.darkBlue,
+//                     foregroundColor: Colors.white,
+//                     padding: const EdgeInsets.symmetric(vertical: 14),
+//                   ),
+//                 ),
+//               ),
+//               const SizedBox(width: 16),
+//               Expanded(
+//                 child: OutlinedButton.icon(
+//                   icon: const Icon(Icons.save),
+//                   label: const Text('حفظ الكتب'),
+//                   onPressed: () {
+//                     // if (titleController.text.trim().isNotEmpty && selectedImagePath != null) {
+//                     //   addCurrentBook();
+//                     // }
+//                     //
+//                     // if (newBooks.isNotEmpty) {
+//                     //   setState(() {
+//                     //     books.addAll(newBooks);
+//                     //   });
+//                     //   Navigator.of(context).pop();
+//                     // } else {
+//                     //   ScaffoldMessenger.of(context).showSnackBar(
+//                     //     const SnackBar(
+//                     //       content: Text('الرجاء إضافة كتاب واحد على الأقل'),
+//                     //       duration: Duration(seconds: 2),
+//                     //     ),
+//                     //   );
+//                     // }
+//                   },
+//                   style: OutlinedButton.styleFrom(
+//                     foregroundColor: ConstColors.orange,
+//                     side: BorderSide(color: ConstColors.orange),
+//                     padding: const EdgeInsets.symmetric(vertical: 14),
+//                   ),
+//                 ),
+//               ),
+//             ],
+//           ),
+//           if (newBooks.isNotEmpty)
+//             Padding(
+//               padding: const EdgeInsets.only(top: 12),
+//               child: Text(
+//                 'عدد الكتب الجاهزة للحفظ: ${newBooks.length}',
+//                 style: TextStyle(
+//                   color: Colors.grey.shade600,
+//                   fontWeight: FontWeight.bold,
+//                 ),
+//               ),
+//             ),
+//         ];
+//       },
+//       primaryButtonText: 'حفظ الكتب',
+//       primaryButtonIcon: Icons.save,
+//       primaryButtonAction: () {
+//         // if (titleController.text.trim().isNotEmpty && selectedImagePath != null) {
+//         //   newBooks.add({
+//         //     'title': titleController.text.trim(),
+//         //     'description': descController.text.trim(),
+//         //     'author': authorController.text.trim(),
+//         //     'pages': pagesController.text.trim(),
+//         //     'reservation': reservationStatus,
+//         //     'condition': bookCondition,
+//         //     'image': selectedImagePath!,
+//         //   });
+//         // }
+//         //
+//         // if (newBooks.isNotEmpty) {
+//         //   setState(() {
+//         //     books.addAll(newBooks);
+//         //   });
+//         //   Navigator.of(context).pop();
+//         // }
+//       },
+//       secondaryButtonText: 'إلغاء',
+//       secondaryButtonIcon: Icons.close,
+//       secondaryButtonAction: () => Navigator.pop(context),
+//     );
+//   }
+//
+//   Widget _buildImagePickerCard(
+//       Function() onPickImage, String? imagePath, StateSetter setStateDialog) {
+//     return Card(
+//       elevation: 2,
+//       shape: RoundedRectangleBorder(
+//         borderRadius: BorderRadius.circular(12),
+//         side: BorderSide(color: Colors.grey.shade200),
+//       ),
+//       child: Padding(
+//         padding: const EdgeInsets.all(12),
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Row(
+//               children: const [
+//                 Icon(Icons.image, color: ConstColors.darkBlue),
+//                 SizedBox(width: 8),
+//                 Text('غلاف الكتاب', style: TextStyle(fontWeight: FontWeight.bold)),
+//               ],
+//             ),
+//             const SizedBox(height: 12),
+//             if (imagePath != null)
+//               Container(
+//                 height: 200, // ارتفاع ثابت
+//                 width: double.infinity,
+//                 decoration: BoxDecoration(
+//                   borderRadius: BorderRadius.circular(8),
+//                   border: Border.all(color: Colors.grey.shade300),
+//                 ),
+//                 child: ClipRRect(
+//                   borderRadius: BorderRadius.circular(6),
+//                   child: FittedBox(
+//                     fit: BoxFit.contain, // سيظهر الصورة كاملة مع الحفاظ على النسب
+//                     child: _buildBookImage(imagePath),
+//                   ),
+//                 ),
+//               ),
+//             const SizedBox(height: 12),
+//             SizedBox(
+//               width: double.infinity,
+//               child: ElevatedButton.icon(
+//                 icon: const Icon(Icons.upload),
+//                 label: const Text('اختر صورة الغلاف'),
+//                 onPressed: onPickImage,
+//                 style: ElevatedButton.styleFrom(
+//                   backgroundColor: ConstColors.orange,
+//                   foregroundColor: Colors.white,
+//                   padding: const EdgeInsets.symmetric(vertical: 14),
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+//
+  Widget _buildBookInfoFields(
+      TextEditingController titleCtrl,
+      TextEditingController descCtrl,
+      TextEditingController authorCtrl,
+      TextEditingController pagesCtrl,
+      ) {
+    return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Colors.grey.shade200),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            _buildTextField(titleCtrl, 'عنوان الكتاب', Icons.title),
+            const SizedBox(height: 16),
+            _buildTextField(descCtrl, 'الوصف', Icons.description, maxLines: 3),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(child: _buildTextField(authorCtrl, 'المؤلف', Icons.person)),
+                const SizedBox(width: 16),
+                Expanded(child: _buildTextField(pagesCtrl, 'عدد الصفحات', Icons.numbers, isNumber: true)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField(
+      TextEditingController controller,
+      String label,
+      IconData icon, {
+        int maxLines = 1,
+        bool isNumber = false,
+      }) {
+    return TextFormField(
+      controller: controller,
+      keyboardType: isNumber ? TextInputType.number : TextInputType.text,
+      maxLines: maxLines,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        prefixIcon: Icon(icon, size: 20),
+      ),
+    );
+  }
+
+  Widget _buildConditionDropdowns(
+      String reservation,
+      String condition,
+      Function(String) onReservationChanged,
+      Function(String) onConditionChanged,
+      ) {
+    return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Colors.grey.shade200),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            const SizedBox(width: 16),
+            Expanded(
+              child: _buildDropdownField(
+                label: 'الحالة الفيزيائية',
+                value: condition,
+                items: ['جيدة', 'سيئة'],
+                onChanged: onConditionChanged,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDropdownField({
+    required String label,
+    required String value,
+    required List<String> items,
+    required ValueChanged<String> onChanged,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyle(fontSize: 14, color: Colors.grey.shade600)),
+        const SizedBox(height: 8),
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: DropdownButton<String>(
+            value: value,
+            isExpanded: true,
+            underline: Container(),
+            items: items.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
+            onChanged: (val) => onChanged(val!),
+          ),
+        ),
+      ],
+    );
   }
 }

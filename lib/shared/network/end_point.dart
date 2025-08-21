@@ -2,7 +2,7 @@ import '../../Save_thing.dart';
 
 
 
-const BaseUrl = 'http://127.0.0.1:8000/api/';
+const BaseUrl = 'https://kccd.bitfusiontec.com/api/';
 
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
@@ -57,8 +57,8 @@ const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
 const GetAllSponsorshipRequests='GetAllSponsorshipRequests';
 const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
 const ActivateDetection='ActivateDetection';
-// const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
-// const GetAllSponsorshipRequests='GetAllSponsorshipRequests';
+const AddShop='AddShop';
+const GetAllShops='GetAllShops';
 // const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
 //
 

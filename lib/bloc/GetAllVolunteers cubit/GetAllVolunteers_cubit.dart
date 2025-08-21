@@ -7,7 +7,7 @@ import '../../shared/network/end_point.dart';
 import '../../shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'GetAllVolunteers_state.dart';
 
-class GetAllVolunteersCubit extends Cubit<GetAllVolunteersStates>{
+class GetAllVolunteersCubit extends Cubit<GetAllVolunteersState>{
   GetAllVolunteersCubit() : super(GetAllVolunteersInitialState());
   late  GetAllVolunteersModel getAllVolunteersModel  ;
   static GetAllVolunteersCubit get(context) => BlocProvider.of(context);

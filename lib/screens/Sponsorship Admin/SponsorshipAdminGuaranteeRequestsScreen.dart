@@ -1482,7 +1482,10 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                 validator: (val) {
                                 if (val == null || val.isEmpty) return "يرجى إدخال وصف المهمة";
                                 if (val.length <10) return "وصف المهمة يجب أن يحتوي 10 حروف على الأقل";
+                                if (val.length >1000) return "وصف المهمة يجب أن يحتوي 1000 حروف على الأكثر";
+
                                 return null;
+
                             }
                           ),
                           // // حقل وصف المهمة

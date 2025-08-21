@@ -22,7 +22,7 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
   bool isSidebarExpanded = true;
   int selectedIndex = 0;
   bool _showDialogOnce = false;
-  bool showCourseSubmenu = true;
+  bool showCourseSubmenu = false;
 
   final List<Widget> screens = [
     LibrarySectionsScreen(),

@@ -52,6 +52,7 @@ dependencies:
   provider:
   image_picker:
   cached_network_image:
+  mask_text_input_formatter:
 
 
 
