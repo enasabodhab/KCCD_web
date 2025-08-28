@@ -110,18 +110,21 @@ class DioHelper {
     );
   }
 
+
   static Future<Response> patchData({
     required String url,
     Map<String, dynamic>? qury,
     Map<String, dynamic>? data,
     dynamic token,
     String lang = 'en'
-  }) async {
+  }
+  ) async {
     dio!.options.headers = {
-      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $token',
+      'Content-Type': data is FormData ? 'multipart/form-data' : 'application/json',
       'lang': lang,
-      'Authorization': 'Bearer ${token}'
     };
+
     return await dio!.patch(
       url,
       queryParameters: qury,

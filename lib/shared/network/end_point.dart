@@ -7,6 +7,7 @@ const ImageBaseUrl = 'https://kccd.bitfusiontec.com';
 
 
 //////////////////////////////سوبر ادمن
+
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
