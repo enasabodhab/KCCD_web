@@ -109,5 +109,26 @@ class DioHelper {
 
     );
   }
+  // في ملف Dio_Healper.dart
+
+  static Future<Response> patchData({
+    required String url,
+    Map<String, dynamic>? qury,
+    dynamic data,
+    dynamic token,
+    String lang = 'en',
+  }) async {
+    dio!.options.headers = {
+      'Authorization': 'Bearer $token',
+      'Content-Type': data is FormData ? 'multipart/form-data' : 'application/json',
+      'lang': lang,
+    };
+
+    return await dio!.patch(
+      url,
+      queryParameters: qury,
+      data: data,
+    );
+  }
 }
 

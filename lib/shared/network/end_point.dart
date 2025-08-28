@@ -2,7 +2,7 @@ import '../../Save_thing.dart';
 
 
 
-const BaseUrl = 'http://192.168.1.111:8000/api/';
+const BaseUrl = 'https://kccd.bitfusiontec.com/api/';
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';

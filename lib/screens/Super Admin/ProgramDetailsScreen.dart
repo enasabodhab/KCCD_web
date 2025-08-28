@@ -1,8 +1,6 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart' as picker;
-import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/bloc/GetProgrambyID%20cubit/GetProgrambyID_state.dart';
 import 'package:kccd_web/component/dialog_component.dart';
 import 'package:kccd_web/models/GetProgrambyID_model.dart';
@@ -13,6 +11,8 @@ import '../../bloc/SetKCCDProgramWorkTimes cubit/SetKCCDProgramWorkTimes_cubit.d
 import '../../bloc/SetKCCDProgramWorkTimes cubit/SetKCCDProgramWorkTimes_state.dart';
 import '../../bloc/SetMaxProgramVolunteers cubit/SetMaxProgramVolunteers_cubit.dart';
 import '../../bloc/SetMaxProgramVolunteers cubit/SetMaxProgramVolunteers_state.dart';
+import '../../bloc/UpdateBudget/UpdateBudgetCubit.dart';
+import '../../bloc/UpdateBudget/UpdateBudgetState.dart';
 import '../../bloc/UpdateMaxProgramVolunteers cubit/UpdateMaxProgramVolunteers_cubit.dart';
 import '../../bloc/UpdateMaxProgramVolunteers cubit/UpdateMaxProgramVolunteers_state.dart';
 import '../../component/button_component.dart';
@@ -20,8 +20,9 @@ import '../../component/card_component.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../models/SetMaxProgramVolunteers_model.dart';
-import 'SuperAdminViewAllprograms.dart';
 
+
+import '../../models/UpdateBudgetModel.dart';
 class ProgramDetailsScreen extends StatefulWidget {
   // final Program program;
 
@@ -35,7 +36,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
 
   final _formKey = GlobalKey<FormState>();
-
+  final _budgetFormKey = GlobalKey<FormState>();
 
   Future<void> _showEditVolunteersDialog(GetProgrambyIDCubit getCubit,GetProgrambyIDModel model) async {
     final maxNumberVoleenter = TextEditingController(text: model.data.MaxVolunteers.toString() ??'' );
@@ -213,6 +214,217 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
         ),
       ),
+    );
+  }
+  Future<void> _showEditBudgetDialog(
+      BuildContext context, GetProgrambyIDCubit getCubit, GetProgrambyIDModel model) async {
+    final budgetController = TextEditingController(text: model.data.budget?.toString() ?? '');
+    final externalBudgetController = TextEditingController(text: model.data.externalBudget?.toString() ?? '');
+    final stationeryBudgetController = TextEditingController(text: model.data.stationeryBudget?.toString() ?? '');
+    final couponBudgetController = TextEditingController(text: model.data.couponBudget?.toString() ?? '');
+    final otherBudgetController = TextEditingController(text: model.data.otherBudget?.toString() ?? '');
+
+    final formKey = GlobalKey<FormState>();
+
+    await showDialog(
+      context: context,
+      builder: (ctx) => BlocProvider(
+        create: (_) => UpdateBudgetCubit(),
+        child: BlocConsumer<UpdateBudgetCubit, UpdateBudgetState>(
+          listener: (context, state) {
+            if (state is UpdateBudgetSuccessState) {
+              final updated = state.updateBudgetModel.budget;
+
+              // تحديث القيم في الموديل الحالي فقط
+              model.data.budget = int.tryParse(updated.budget.toString()) ?? 0;
+              model.data.externalBudget = updated.externalBudget;
+              model.data.stationeryBudget = updated.stationeryBudget;
+              model.data.couponBudget = updated.couponBudget;
+              model.data.otherBudget = updated.otherBudget;
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.updateBudgetModel.message),
+                  backgroundColor: Colors.green,
+                ),
+              );
+
+              Navigator.pop(ctx);
+            } else if (state is UpdateBudgetErrorState) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.error), backgroundColor: Colors.red),
+              );
+            }
+          },
+
+          builder: (context, state) {
+            final updateCubit = UpdateBudgetCubit.get(context);
+
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 400),
+                child: Dialog(
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  backgroundColor: ConstColors.gray,
+                  child: Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Form(
+                        key: formKey,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'تعيين الميزانية',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: ConstColors.darkBlue,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Divider(color: ConstColors.darkBlue),
+
+                              _buildBudgetField("الميزانية الكلية", budgetController),
+                              const SizedBox(height: 10),
+                              _buildBudgetField("ميزانية خارجية", externalBudgetController),
+                              const SizedBox(height: 10),
+                              _buildBudgetField("ميزانية قرطاسية", stationeryBudgetController),
+                              const SizedBox(height: 10),
+                              _buildBudgetField("ميزانية كوبونات", couponBudgetController),
+                              const SizedBox(height: 10),
+                              _buildBudgetField("أخرى", otherBudgetController),
+
+                              const SizedBox(height: 20),
+                              if (state is UpdateBudgetLoadingState)
+                                const Center(child: CircularProgressIndicator())
+                              else
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    customButton(
+                                      text: 'إلغاء',
+                                      icon: Icons.close,
+                                      color: Colors.grey,
+                                      textColor: Colors.white,
+                                      iconColor: Colors.white,
+                                      onPressed: () => Navigator.pop(ctx),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    customButton(
+                                      text: 'حفظ',
+                                      icon: Icons.check,
+                                      color: ConstColors.orange,
+                                      textColor: Colors.white,
+                                      iconColor: Colors.white,
+                                      onPressed: () {
+                                        if (formKey.currentState!.validate()) {
+                                          updateCubit.updateBudget(
+                                            budgetId: model.data.id!,
+                                            budget: int.parse(budgetController.text),
+                                            externalBudget: double.parse(externalBudgetController.text),
+                                            stationeryBudget: double.parse(stationeryBudgetController.text),
+                                            couponBudget: double.parse(couponBudgetController.text),
+                                            otherBudget: double.parse(otherBudgetController.text),
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  ],
+                                )
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBudgetField(String label, TextEditingController controller) {
+    return TextFormField(
+      controller: controller,
+      validator: (val) => val!.isEmpty ? "الرجاء إدخال قيمة صحيحة" : null,
+      keyboardType: TextInputType.number,
+      textAlign: TextAlign.center,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        filled: true,
+        fillColor: ConstColors.white,
+      ),
+    );
+  }
+
+  Widget _buildBudgetSection(BuildContext context, GetProgrambyIDModel model, GetProgrambyIDCubit getCubit) {
+    return BlocBuilder<UpdateBudgetCubit, UpdateBudgetState>(
+      builder: (context, state) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade100,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(Icons.monetization_on, color: ConstColors.darkBlue, size: 22),
+                        const SizedBox(width: 8),
+                        const Text("الميزانية", style: TextStyle(fontWeight: FontWeight.w600)),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text("الميزانية الداخلية: ${model.data.budget ?? "لم يتم التعيين"}"),
+                    Text(" التبرعات خارجية: ${model.data.externalBudget ?? "لم يتم التعيين"}"),
+                    Text("قرطاسية: ${model.data.stationeryBudget ?? "لم يتم التعيين"}"),
+                    Text("كوبونات: ${model.data.couponBudget ?? "لم يتم التعيين"}"),
+                    Text(" تبرعات أخرى: ${model.data.otherBudget ?? "لم يتم التعيين"}"),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+            SizedBox(
+              width: 100,
+              child: ElevatedButton(
+                onPressed: () => _showEditBudgetDialog(context, getCubit, model),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: ConstColors.orange,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.edit, size: 18),
+                    const SizedBox(width: 6),
+                    Text(
+                      model.data.budget == null ? 'تعيين' : 'تعديل',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -686,6 +898,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   _buildVolunteersSection(model,getCubit),
                                   const SizedBox(height: 20),
                                   _buildWorkTimesSection (model,getCubit),
+                                  const SizedBox(height: 20),
+                                  _buildBudgetSection(context, model, getCubit),
+                                  // إضافة قسم الميزانية
                                 ],
                               ),
                             ),
@@ -955,7 +1170,21 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       ],
     );
   }
-
+// دالة لبناء قسم الميزانية
+  // دالة مساعدة لعنصر الميزانية
+  Widget _buildBudgetItem(String label, num value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Text(
+        "$label: ${value.toString()} ر.س",
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.bold,
+          color: ConstColors.darkBlue,
+        ),
+      ),
+    );
+  }
 }
 
 class TimePeriod {
