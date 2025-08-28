@@ -1,8 +1,13 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../bloc/GetSponsorshipTaskByID cubit/GetSponsorshipTaskByID_cubit.dart';
+import '../../bloc/GetSponsorshipTaskByID cubit/GetSponsorshipTaskByID_state.dart';
 import '../../component/card_component.dart';
 import '../../component/button_component.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import '../../models/GetSponsorshipTaskByID_model.dart';
 import 'SponsorshipAdminEditFamilyInformationScreen.dart';
 
 class FamilyFileScreen extends StatefulWidget {
@@ -14,194 +19,307 @@ class FamilyFileScreen extends StatefulWidget {
 
 class _FamilyFileScreenState extends State<FamilyFileScreen> {
   // قائمة المتطوعين
-  List<Map<String, String>> volunteers = [
-    {
-      'name': 'محمد علي',
-      'sector': 'دمشق - المزة',
-      'gender': 'ذكر',
-    },
-    {
-      'name': 'سارة حسن',
-      'sector': 'ريف دمشق - صحنايا',
-      'gender': 'أنثى',
-    },
-  ];
-
-  void deleteVolunteer(int index) {
-    setState(() {
-      volunteers.removeAt(index);
-    });
+  // String getTaskStatusText(String status) {
+  //   switch (status) {
+  //     case 'assigned':
+  //       return 'قيد الانتظار';
+  //     case 'in_progress':
+  //       return 'قيد التنفيذ';
+  //     case 'completed':
+  //       return 'منفذة';
+  //     default:
+  //       return 'غير معروف';
+  //   }
+  // }
+  // void deleteVolunteer(int index) {
+  //   setState(() {
+  //     volunteers.removeAt(index);
+  //   });
+  // }
+  String getTaskStatusText(String status) {
+    switch (status) {
+      case 'assigned':
+        return 'قيد الانتظار';
+      case 'in_progress':
+        return 'قيد التنفيذ';
+      case 'completed':
+        return 'منفذة';
+      default:
+        return 'غير معروف';
+    }
   }
-
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text("ملف العائلة", style: TextStyle(fontSize: 20)),
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: ListView(
-            children: [
-              // ✅ معلومات العائلة + التواصل والوصي
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: buildInfoCard(
-                      title: ConstStrings.FamilyInformation,
-                      icon: Icons.family_restroom,
-                      children: [
-                        buildInfoRow(Icons.person, ConstStrings.MotherName, "رانيا الطير"),
-                        buildInfoRow(Icons.family_restroom, ConstStrings.MaritalStatus, "أرملة"),
-                        buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfMother, "جيدة"),
-                        buildInfoRow(Icons.numbers, ConstStrings.NationalIDforMother, "0987654321"),
-                        buildInfoRow(Icons.person, ConstStrings.FatherName, "محمد العبد الله"),
-                        buildInfoRow(Icons.heart_broken_outlined, ConstStrings.healthStatuOfFather, "جيدة"),
-                        buildInfoRow(Icons.numbers, ConstStrings.NationalIDforFather, "1234567890"),
-                        buildInfoRow(Icons.child_care, "عدد الأطفال", "5"),
-                      ],
-                    ),
+    return BlocProvider(
+      create: (context) => GetSponsorshipTaskByIDCubit()..getTaskByID(),
+      child: BlocConsumer<GetSponsorshipTaskByIDCubit,GetSponsorshipTaskByIDState>(
+        listener: (context, state) {
+
+        },
+        builder: (context, state) {
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child:ConditionalBuilder(
+              condition:  state is! GetSponsorshipTaskByIDLoadingState,
+              builder:(context) {
+                final model =GetSponsorshipTaskByIDCubit.get(context).getSponsorshipTaskByIDModel;
+                return  Scaffold(
+                  appBar: AppBar(
+                    title: const Text("تفاصيل مهمة الكشف", style: TextStyle(fontSize: 20)),
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
+                  body: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: ListView(
                       children: [
-                        buildInfoCard(
-                          title: ConstStrings.ContactInformation,
-                          icon: Icons.phone,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            buildInfoRow(Icons.phone, ConstStrings.landlinePhoneNumber, "12345"),
-                            buildInfoRow(Icons.call, ConstStrings.mobileNumberOfGuardian, "09876543"),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-                        buildInfoCard(
-                          title: ConstStrings.ProviderAndGuardianInformation,
-                          icon: Icons.people_outline,
-                          children: [
-                            buildInfoRow(Icons.person, ConstStrings.Provider, "أحمد العبد الله"),
-                            buildInfoRow(Icons.people_alt_outlined, ConstStrings.ProviderKinship, "عم"),
-                            buildInfoRow(Icons.person, ConstStrings.Guardian, "أحمد العبد الله"),
-                            buildInfoRow(Icons.people_alt_outlined, ConstStrings.GuardianKinship, "عم"),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
 
-              const SizedBox(height: 20),
+                            Expanded(
+                              child: buildInfoCard(
+                                title: ' تفاصيل مهمة الكشف',
+                                icon: Icons.task,
+                                children: [
+                                  buildInfoRow(Icons.description, ConstStrings.TaskDescription, model.data.taskDescription),
+                                  buildInfoRow(Icons.info_outline, 'حالة المهمة',getTaskStatusText(model.data.taskStatus)),
+                                  buildInfoRow(Icons.date_range_outlined, 'تاريخ إنشاء طلب الكشف', model.data.assignedAt),
+                                  buildInfoRow(Icons.date_range_outlined, 'التاريخ الأقصى لإنهاء المهمة', model.data.dueDate??'-'),
+                                  if(model.data.taskStatus=="in_progress")
 
-              // ✅ معلومات السكن
-              buildInfoCard(
-                title: ConstStrings.HousingInformation,
-                icon: Icons.house,
-                children: [
-                  buildInfoRow(Icons.location_on, ConstStrings.PlaceOfResidence, "الكسوة - الشارع العام"),
-                  buildInfoRow(Icons.location_on, ConstStrings.sector, "2"),
-                  buildInfoRow(Icons.house_outlined, ConstStrings.HousingStatus, "جيدة"),
-                  buildInfoRow(Icons.house_outlined, ConstStrings.NatureHfHousing, "إيجار"),
-                ],
-              ),
+                                  buildInfoRow(Icons.date_range_outlined, 'تاريخ بدء تنفيذ المهمة', model.data.startedAt??'-'),
+                                  if(model.data.taskStatus=="completed")
 
-              const SizedBox(height: 20),
+                                    buildInfoRow(Icons.date_range_outlined, 'تاريخ اكتمال تنفيذ المهمة', model.data.completedAt??'-'),
 
-              // ✅ جدول المتطوعين
-              buildInfoCard(
-                title: 'المتطوعين لهذه المهمة',
-                icon: Icons.volunteer_activism,
-                children: [
-                  Table(
-                    border: TableBorder.all(color: Colors.grey.shade300),
-                    columnWidths: const {
-                      0: FlexColumnWidth(3),
-                      1: FlexColumnWidth(3),
-                      2: FlexColumnWidth(2),
-                      3: FlexColumnWidth(1),
-                    },
-                    children: [
-                      TableRow(
-                        decoration: BoxDecoration(color: ConstColors.darkBlue.withOpacity(0.1)),
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(8),
-                            child: Text('اسم المتطوع', style: TextStyle(fontWeight: FontWeight.bold)),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(8),
-                            child: Text('القطاع', style: TextStyle(fontWeight: FontWeight.bold)),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(8),
-                            child: Text('الجنس', style: TextStyle(fontWeight: FontWeight.bold)),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(8),
-                            child: Text('حذف', style: TextStyle(fontWeight: FontWeight.bold)),
-                          ),
-                        ],
-                      ),
-                      ...volunteers.asMap().entries.map((entry) {
-                        int idx = entry.key;
-                        Map<String, String> volunteer = entry.value;
-                        return TableRow(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Text(volunteer['name'] ?? ''),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Text(volunteer['sector'] ?? ''),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Text(volunteer['gender'] ?? ''),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: IconButton(
-                                icon: const Icon(Icons.delete, color: Colors.red),
-                                tooltip: 'حذف المتطوع',
-                                onPressed: () => deleteVolunteer(idx),
+
+                                ],
                               ),
                             ),
+                            const SizedBox(width: 16),
+
+                            Expanded(
+                              child: buildInfoCard(
+                                title: ConstStrings.FamilyInformation,
+                                icon: Icons.family_restroom,
+                                children: [
+                                  buildInfoRow(Icons.people, 'تصنيف العائلة', model.data.familyClassification??'طلب كفالة'),
+                                  buildInfoRow(Icons.location_on, ConstStrings.sector, model.data.sectorName??'-'),
+
+                                  buildInfoRow(Icons.person, ConstStrings.Guardian, model.data.trusteeInformation.trusteeName),
+                                  // buildInfoRow(Icons.numbers, 'الرقم الوطني للوصي',model.data.trusteeInformation.nationalNumber),
+                                  const SizedBox(height: 55),
+
+                                ],
+                              ),
+                            ),
+
+                            // Expanded(
+                            //   child: Column(
+                            //     childre // buildInfoRow(Icons.family_restroom, 'صلة القرابة مع الأطفال', model.data.trusteeInformation.relationshipType),
+                            //                                  n: [
+                            //       buildInfoCard(
+                            //         title: ConstStrings.ContactInformation,
+                            //         icon: Icons.phone,
+                            //         children: [
+                            //           buildInfoRow(Icons.phone, ConstStrings.landlinePhoneNumber, "12345"),
+                            //           buildInfoRow(Icons.call, ConstStrings.mobileNumberOfGuardian, "09876543"),
+                            //         ],
+                            //       ),
+                            //       const SizedBox(height: 20),
+                            //       buildInfoCard(
+                            //         title: ConstStrings.ProviderAndGuardianInformation,
+                            //         icon: Icons.people_outline,
+                            //         children: [
+                            //           buildInfoRow(Icons.person, ConstStrings.Provider, "أحمد العبد الله"),
+                            //           buildInfoRow(Icons.people_alt_outlined, ConstStrings.ProviderKinship, "عم"),
+                            //           buildInfoRow(Icons.person, ConstStrings.Guardian, "أحمد العبد الله"),
+                            //           buildInfoRow(Icons.people_alt_outlined, ConstStrings.GuardianKinship, "عم"),
+                            //         ],
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
                           ],
-                        );
-                      }).toList(),
-                    ],
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        // buildInfoCard(
+                        //   title: 'المتطوعين لهذه المهمة',
+                        //   icon: Icons.people,
+                        //   children: [
+                        //     Table(
+                        //       border: TableBorder.all(color: Colors.grey.shade300),
+                        //       columnWidths: const {
+                        //         0: FlexColumnWidth(3),
+                        //         1: FlexColumnWidth(3),
+                        //         2: FlexColumnWidth(2),
+                        //         3: FlexColumnWidth(1),
+                        //       },
+                        //       children: [
+                        //         TableRow(
+                        //           decoration: BoxDecoration(color: ConstColors.darkBlue.withOpacity(0.1)),
+                        //           children: const [
+                        //             Padding(
+                        //               padding: EdgeInsets.all(8),
+                        //               child: Text('اسم المتطوع', style: TextStyle(fontWeight: FontWeight.bold)),
+                        //             ),
+                        //             Padding(
+                        //               padding: EdgeInsets.all(8),
+                        //               child: Text('القطاع', style: TextStyle(fontWeight: FontWeight.bold)),
+                        //             ),
+                        //             Padding(
+                        //               padding: EdgeInsets.all(8),
+                        //               child: Text('الجنس', style: TextStyle(fontWeight: FontWeight.bold)),
+                        //             ),
+                        //             // Padding(
+                        //             //   padding: EdgeInsets.all(8),
+                        //             //   child: Text('حذف', style: TextStyle(fontWeight: FontWeight.bold)),
+                        //             // ),
+                        //           ],
+                        //         ),
+                        //         ...model.data.volunteers.asMap().entries.map((entry) {
+                        //           int idx = entry.key;
+                        //           VolunteerInfo volunteer = entry.value;
+                        //           return TableRow(
+                        //             children: [
+                        //               Padding(
+                        //                 padding: const EdgeInsets.all(8.0),
+                        //                 child: Text(volunteer.volunteerName),
+                        //               ),
+                        //               Padding(
+                        //                 padding: const EdgeInsets.all(8.0),
+                        //                 child: Text(volunteer.volunteerSector),
+                        //               ),
+                        //               Padding(
+                        //                 padding: const EdgeInsets.all(8.0),
+                        //                 child: Text(volunteer.volunteerGender),
+                        //               ),
+                        //               // Padding(
+                        //               //   padding: const EdgeInsets.all(4.0),
+                        //               //   child: IconButton(
+                        //               //     icon: const Icon(Icons.delete, color: Colors.red),
+                        //               //     tooltip: 'حذف المتطوع',
+                        //               //     onPressed: () => deleteVolunteer(idx),
+                        //               //   ),
+                        //               // ),
+                        //             ],
+                        //           );
+                        //         }).toList(),
+                        //       ],
+                        //     ),
+                        //   ],
+                        // ),
+
+                        buildInfoCard(
+                          title: 'المتطوعين لهذه المهمة',
+                          icon: Icons.people,
+                          children: [
+                            Table(
+                              border: TableBorder.all(color: Colors.grey.shade300),
+                              columnWidths: const {
+                                0: FlexColumnWidth(3),
+                                1: FlexColumnWidth(3),
+                                2: FlexColumnWidth(2),
+                                3: FlexColumnWidth(1),
+                              },
+                              children: [
+                                TableRow(
+                                  decoration: BoxDecoration(color: ConstColors.darkBlue.withOpacity(0.1)),
+                                  children: const [
+                                    Padding(
+                                      padding: EdgeInsets.all(8),
+                                      child: Text('اسم المتطوع', style: TextStyle(fontWeight: FontWeight.bold)),
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.all(8),
+                                      child: Text('القطاع', style: TextStyle(fontWeight: FontWeight.bold)),
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.all(8),
+                                      child: Text('الجنس', style: TextStyle(fontWeight: FontWeight.bold)),
+                                    ),
+
+                                  ],
+                                ),
+                                // استخدام بيانات المتطوعين من API
+                                if (model.data.volunteers.isEmpty)
+                                  TableRow(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Text('لا يوجد متطوعين', style: TextStyle(color: Colors.grey[600])),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Text('', style: TextStyle(color: Colors.grey[600])),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Text('', style: TextStyle(color: Colors.grey[600])),
+                                      ),
+
+                                    ],
+                                  )
+                                else
+                                  ...model.data.volunteers.asMap().entries.map((entry) {
+                                    int idx = entry.key;
+                                    VolunteerInfo volunteer = entry.value;
+                                    return TableRow(
+                                      decoration: idx.isEven ? BoxDecoration(color: Colors.grey[50]) : null,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Text(volunteer.volunteerName),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Text(volunteer.volunteerSector),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Text(volunteer.volunteerGender),
+                                        ),
+                                      ],
+                                    );
+                                  }).toList(),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                        // const SizedBox(height: 12),
+                        //
+                        // // ✅ زر تم التحقق خارج بطاقة المتطوعين
+                        // Align(
+                        //   alignment: Alignment.centerLeft,
+                        //   child: ElevatedButton(
+                        //     style: ElevatedButton.styleFrom(
+                        //       backgroundColor: ConstColors.orange,
+                        //       foregroundColor: Colors.white,
+                        //       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                        //       textStyle: const TextStyle(fontSize: 14),
+                        //     ),
+                        //     onPressed: () {
+                        //       // وظيفة التحقق هنا
+                        //     },
+                        //     child: const Text('تم التحقق'),
+                        //   ),
+                        // ),
+
+                        const SizedBox(height: 80),
+                      ],
+                    ),
                   ),
-                ],
-              ),
+                );
+              } ,
+              fallback:(contex)=>Center(child: CircularProgressIndicator(color: ConstColors.darkBlue ,)) ,
 
-              const SizedBox(height: 12),
+            ) ,
 
-              // ✅ زر تم التحقق خارج بطاقة المتطوعين
-              Align(
-                alignment: Alignment.centerLeft,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: ConstColors.orange,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    textStyle: const TextStyle(fontSize: 14),
-                  ),
-                  onPressed: () {
-                    // وظيفة التحقق هنا
-                  },
-                  child: const Text('تم التحقق'),
-                ),
-              ),
-
-              const SizedBox(height: 80),
-            ],
-          ),
-        ),
-      ),
+          );
+        },
+     ),
     );
   }
 }

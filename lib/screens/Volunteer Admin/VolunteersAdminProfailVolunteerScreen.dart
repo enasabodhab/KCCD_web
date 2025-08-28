@@ -427,7 +427,6 @@ class VolunteerAdminProfailVolunteerScreen extends StatelessWidget {
 
                   ),
 
-                  // تابع باقي الكود كالمعتاد
                   body: ConditionalBuilder(
                     condition:  state is! GetVolunteerByIDLoadingState,
                     builder: (context) {

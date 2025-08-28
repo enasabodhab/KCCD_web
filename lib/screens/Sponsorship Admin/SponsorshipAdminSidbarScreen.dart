@@ -2,10 +2,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kccd_web/bloc/getStationeryItems%20cubit/getStationeryItems_cubit.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminPrioritiesScreen.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSosScreen.dart';
 import 'package:responsive_framework/responsive_framework.dart';
+import '../../bloc/GetAllCoupons cubit/GetAllCoupons_cubit.dart';
+import '../../bloc/GetAllShops cubit/GetAllShops_cubit.dart';
 import '../../bloc/GetAllSponsorshipRequests cubit/GetAllSponsorshipRequests_cubit.dart';
+import '../../bloc/GetAllSponsorshipTasks cubit/GetAllSponsorshipTasks_cubit.dart';
 import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
 import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_cubit.dart';
 import '../../component/components.dart';
@@ -51,8 +55,20 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     BlocProvider(
         create: (context) => GetAllSponsorshipRequestsCubit(),
         child: SponsorshipAdminGuaranteeRequestsScreen()),
-    SponsorshipAdminClothingAndShoseInKindDonationsScreen(),
-    SponsorshipAdminStationeryInKindDonationsScreen(),
+    MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => GetAllShopsCubit(),),
+          BlocProvider(create: (context) => GetAllCouponsCubit(),),
+
+
+        ],
+        child: SponsorshipAdminClothingAndShoseInKindDonationsScreen()
+    ),
+    MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => getStationeryItemsCubit()..GetStationeryItems(),),
+        ],
+        child: SponsorshipAdminStationeryInKindDonationsScreen()),
     SponsorshipAdminClothingAndShoseDistributionsScreen(),
     SponsorshipAdminStationeryDistributionsScreen(),
     SponsorshipAdminOtherDistributionsScreen(),
@@ -68,7 +84,9 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
       child:     VolunteerAdminTasksVolunteerScreen(),
 
     ),
-    SponsorshipAdminTasksInspectionRequestsScreen(),
+    BlocProvider(
+      create: (context) => GetAllSponsorshipTasksCubit(),
+        child: SponsorshipAdminTasksInspectionRequestsScreen()),
     SponsorshipAdminNotificationsScreen(),
 
   ];

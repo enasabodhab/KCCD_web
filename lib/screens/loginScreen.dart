@@ -200,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
           print(state.loginModel.message);
           saveThing.token=state.loginModel.token;
           if(state.loginModel.roles.first.RoleID==1){
-            Navigat_To(context, LibraryAdminhomescreen());
+            Navigat_To(context, Superadminhomescreen());
           }else if(state.loginModel.roles.first.RoleID==2){
             if(state.loginModel.user.KCCDProgramID==1){
               Navigat_To(context, VolunteerAdminSidbarScreen());
@@ -218,7 +218,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
           }
 
-        }},
+        }else if (state is LoginErrorState) {
+          showTopLeftSnackbar(context, state.error, isError: true);
+        }
+
+        },
       builder: (context, state) {
         return  Card(
           elevation: 8,

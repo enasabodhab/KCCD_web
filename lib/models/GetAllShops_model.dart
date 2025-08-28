@@ -29,7 +29,7 @@ class ShopModel {
     address = json['Address'] ?? '';
     status = json['Status'] ?? '';
     phoneNumber = json['PhoneNumber'] ?? '';
-    landLineNumber = json['LandLineNumber'] ?? '';
+    landLineNumber = json['LandLineNumber'] ?? 'لا يوجد';
 
     types = [];
     if (json['Types'] != null) {

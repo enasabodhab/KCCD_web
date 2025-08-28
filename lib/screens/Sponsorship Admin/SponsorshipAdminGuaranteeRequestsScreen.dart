@@ -1418,6 +1418,39 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                 if (state is ActivateDetectionSuccessState) {
                   Navigator.of(context).pop();
                   showTopLeftSnackbar(context, ActivateDetectionCubit.get(context).activateInspectionModel!.message);
+                  showCustomDialog(
+                    context: context,
+                    title:  ActivateDetectionCubit.get(context).activateInspectionModel!.message,
+                    contentBuilder: (setStateDialog) {
+                      return [
+                        SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              if(ActivateDetectionCubit.get(context).activateInspectionModel!.stats.familiesTasks!=0)
+                              buildInfoRow(Icons.family_restroom, 'عدد العائلات المرفوعة للكشف',  ActivateDetectionCubit.get(context).activateInspectionModel!.stats.familiesTasks.toString()),
+                              const SizedBox(height: 20),
+                              if(ActivateDetectionCubit.get(context).activateInspectionModel!.stats.sponsorshipRequestsTasks!=0)
+
+                                buildInfoRow(Icons.family_restroom, 'عدد طلبات الكفالة المرفوعة للكشف',  ActivateDetectionCubit.get(context).activateInspectionModel!.stats.sponsorshipRequestsTasks.toString()),
+                              const SizedBox(height: 20),
+                              buildInfoRow(Icons.numbers, 'عدد مهام الكشف الكاملة',  ActivateDetectionCubit.get(context).activateInspectionModel!.stats.totalTasks.toString()),
+                              const SizedBox(height: 20),
+                              buildInfoRow(Icons.people, 'عدد الفرق التطوعية للكشف',  ActivateDetectionCubit.get(context).activateInspectionModel!.stats.teamsCount.toString()),
+                              const SizedBox(height: 20),
+                              buildInfoRow(Icons.task_outlined,'عدد مهام الكشف المنسوبة لكل فريق',  ActivateDetectionCubit.get(context).activateInspectionModel!.stats.avgTasksPerTeam.toString()),
+                              const SizedBox(height: 20),
+                            ],
+                          ),
+                        ),
+                      ];
+                    },
+                    primaryButtonText: "إغلاق",
+                    primaryButtonIcon: Icons.cancel_outlined,
+                    primaryButtonAction: () {
+                      Navigator.of(context).pop();
+                    },
+                  );
+
                 }
                 if (state is ActivateDetectionErrorState) {
                   showTopLeftSnackbar(context, state.error, isError: true);

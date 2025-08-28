@@ -15,7 +15,7 @@ class Program {
   late String ProgramName;
   late String ProgramDescription;
   late String MaxVolunteers;
-  String? ActualVolunteers;
+  int? ActualVolunteers;
   late String created_at;
   late String updated_at;
 
@@ -24,7 +24,7 @@ class Program {
     ProgramName = json['ProgramName']??'';
     ProgramDescription = json['ProgramDescription']??'';
     MaxVolunteers = json['MaxVolunteers']??'';
-    ActualVolunteers = json['ActualVolunteers']??'';
+    ActualVolunteers = json['ActualVolunteers']??0;
     created_at = json['created_at']??'';
     updated_at = json['updated_at']??'';
   }

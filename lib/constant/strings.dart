@@ -280,7 +280,11 @@ class ConstStrings {
   static const String AcceptedRequests = 'الطلبات المقبولة ';
   static const String causeOfDeath = 'سبب الوفاة ';
 
-
+  static const String unitPrice = 'السعر للقطعة ';
+  static const String currentQuantity = 'الكمية الحالية';
+  static const String minimumQuantity = 'الحد الأدنى من الكمية';
+  static const String status = 'الحالة';
+  static const String description = 'الوصف ';
 
 
 

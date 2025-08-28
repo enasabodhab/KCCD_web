@@ -22,6 +22,17 @@ class SubscriptionRequestsScreen extends StatefulWidget {
 
 class _SubscriptionRequestsScreenState extends State<SubscriptionRequestsScreen> {
 
+  String getStatusText(String status) {
+    switch (status) {
+      case 'User':
+        return 'مستخدم';
+      case 'Volunteer':
+        return 'متطوع';
+
+      default:
+        return 'مستخدم';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +109,8 @@ class _SubscriptionRequestsScreenState extends State<SubscriptionRequestsScreen>
                                       return buildCustomTableRow(
                                         cells: [
                                           CustomTableCell(text: request.userName ?? ''),
-                                          CustomTableCell(text: request.roleName ?? ''),
+                                          CustomTableCell(text: getStatusText(request.roleName) ?? ''),
+
                                           CustomTableCell(text: request.requestedAt ?? ''),
                                           CustomTableCell(text: request.expiresAt ?? ''),
 

@@ -232,7 +232,7 @@ class _VolunteerAdminAllJoiningRequestsScreenState
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      labeledText(ConstStrings.volunteerName, item.volunteer.firstName+item.volunteer.fatherName+item.volunteer.lastName),
+                                      labeledText(ConstStrings.volunteerName, item.volunteer.firstName+" "+item.volunteer.fatherName+" "+item.volunteer.lastName),
                                       const SizedBox(height: 10),
                                       labeledText(ConstStrings.Gender, item.volunteer.gender),
                                       const SizedBox(height: 10),

@@ -3,7 +3,10 @@ import '../../Save_thing.dart';
 
 
 const BaseUrl = 'https://kccd.bitfusiontec.com/api/';
+const ImageBaseUrl = 'https://kccd.bitfusiontec.com';
 
+
+//////////////////////////////سوبر ادمن
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
@@ -12,12 +15,17 @@ const GETPROGRAMBYID='GetProgrambyID';
 const SetKCCDProgramWorkTimes='SetKCCDProgramWorkTimes';
 const SetMaxProgramVolunteers='SetMaxProgramVolunteers';
 const UpdateMaxProgramVolunteers='UpdateMaxProgramVolunteers';
+const DeleteAdmin='DeleteAdmin';
+const ClearKCCDProgramWorkTimes='ClearKCCDProgramWorkTimes';
+
+
+
+
+//////////////////////المتطوعين
 const GetVolunteerRequestByID='GetVolunteerRequestByID';
 const RejectVolunteerRequest='RejectVolunteerRequest';
 const GetAllVolunteerRequests='GetAllVolunteerRequests';
 const AcceptVolunteerRequest='AcceptVolunteerRequest';
-const DeleteAdmin='DeleteAdmin';
-const ClearKCCDProgramWorkTimes='ClearKCCDProgramWorkTimes';
 const GetAllJoiningRequests='GetAllJoiningRequests';
 const GetJoiningRequestByID='GetJoiningRequestByID';
 const AcceptJoiningRequest='AcceptJoiningRequest';
@@ -35,11 +43,7 @@ const GetTaskByID='GetTaskByID';
 const GetVolunteerTasksForAdmin='GetVolunteerTasksForAdmin';
 
 
-const String ADD_SECTION = 'library-sections/Add_Section';
-const GETALLSECTIONS = 'library-sections/Show_All_Section';
-const ShowOneBookByID='showOneBookByID';
-const DeleteBook='DeleteBook';
-const DeleteSection ='library-sections/deleteSection';
+
 
 
 
@@ -59,8 +63,21 @@ const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
 const ActivateDetection='ActivateDetection';
 const AddShop='AddShop';
 const GetAllShops='GetAllShops';
-// const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
-//
+const GetShopByID='GetShopByID';
+const UpdateShop='UpdateShop';
+const ActivateShop='ActivateShop';
+const DeactivateShop='DeactivateShop';
+const GetAllCoupons='GetAllCoupons';
+const AddCoupon='AddCoupon';
+const UpdateCoupon='UpdateCoupon';
+const GetSponsorshipTaskByID='GetSponsorshipTaskByID';
+const GetAllSponsorshipTasks='GetAllSponsorshipTasks';
+const getStationeryItems='getStationeryItems';
+const addItem='addItem';
+const updateItemQuantity='updateItemQuantity';
+
+
+
 
 
 const String GetAllFamilies = "GetAllFamilies";
@@ -82,3 +99,14 @@ const String ApproveRequestSubscription = "subscription/approve";
 const String showSubscribeUsersInLibrary = "subscriptions";
 const String cancelSubscribeForUser = "subscriptions/cancel";
 const String renewSubscribeForUser = "subscriptions/renew";
+const String BorrowingsReturn = "borrowings/return";
+const String GetBorrowedBook = "borrowings/admin/borrowed-books";
+const String GetBorrowedBooksReport = "borrowings/all";
+const String AddBook = "books";
+
+
+const String ADD_SECTION = 'library-sections/Add_Section';
+const GETALLSECTIONS = 'library-sections/Show_All_Section';
+const ShowOneBookByID='showOneBookByID';
+const DeleteBook='DeleteBook';
+const DeleteSection ='library-sections/deleteSection';

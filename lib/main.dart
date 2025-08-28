@@ -19,6 +19,7 @@ import 'package:kccd_web/shared/network/local/Dio_Helper/Dio_Healper.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'bloc/AddBook cubit/AddBookCubit.dart';
 import 'bloc/AllSectionsLibrary/AllSectionsCubit.dart';
 import 'bloc/GetAllVolunteerRequests cubit/GetAllVolunteerRequests_cubit.dart';
 import 'bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
@@ -46,7 +47,10 @@ class MyApp extends StatelessWidget {
 
     //    BlocProvider(create: (context) =>AllSectionsCubit()),
 
-
+// في الشاشة الرئيسية أو في main.dart
+        BlocProvider(
+          create: (context) => AddBookCubit(),
+        ),
 
       ],
 

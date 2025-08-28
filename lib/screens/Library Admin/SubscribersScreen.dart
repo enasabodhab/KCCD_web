@@ -12,6 +12,7 @@ import '../../component/components.dart';
 import '../../component/dialog_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
+import 'borrowedBooksForSubscriber.dart';
 
 class SubscribersScreen extends StatefulWidget {
   const SubscribersScreen({super.key});
@@ -21,7 +22,17 @@ class SubscribersScreen extends StatefulWidget {
 }
 
 class _SubscribersScreenState extends State<SubscribersScreen> {
+  String getStatusText(String status) {
+    switch (status) {
+      case 'User':
+        return 'مستخدم';
+      case 'Volunteer':
+        return 'متطوع';
 
+      default:
+        return 'مستخدم';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +47,12 @@ class _SubscribersScreenState extends State<SubscribersScreen> {
             textDirection: TextDirection.rtl,
             child: Scaffold(
               appBar: AppBar(
+                automaticallyImplyLeading: false,
+
                 title: const Text(
                   "قائمة المشتركين",
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                automaticallyImplyLeading: false,
 
               ),
               body: Padding(
@@ -56,7 +68,7 @@ class _SubscribersScreenState extends State<SubscribersScreen> {
                         child: Column(
                           children: [
                             SizedBox(
-                              width: 950,
+                              width: 1010,
                               child: buildCustomTableHeader([
                               const CustomTableCell(text: 'اسم المشترك', textColor: ConstColors.darkBlue),
                             const CustomTableCell(text: 'نوع المشترك', textColor: ConstColors.darkBlue),
@@ -64,11 +76,13 @@ class _SubscribersScreenState extends State<SubscribersScreen> {
                             const CustomTableCell(text: 'تاريخ النهاية', textColor: ConstColors.darkBlue),
                             const CustomTableCell(isIcon: true),
                             const CustomTableCell(isIcon: true),
+                                const CustomTableCell(isIcon: true),
+
                               ]),
                             ),
                             const SizedBox(height: 7),
                             SizedBox(
-                              width: 950,
+                              width: 1010,
                               height: screenHeight * 0.74,
                               child:
                               ConditionalBuilder(
@@ -101,10 +115,26 @@ class _SubscribersScreenState extends State<SubscribersScreen> {
 
                                         cells: [
                                           CustomTableCell(text: subscriper.userName ?? ''),
-                                          CustomTableCell(text: subscriper.roleName ?? ''),
+                                          // CustomTableCell(text: subscriper.roleName ?? ''),
+                                          CustomTableCell(text: getStatusText(subscriper.roleName) ?? ''),
+
                                           CustomTableCell(text: subscriper.subscriptionDate ?? ''),
                                           CustomTableCell(text: subscriper.subscriptionEnd ?? ''),
+                                          CustomTableCell(
+                                            child: Tooltip(
+                                              message: ' الكتب المستعارة للمشترك',
+                                              child: IconButton(
+                                                icon: const Icon(Icons.menu_book_outlined, color: Colors.blue),
+                                                onPressed: () {
+                                                  saveThing.user_Id =subscriper.user_id ;
+                                                  Navigat_To(context, borrowedBooksForSubscriber());
 
+
+                                                },
+                                              ),
+                                            ),
+                                            isIcon: true,
+                                          ),
                                           BlocProvider(
                                             create: (context) => renewSubscribeForUserCubit(),
                                             child: BlocConsumer<renewSubscribeForUserCubit, renewSubscribeForUserState>(
