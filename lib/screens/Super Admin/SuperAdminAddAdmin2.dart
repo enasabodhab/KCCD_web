@@ -31,7 +31,9 @@ bool isPasswordVisible = false;
 
 class _AddAdmin2State extends State<AddAdmin2> {
   final _formKey = GlobalKey<FormState>();
-  late TextEditingController nameController;
+  late TextEditingController firstNameController;
+  late TextEditingController fatherNameController;
+  late TextEditingController lastNameController;
   late TextEditingController emailController;
   late TextEditingController passwordController;
 
@@ -40,17 +42,24 @@ class _AddAdmin2State extends State<AddAdmin2> {
   @override
   void initState() {
     super.initState();
-    nameController = TextEditingController();
+    firstNameController = TextEditingController();
+    fatherNameController = TextEditingController();
+    lastNameController = TextEditingController();
+
     emailController = TextEditingController();
     passwordController = TextEditingController();
   }
   @override
   void dispose() {
-    nameController.dispose();
+    firstNameController.dispose();
+    fatherNameController.dispose();
+    lastNameController.dispose();
+
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
   }
+
 
 
 
@@ -171,8 +180,20 @@ class _AddAdmin2State extends State<AddAdmin2> {
                       const SizedBox(height: 40),
 
                       buildTextFormField(
-                        controller: nameController,
-                        label: ConstStrings.fullname,
+                        controller: firstNameController,
+                        label: ConstStrings.name,
+                        keyboardType: TextInputType.name,
+                      ),
+                      const SizedBox(height: 20),
+                      buildTextFormField(
+                        controller: fatherNameController,
+                        label: ConstStrings.fathername,
+                        keyboardType: TextInputType.name,
+                      ),
+                      const SizedBox(height: 20),
+                      buildTextFormField(
+                        controller: lastNameController,
+                        label: ConstStrings.lastname,
                         keyboardType: TextInputType.name,
                       ),
                       const SizedBox(height: 20),
@@ -220,7 +241,9 @@ class _AddAdmin2State extends State<AddAdmin2> {
                               if (_formKey.currentState!.validate()) {
                                 // widget.onNext(); // زر حفظ
                                 AddAdminCubit.get(context).AddAdmin(
-                                    FullName: nameController.text,
+                                    FirstName: firstNameController.text,
+                                    FatherName: fatherNameController.text,
+                                    LastName: lastNameController.text,
                                     email: emailController.text,
                                     password: passwordController.text,
                                     program_id: 3);                              }

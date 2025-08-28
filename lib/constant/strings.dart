@@ -5,6 +5,10 @@ class ConstStrings {
   static const String enterYourEmail = 'البريد الإلكتروني';
   static const String enterYourPassword = 'كلمة المرور';
   static const String fullname= 'الاسم الكامل';
+  static const String name= 'الاسم ';
+  static const String fathername= 'اسم الأب';
+  static const String lastname= 'الكنية';
+
 
 
   static const String theFamilies = 'العائلات';
@@ -243,7 +247,7 @@ class ConstStrings {
   static const String       King = 'ملك ';
   static const String        Fare  = 'أجرة';
   static const String       Hosting  = 'استضافة ';
-  static const String       landlinePhoneNumber  = ' رقم الهاتف الأرضي للوصي';
+  static const String       landlinePhoneNumber  = ' رقم الهاتف الأرضي ';
   static const String        mobileNumberOfGuardian  = ' رقم الموبايل للوصي';
   static const String        sector  = 'القطاع';
   static const String NameOfProvider = 'اسم المعيل';
@@ -274,6 +278,8 @@ class ConstStrings {
   static const String PendingRequests = 'الطلبات المعلقة';
   static const String RejectedRequests = 'الطلبات المرفوضة ';
   static const String AcceptedRequests = 'الطلبات المقبولة ';
+  static const String causeOfDeath = 'سبب الوفاة ';
+
 
 
 

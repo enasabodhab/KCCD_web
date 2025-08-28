@@ -17,7 +17,10 @@ class UpdateAdminInformationCubit extends Cubit<UpdateAdminInformationState>{
 
 
   void updateAdminInformation({
-    required String FullName,
+    required String FirstName,
+    required String FatherName,
+    required String LastName,
+
     required String email,
     required String password,
 
@@ -27,7 +30,10 @@ class UpdateAdminInformationCubit extends Cubit<UpdateAdminInformationState>{
     DioHelper.postData(
       url: UpdateAdminInformation+'/${saveThing.admin_Id}',
       data:{
-        'FullName':FullName,
+        'FirstName':FirstName,
+        'FatherName':FatherName,
+        'LastName':LastName,
+
         'email':email,
         'password':password,
       } ,
@@ -44,19 +50,7 @@ class UpdateAdminInformationCubit extends Cubit<UpdateAdminInformationState>{
     })
         .catchError((error){
 
-      //
-      // print(error.toString());
-      // print(error.toString());
-      // print(error.toString());
-      // print(" Error: ${error.toString()}");
-      // print(error.toString());
-      // print("response: ${error.response!}");
-      // print("response: ${error.data}");
-      // print("response: ${error.data}");
-      //
-      // // addAdminModel2= AddAdminModel.fromJson(error.response!.data);
-      //
-      // emit(AddAdminErrorState(error.toString()));
+
       String errorMessage = 'حدث خطأ غير متوقع';
 
       if (error is DioError) {

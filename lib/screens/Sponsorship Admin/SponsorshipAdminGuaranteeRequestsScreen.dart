@@ -1,14 +1,20 @@
 import 'dart:convert';
 
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:kccd_web/Save_thing.dart';
 import 'package:kccd_web/component/card_component.dart';
 import 'package:kccd_web/component/dialog_component.dart';
 import 'package:kccd_web/constant/strings.dart';
 
+import '../../bloc/ActivateDetection cubit/ActivateDetection_cubit.dart';
+import '../../bloc/ActivateDetection cubit/ActivateDetection_state.dart';
 import '../../bloc/CreateFamilySponsorshipRequest cubit/CreateFamilySponsorshipRequest_cubit.dart';
 import '../../bloc/CreateFamilySponsorshipRequest cubit/CreateFamilySponsorshipRequest_state.dart';
+import '../../bloc/GetAllSponsorshipRequests cubit/GetAllSponsorshipRequests_cubit.dart';
+import '../../bloc/GetAllSponsorshipRequests cubit/GetAllSponsorshipRequests_state.dart';
 import '../../bloc/SearchByNameOrNumber cubit/SearchByNameOrNumber_cubit.dart';
 import '../../bloc/SearchByNameOrNumber cubit/SearchByNameOrNumber_state.dart';
 import '../../component/components.dart';
@@ -23,7 +29,32 @@ class SponsorshipAdminGuaranteeRequestsScreen extends StatefulWidget {
 }
 
 class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdminGuaranteeRequestsScreen> {
+
   final TextEditingController searchController = TextEditingController();
+
+// 🟡 خريطة الحالات: ما يظهر في الواجهة مقابل ما يُرسل للـ API
+  final Map<String, String?> statusOptions = {
+    'الكل': null,
+    'طلبات الكفالة': 'طلب كفالة',
+    'الطلبات المرفوضة': 'عائلة مرفوضة',
+    'الطلبات المقبولة': 'عائلة مقبولة',
+  };
+
+  String selectedStatusKey = 'الكل';
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration.zero, () {
+      _filter();
+    });
+  }
+
+  void _filter() {
+    GetAllSponsorshipRequestsCubit.get(context).getAllSponsorshipRequests(
+      status: statusOptions[selectedStatusKey],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +90,9 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                   backgroundColor: ConstColors.orange,
                   padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
                 ),
-                onPressed: (){},
+                onPressed: (){
+                  shoActivateDetectionDialog(context);
+                },
                 icon:  Icon(Icons.upload_sharp, color: Colors.white),
                 label:  Center(child: Text(ConstStrings.RaisedForExamination, style: TextStyle(color:Colors.white,
                     fontWeight: FontWeight.bold))),
@@ -106,7 +139,9 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                       padding: EdgeInsets.symmetric(horizontal:  12 , vertical: 20),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      shoActivateDetectionDialog(context);
+                    },
                     icon: const Icon(Icons.upload_sharp, color: Colors.white),
                     label: Text('')
 
@@ -132,7 +167,49 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
             ],
           ),
 
-          SizedBox(height: 20),
+          const SizedBox(height: 10),
+
+          Row(
+            children: [
+              PopupMenuButton<String>(
+                tooltip: "فلترة الحالة",
+                onSelected: (String newKey) {
+                  setState(() {
+                    selectedStatusKey = newKey;
+                  });
+                  _filter();
+                },
+                itemBuilder: (BuildContext context) {
+                  return statusOptions.keys.map((key) {
+                    return PopupMenuItem<String>(
+                      value: key,
+                      child: Text(key),
+                    );
+                  }).toList();
+                },
+                child: Container(
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[200],
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.filter_list, color: ConstColors.orange),
+                      const SizedBox(width: 8),
+                      Text(
+                        selectedStatusKey,
+                        style: const TextStyle(color: Colors.black),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10),
 
 
           ListOfFamilies(),
@@ -145,61 +222,91 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
 
   Widget ListOfFamilies(){
     return Expanded(
-      child: GridView.builder(
-        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+      child: BlocBuilder<GetAllSponsorshipRequestsCubit, GetAllSponsorshipRequestsState>(
+        builder: (context, state) {
+          return ConditionalBuilder(
+            condition: state is GetAllSponsorshipRequestsSuccessState,
+            builder: (context) {
+              final cubit = GetAllSponsorshipRequestsCubit.get(context);
+              final list = cubit.getAllSponsorshipRequestsModel.requests;
 
-            maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 1.2, // نسبة العرض إلى الارتفاع
-            mainAxisExtent: 200
-        ),
-        itemCount: 12,
-        itemBuilder: (context, index) {
-          return Stack(
-            children: [
-              buildCardWithOutIcon(
+              if (list.isEmpty) {
+                return const Center(child: Text("لا يوجد طلبات"));
+              }
 
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                      top: 30
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              return GridView.builder(
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+
+                    maxCrossAxisExtent: 300, //عرض البطاقة الثابت (تغيّره حسب ما يناسبك)
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 1.2, // نسبة العرض إلى الارتفاع
+                    mainAxisExtent: 200
+                ),
+                itemCount: list.length,
+                itemBuilder: (context, index) {
+                  final item = list[index];
+
+                  return Stack(
                     children: [
-                      labeledText(ConstStrings.Provider, "محمد أحمد"),
-                      SizedBox(height: 10,),
+                      buildCardWithOutIcon(
 
-                      labeledText(ConstStrings.NumberOfChildren, "3"),
-                      SizedBox(height: 10,),
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                              top: 30
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              labeledText(ConstStrings.Guardian, item.trusteeName),
+                              SizedBox(height: 10,),
+                              labeledText(ConstStrings.Provider, item.sponsorName),
+                              SizedBox(height: 10,),
+
+                              labeledText(ConstStrings.NumberOfChildren,'${item.numberOfChildren }'),
+                              SizedBox(height: 10,),
 
 
 
 
+                            ],
+                          ),
+                        ),
+
+                      )
+
+                          .animate()
+                          .fade(delay: (100 * index).ms, duration: 300.ms)
+                          .scale(begin: Offset(0.95, 0.95)),
+                      Positioned(
+                        bottom: 20,
+                        left: 20,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigat_To(context, SponsorshipAdminGuaranteeRequestsFamilyInformationScreen(requestId:item.requestID,));
+                          },
+                          child: Text(ConstStrings.Details,
+                            // style: TextStyle(color:ConstColors.orange),
+                          ),
+                        ),
+                      )
                     ],
-                  ),
-                ),
-
-              )
-
-                  .animate()
-                  .fade(delay: (100 * index).ms, duration: 300.ms)
-                  .scale(begin: Offset(0.95, 0.95)),
-              Positioned(
-                bottom: 20,
-                left: 20,
-                child: TextButton(
-                  onPressed: () {
-                    Navigat_To(context, SponsorshipAdminGuaranteeRequestsFamilyInformationScreen(familyId:1,));
-                  },
-                  child: Text(ConstStrings.Details,
-                    // style: TextStyle(color:ConstColors.orange),
-                  ),
-                ),
-              )
-            ],
+                  );
+                },
+              );
+            },
+            fallback: (context) {
+              if (state is GetAllSponsorshipRequestsLoadingState) {
+                return const Center(
+                    child:
+                    CircularProgressIndicator(color: ConstColors.darkBlue));
+              } else if (state is GetAllSponsorshipRequestsErrorState) {
+                return Center(child: Text("حدث خطأ: ${state.error}"));
+              }
+              return const SizedBox();
+            },
           );
-        },
+        } ,
       ),
     );
 
@@ -226,7 +333,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
       'وفاة طبيعية': 'وفاة طبيعية'
     };
     final Map<String, String> motherHealthStatusMap = {
-    'بحالة صحية جيدة': 'سليم',
+    'سليمة': 'سليم',
     'ذات إعاقة حركية': 'ذو إعاقة حركية',
     'كبيرة في السن': 'كبير في السن',
     'مريضة مرض خطير': 'مريض مرض خطير',
@@ -243,7 +350,45 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
       'متوفي': 'متوفي',
 
     };
-
+    final List<String> sectors = [
+      'الكسوة الجامع الكبير',
+      'الكسوة ساحة الحكماء',
+      'الكسوة حارة الصفير',
+      'الكسوة حارة الفرن الآلي',
+      'الكسوة حارة بيت الشيخ',
+      'الكسوة حارة بيت الزهنان',
+      'الكسوة حارة الجدارين',
+      'الكسوة جامع علي',
+      'الكسوة حارة منشرة سعيد',
+      'الكسوة حارة أيوب',
+      'الكسوة حارة فنصة',
+      'الكسوة حارة النهر',
+      'الكسوة الحارة الغربية',
+      'الكسوة جامع أبو بكر',
+      'الكسوة المنصورة',
+      'الكسوة طريق خولة',
+      'الكسوة وحدة المياه',
+      'الكسوة طريق العشاق',
+      'الكسوة جامع أنس',
+      'الكسوة حارة الديراني',
+      'الكسوة دوار الثوم',
+      'الكسوة حارة حجازي',
+      'الكسوة حارة الحلاق',
+      'الكسوة حارة المؤسسة',
+      'الكسوة الدوار الكبير',
+      'الكسوة طريق الكعامات',
+      'الكسوة مفرق الحرجلة',
+      'الكسوة السكة',
+      'الكسوة شراكس',
+      'الكسوة شارع الاستراحات',
+      'الكسوة رومينزا',
+      'الكسوة شارع الباسل',
+      'الكسوة مشفى الأماني',
+      'الكسوة حديقة العبد',
+      'الكسوة نازحين شمالية',
+      'الكسوة نازحين غربية',
+      'الكسوة حارة التربة'
+    ];
     // متغيرات الحالة
     String selectedAnswerForMotherGuardian = '';
     String selectedAnswerForMotherProvider = '';
@@ -293,6 +438,8 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
     String? selectedRelationshipOfGuardian;
     String? selectedNumberOfChildren;
     String? selectedNumberOfSector;
+    String? selectedAreaName; // لحفظ اسم المنطقة المختارة
+
     String? selectedHousingStatus;
     String? selectedNatureHfHousing;
 
@@ -758,11 +905,13 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         controller: FamilyBookNumberController,
                         icon: Icons.numbers,
                         hint: 'رقم دفتر العائلة',
-                        validator: (val) {
-                          if (val == null || val.isEmpty) return "يرجى إدخال رقم دفتر العائلة";
-                          if (val.length >4) return "رقم دفتر العائلة يجب أن يكون 4 أرقام على الأكثر";
-                          return null;
-                      }
+                          validator: (val) => val == null || val.isEmpty ? "يرجى إدخال رقم دفتر العائلة" : null,
+
+                      //     validator: (val) {
+                      //     if (val == null || val.isEmpty) return "يرجى إدخال رقم دفتر العائلة";
+                      //     if (val.length >4) return "رقم دفتر العائلة يجب أن يكون 4 أرقام على الأكثر";
+                      //     return null;
+                      // }
                       ),
                       inputFormFieldWithIcon(
                         label: ConstStrings.HousingInformation,
@@ -771,15 +920,32 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         hint: ConstStrings.PlaceOfResidence,
                         validator: (val) => val == null || val.isEmpty ? "يرجى إدخال العنوان" : null,
                       ),
+                      // infoDropdownFormField(
+                      //   label: 'القطاع',
+                      //   options: ["1", "2", "3", "4", "5", "6", "7", "8","9","10",
+                      //     "11", "12", "13", "14", "15", "16", "17", "18","19","20","21", "22", "23", "24", "25",
+                      //     "26", "27", "28","29","30","31", "32", "33", "34", "35", "36", "37"],
+                      //   selectedValue: selectedNumberOfSector,
+                      //   onChanged: (val) => setStateDialog(() => selectedNumberOfSector = val),
+                      //   validator: (value) {
+                      //     if (value == null || value.isEmpty) return 'يرجى اختيار رقم القطاع';
+                      //     return null;
+                      //   },
+                      // ),
                       infoDropdownFormField(
                         label: 'القطاع',
-                        options: ["1", "2", "3", "4", "5", "6", "7", "8","9","10",
-                          "11", "12", "13", "14", "15", "16", "17", "18","19","20","21", "22", "23", "24", "25",
-                          "26", "27", "28","29","30","31", "32", "33", "34", "35", "36", "37"],
-                        selectedValue: selectedNumberOfSector,
-                        onChanged: (val) => setStateDialog(() => selectedNumberOfSector = val),
+                        options: sectors, // استخدام قائمة المناطق بدلاً من الأرقام
+                        selectedValue: selectedAreaName,
+                        onChanged: (val) {
+                          setStateDialog(() {
+                            selectedAreaName = val;
+                            // يمكنك هنا الحصول على الرقم المقابل للمنطقة إذا لزم الأمر
+                            // int areaIndex = sectors.indexOf(val!) + 1; // +1 لأن الفهرس يبدأ من 0
+                            selectedNumberOfSector =(sectors.indexOf(val!) + 1).toString();
+                          });
+                        },
                         validator: (value) {
-                          if (value == null || value.isEmpty) return 'يرجى اختيار رقم القطاع';
+                          if (value == null || value.isEmpty) return 'يرجى اختيار المنطقة';
                           return null;
                         },
                       ),
@@ -833,6 +999,8 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                     if (state is CreateFamilySponsorshipRequestSuccessState) {
                       Navigator.pop(context);
                       showTopLeftSnackbar(context, state.createFamilySponsorshipRequestModel.message);
+                      _filter();
+
                     } else if (state is CreateFamilySponsorshipRequestErrorState) {
                       showTopLeftSnackbar(context, isError: true, state.error);
 
@@ -894,7 +1062,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                       // 1. إضافة الأم (إجبارية)
                                       familyMembers.add({
                                         "Relation": "الأم",
-                                        "Name": nameController.text,
+                                        "Name": selectedAnswerForMotherGuardian == "نعم" ? null :nameController.text,
                                         "NationalID": nationalIDforMotherController.text,
                                         "MaritalStatus": maritalStatusMap[selectedMaritalStatus] ?? selectedMaritalStatus,
                                         "HealthStatus": motherHealthStatusMap[selectedHealthStatuOfMother] ?? selectedHealthStatuOfMother,
@@ -907,7 +1075,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                       // 2. إضافة الأب (إجباري)
                                       familyMembers.add({
                                         "Relation": "الأب",
-                                        "Name": FatherNameController.text,
+                                        "Name":selectedAnswerForFatherGuardian == "نعم"?null: FatherNameController.text,
                                         "NationalID": nationalIDforFatherController.text,
                                         "HealthStatus": fatherHealthStatusMap[selectedHealthStatuOfFather] ?? selectedHealthStatuOfFather,
                                         "Trustee": selectedAnswerForFatherGuardian == "نعم",
@@ -985,6 +1153,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                         numberOfChildren: int.parse(selectedNumberOfChildren!),
                                         FamilyBookNumber: int.parse(FamilyBookNumberController.text),
                                         sectorId: int.parse(selectedNumberOfSector!),
+                                        // sectorId: sectors.indexOf(selectedNumberOfSector!) + 1,
                                         landLineNumber: landlinePhoneNumberController.text.isEmpty
                                             ? null
                                             :landlinePhoneNumberController.text,
@@ -1017,5 +1186,381 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
       motherCauseOfDeathController.dispose();
       fatherCauseOfDeathController.dispose();
     });
+  }
+
+  // void shoActivateDetectionDialog(BuildContext context) {
+  //   final List<String> classifications = ["مرفوض", "طلب كفالة"];
+  //   final Map<String, int> rejectionReasons = {
+  //     "الطفل لا يدري": 1,
+  //     "العائلة غير محتاجة": 2,
+  //     "سبب آخر": 3,
+  //   };
+  //
+  //   List<String> selectedClassifications = [];
+  //   List<int> selectedRejectionReasonIDs = [];
+  //
+  //
+  //   final _formKey = GlobalKey<FormState>();
+  //   final taskDescriptionController = TextEditingController();
+  //   final deadlineController = TextEditingController();
+  //
+  //   return showCustomDialog(
+  //     context: context,
+  //     title: "رفع العائلات للكشف",
+  //     contentBuilder: (setStateDialog) {
+  //       return [
+  //         BlocProvider(
+  //           create: (context) => ActivateDetectionCubit(),
+  //
+  //           child: BlocConsumer<ActivateDetectionCubit, ActivateDetectionState>(
+  //             listener: (context, state) {
+  //               if (state is ActivateDetectionSuccessState) {
+  //                 Navigator.of(context).pop();
+  //                 showTopLeftSnackbar(context, ActivateDetectionCubit.get(context).activateInspectionModel!.message);
+  //               }
+  //               if (state is ActivateDetectionErrorState) {
+  //                 showTopLeftSnackbar(context, state.error, isError: true);
+  //               }
+  //             },
+  //             builder: (context, state) {
+  //
+  //               return Center(
+  //                   child: SingleChildScrollView(
+  //                     child: Form(
+  //                       key: _formKey,
+  //                       child: Column(
+  //                         crossAxisAlignment: CrossAxisAlignment.start,
+  //                         children: [
+  //                           const SizedBox(height: 8),
+  //                           Text(
+  //                             "يرجى اختيار أصناف العائلات للكشف عنها وتاريخ الانتهاء من الكشف.",
+  //                             style: TextStyle(color: Colors.grey[600]),
+  //                           ),
+  //                           const SizedBox(height: 20),
+  //
+  //                           // // حقل التصنيفات
+  //                           // categorySelector(
+  //                           //   context: context,
+  //                           //   allCategories: classifications,
+  //                           //   selectedCategories: selectedClassifications,
+  //                           //   onCategoriesSelected: (selectedItems) {
+  //                           //     setStateDialog(() {
+  //                           //       selectedClassifications = selectedItems;
+  //                           //       if (!selectedItems.contains("مرفوض")) {
+  //                           //         selectedRejectionReasonIDs.clear();
+  //                           //       }
+  //                           //     });
+  //                           //   },
+  //                           // ),
+  //                           //
+  //                           // // حقل أسباب الرفض (يظهر فقط إذا تم اختيار "مرفوض")
+  //                           // if (selectedClassifications.contains("مرفوض"))
+  //                           //   reasonSelector(
+  //                           //     context: context,
+  //                           //     allReasons: rejectionReasons,
+  //                           //     selectedReasonIds: selectedRejectionReasonIDs,
+  //                           //     onReasonsSelected: (selectedIds) {
+  //                           //       setStateDialog(() {
+  //                           //         selectedRejectionReasonIDs = selectedIds;
+  //                           //       });
+  //                           //     },
+  //                           //   ),
+  //                           // حقل التصنيفات
+  //                           MultiSelectDialog<String>(
+  //                             context: context,
+  //                             title: "اختر التصنيفات",
+  //                             label: "التصنيفات",
+  //                             items: {for (var item in classifications) item: item},
+  //                             selectedValues: selectedClassifications,
+  //                             onSelectionChanged: (values) {
+  //                               setStateDialog(() {
+  //                                 selectedClassifications = values.cast<String>();
+  //                                 if (!values.contains("مرفوض")) {
+  //                                   selectedRejectionReasonIDs.clear();
+  //                                 }
+  //                               });
+  //                             },
+  //                             prefixIcon: Icons.category,
+  //                             chipColor: Colors.blue,
+  //                           ),
+  //
+  //                           // حقل أسباب الرفض
+  //                           if (selectedClassifications.contains("مرفوض"))
+  //                             MultiSelectDialog<int>(
+  //                               context: context,
+  //                               title: "اختر أسباب الرفض",
+  //                               label: "أسباب الرفض",
+  //                               items: rejectionReasons,
+  //                               selectedValues: selectedRejectionReasonIDs,
+  //                               onSelectionChanged: (values) {
+  //                                 setStateDialog(() {
+  //                                   selectedRejectionReasonIDs = values.cast<int>();
+  //                                 });
+  //                               },
+  //                               prefixIcon: Icons.report_problem,
+  //                               chipColor: Colors.red,
+  //                             ),
+  //
+  //
+  //                           // حقل وصف المهمة
+  //                           buildTextFormField(
+  //                             prefixIcon: Icons.description,
+  //                             controller: taskDescriptionController,
+  //                             label: ConstStrings.TaskDescription,
+  //                             keyboardType: TextInputType.text,
+  //                           ),
+  //                           const SizedBox(height: 12),
+  //
+  //                           // حقل التاريخ
+  //                           GestureDetector(
+  //                             onTap: () async {
+  //                               final pickedDate = await showDatePicker(
+  //                                 context: context,
+  //                                 initialDate: DateTime.now(),
+  //                                 firstDate: DateTime.now(),
+  //                                 lastDate: DateTime(2100),
+  //                               );
+  //                               if (pickedDate != null) {
+  //                                 final formatted = DateFormat('yyyy-MM-dd').format(pickedDate);
+  //                                 deadlineController.text = formatted;
+  //                               }
+  //                             },
+  //                             child: AbsorbPointer(
+  //                               child: buildTextFormField(
+  //                                 prefixIcon: Icons.access_time,
+  //                                 controller: deadlineController,
+  //                                 label: "تاريخ الانتهاء",
+  //                               ),
+  //                             ),
+  //                           ),
+  //                           const SizedBox(height: 20),
+  //                         ],
+  //                       ),
+  //                     ),
+  //                   ));
+  //             },
+  //           ),
+  //         ),
+  //       ];
+  //     },
+  //     primaryButtonText: ConstStrings.Confirmation,
+  //     primaryButtonIcon: Icons.check,
+  //     primaryButtonAction: () {
+  //       if (_formKey.currentState!.validate()) {
+  //         if (selectedClassifications.isEmpty) {
+  //           showTopLeftSnackbar(context, "يرجى اختيار تصنيف واحد على الأقل", isError: true);
+  //           return;
+  //         }
+  //
+  //         if (selectedClassifications.contains("مرفوض") &&
+  //             selectedRejectionReasonIDs.isEmpty) {
+  //           showTopLeftSnackbar(context, "يرجى اختيار سبب الرفض", isError: true);
+  //           return;
+  //         }
+  //
+  //         final requestData = {
+  //           "Classifications": selectedClassifications,
+  //           "RejectionReasonIDs": selectedRejectionReasonIDs,
+  //           "DueDate": deadlineController.text,
+  //           "Description": taskDescriptionController.text,
+  //         };
+  //
+  //         print("Request to API: $requestData");
+  //         // هنا يمكنك إضافة كود إرسال البيانات للـ API
+  //         ActivateDetectionCubit.get(context).activateDetection(
+  //             classifications: selectedClassifications,
+  //             rejectionReasonIDs: selectedRejectionReasonIDs,
+  //             dueDate: deadlineController.text,
+  //             description: taskDescriptionController.text);
+  //       }
+  //     },
+  //     secondaryButtonText: ConstStrings.Ignore,
+  //     secondaryButtonIcon: Icons.cancel,
+  //     secondaryButtonAction: () {
+  //       Navigator.of(context).pop();
+  //     },
+  //   );
+  // }
+  void shoActivateDetectionDialog(BuildContext context) {
+    final cubit = ActivateDetectionCubit(); // إنشاء الكيوبت هنا
+
+    final List<String> classifications =  [
+      'أبناء الشهداء',
+      'أبناء يتامى',
+      'أبناء لأب مريض',
+      'أبناء لأب فقير',
+      'أبناء لأم مطلقة',
+      'مرفوض',
+      'متفرقات',
+      'طلب كفالة'
+    ];
+    final Map<String, int> rejectionReasons = {
+      'لا يوجد معيل': 1,
+      'دخل غير كافٍ': 2,
+    };
+
+    // نقل المتغيرات هنا لتكون متاحة لكل الأجزاء
+    final _formKey = GlobalKey<FormState>();
+    final taskDescriptionController = TextEditingController();
+    final deadlineController = TextEditingController();
+    List<String> selectedClassifications = [];
+    List<int> selectedRejectionReasonIDs = [];
+
+    return showCustomDialog(
+      context: context,
+      title: "رفع العائلات للكشف",
+      contentBuilder: (setStateDialog) {
+        return [
+          BlocProvider.value(
+            value: cubit,
+            child: BlocConsumer<ActivateDetectionCubit, ActivateDetectionState>(
+              listener: (context, state) {
+                if (state is ActivateDetectionSuccessState) {
+                  Navigator.of(context).pop();
+                  showTopLeftSnackbar(context, ActivateDetectionCubit.get(context).activateInspectionModel!.message);
+                }
+                if (state is ActivateDetectionErrorState) {
+                  showTopLeftSnackbar(context, state.error, isError: true);
+                }
+              },
+              builder: (context, state) {
+                return Center(
+                  child: SingleChildScrollView(
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 8),
+                          Text(
+                            "يرجى اختيار أصناف العائلات للكشف عنها وتاريخ الانتهاء من الكشف.",
+                            style: TextStyle(color: Colors.grey[600]),
+                          ),
+                          const SizedBox(height: 20),
+
+                          MultiSelectDialog<String>(
+                            context: context,
+                            title: "اختر التصنيفات",
+                            label: "التصنيفات",
+                            items: {for (var item in classifications) item: item},
+                            selectedValues: selectedClassifications,
+                            onSelectionChanged: (values) {
+                              setStateDialog(() {
+                                selectedClassifications = values.cast<String>();
+                                if (!values.contains("مرفوض")) {
+                                  selectedRejectionReasonIDs.clear();
+                                }
+                              });
+                            },
+                            prefixIcon: Icons.category,
+                            chipColor: Colors.blue,
+                          ),
+
+                          // حقل أسباب الرفض
+                          if (selectedClassifications.contains("مرفوض"))
+                            MultiSelectDialog<int>(
+                              context: context,
+                              title: "اختر أسباب الرفض",
+                              label: "أسباب الرفض",
+                              items: rejectionReasons,
+                              selectedValues: selectedRejectionReasonIDs,
+                              onSelectionChanged: (values) {
+                                setStateDialog(() {
+                                  selectedRejectionReasonIDs = values.cast<int>();
+                                });
+                              },
+                              prefixIcon: Icons.report_problem,
+                              chipColor: Colors.red,
+                            ),
+
+                          inputFormFieldWithIcon(
+                            label: ConstStrings.TaskDescription,
+                            controller: taskDescriptionController,
+                            icon: Icons.description,
+                            hint: ConstStrings.TaskDescription,
+
+                                validator: (val) {
+                                if (val == null || val.isEmpty) return "يرجى إدخال وصف المهمة";
+                                if (val.length <10) return "وصف المهمة يجب أن يحتوي 10 حروف على الأقل";
+                                if (val.length >1000) return "وصف المهمة يجب أن يحتوي 1000 حروف على الأكثر";
+
+                                return null;
+
+                            }
+                          ),
+                          // // حقل وصف المهمة
+                          // buildTextFormField(
+                          //   prefixIcon: Icons.description,
+                          //   controller: taskDescriptionController,
+                          //   label: ConstStrings.TaskDescription,
+                          //   keyboardType: TextInputType.text,
+                          // ),
+                          const SizedBox(height: 12),
+
+                          // حقل التاريخ
+                          GestureDetector(
+                            onTap: () async {
+                              final pickedDate = await showDatePicker(
+                                context: context,
+                                initialDate: DateTime.now(),
+                                firstDate: DateTime.now(),
+                                lastDate: DateTime(2100),
+                              );
+                              if (pickedDate != null) {
+                                final formatted = DateFormat('yyyy-MM-dd').format(pickedDate);
+                                deadlineController.text = formatted;
+                              }
+                            },
+                            child: AbsorbPointer(
+                              child: buildTextFormField(
+                                prefixIcon: Icons.access_time,
+                                controller: deadlineController,
+                                label: "تاريخ الانتهاء",
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ];
+      },
+      primaryButtonText: ConstStrings.Confirmation,
+      primaryButtonIcon: Icons.check,
+      primaryButtonAction: () {
+        if (_formKey.currentState!.validate()) {
+          if (selectedClassifications.isEmpty) {
+            showTopLeftSnackbar(context, "يرجى اختيار تصنيف واحد على الأقل", isError: true);
+            return;
+          }
+
+          if (selectedClassifications.contains("مرفوض") &&
+              selectedRejectionReasonIDs.isEmpty) {
+            showTopLeftSnackbar(context, "يرجى اختيار سبب الرفض", isError: true);
+            return;
+          }
+
+
+          cubit.activateDetection(
+            classifications: selectedClassifications,
+            rejectionReasonIDs: selectedRejectionReasonIDs,
+            dueDate: deadlineController.text,
+            description: taskDescriptionController.text,
+          );
+        }
+      },
+      secondaryButtonText: ConstStrings.Ignore,
+      secondaryButtonIcon: Icons.cancel,
+      secondaryButtonAction: () {
+
+        cubit.close();
+        Navigator.of(context).pop();
+      },
+    );
   }
 }

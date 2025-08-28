@@ -49,8 +49,7 @@ class _VolunteerAdminSidbarScreenState extends State<VolunteerAdminSidbarScreen>
       create:(context) => GetAllJoiningRequestsCubit(),
       child: VolunteerAdminAllJoiningRequestsScreen(),
     ),
-    VolunteerAdminTasksVolunteerScreen(),
-    SponsorshipAdminTasksVolunteerScreen(),
+
     BlocProvider(
       create:(context) => GetMyCreatedTasksCubit(),
       child:     VolunteerAdminTasksVolunteerScreen(),

@@ -27,7 +27,6 @@ void login({
         'password':password,
   } ,
   ).then((value){
-     // print(value.data);
     print("response: ${value.data}");
 
 

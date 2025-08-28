@@ -29,7 +29,10 @@ bool isPasswordVisible = false;
 
 class _AddAdmin1State extends State<AddAdmin1> {
   final _formKey = GlobalKey<FormState>();
-  late TextEditingController nameController;
+  late TextEditingController firstNameController;
+  late TextEditingController fatherNameController;
+  late TextEditingController lastNameController;
+
   late TextEditingController emailController;
   late TextEditingController passwordController;
 
@@ -38,13 +41,19 @@ class _AddAdmin1State extends State<AddAdmin1> {
   @override
   void initState() {
     super.initState();
-    nameController = TextEditingController();
+    firstNameController = TextEditingController();
+    fatherNameController = TextEditingController();
+    lastNameController = TextEditingController();
+
     emailController = TextEditingController();
     passwordController = TextEditingController();
   }
   @override
   void dispose() {
-    nameController.dispose();
+    firstNameController.dispose();
+    fatherNameController.dispose();
+    lastNameController.dispose();
+
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -122,22 +131,6 @@ class _AddAdmin1State extends State<AddAdmin1> {
 
             print('error');
             print('error: ${state.error}');
-            //
-            // final model = AddAdminCubit.get(context).addAdminModel;
-            // if (model != null) {
-            //   showTopLeftSnackbar(context, model.message);
-            //   print(model.message);
-            // }
-
-            // if (state.errorModel?.errors?.email != null) {
-            //   print('تفاصيل البريد: ${state.errorModel!.errors!.email.first}');
-            // }
-            // if (state. != null) {
-            //   print('تفاصيل البريد: ${state.errorModel!.message}');
-            //   showTopLeftSnackbar(context,
-            //       'Failed to add addmin: ${state.errorModel!.message}');
-            //
-            // }
             showTopLeftSnackbar(context,
                 '${state.error}', isError: true);
 
@@ -167,8 +160,20 @@ class _AddAdmin1State extends State<AddAdmin1> {
                       const SizedBox(height: 40),
 
                       buildTextFormField(
-                        controller: nameController,
-                        label: ConstStrings.fullname,
+                        controller: firstNameController,
+                        label: ConstStrings.name,
+                        keyboardType: TextInputType.name,
+                      ),
+                      const SizedBox(height: 20),
+                      buildTextFormField(
+                        controller: fatherNameController,
+                        label: ConstStrings.fathername,
+                        keyboardType: TextInputType.name,
+                      ),
+                      const SizedBox(height: 20),
+                      buildTextFormField(
+                        controller: lastNameController,
+                        label: ConstStrings.lastname,
                         keyboardType: TextInputType.name,
                       ),
                       const SizedBox(height: 20),
@@ -190,6 +195,7 @@ class _AddAdmin1State extends State<AddAdmin1> {
                             isPasswordVisible = !isPasswordVisible;
                           });
                         },
+
                       ),
                       const SizedBox(height: 30),
 
@@ -216,7 +222,9 @@ class _AddAdmin1State extends State<AddAdmin1> {
                               if (_formKey.currentState!.validate()) {
                                 // widget.onNext(); // زر حفظ
                                 AddAdminCubit.get(context).AddAdmin(
-                                    FullName: nameController.text,
+                                    FirstName: firstNameController.text,
+                                    FatherName: fatherNameController.text,
+                                    LastName: lastNameController.text,
                                     email: emailController.text,
                                     password: passwordController.text,
                                     program_id: 2);

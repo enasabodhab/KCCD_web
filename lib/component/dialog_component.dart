@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:kccd_web/component/button_component.dart';
 
@@ -322,6 +323,55 @@ Widget infoDropdownFormField({
   );
 }
 
+// Widget inputFormFieldWithIcon({
+//   required String label,
+//   required TextEditingController controller,
+//   required IconData icon,
+//   String? hint,
+//   String? Function(String?)? validator,
+//   TextInputType keyboardType = TextInputType.text,
+// }) {
+//   return Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: [
+//       // Text(label, style: GoogleFonts.cairo(fontSize: 13)),
+//       const SizedBox(height: 6),
+//       TextFormField(
+//         controller: controller,
+//         keyboardType: keyboardType,
+//         textDirection: TextDirection.rtl,
+//         validator: validator,
+//         style: const TextStyle(
+//           color: Colors.black,
+//           fontSize: 14,
+//         ),
+//         decoration: InputDecoration(
+//           labelText: hint,
+//           labelStyle: GoogleFonts.cairo(fontSize: 13),
+//           hintTextDirection: TextDirection.rtl,
+//           prefixIcon: Icon(icon, color: Colors.grey),
+//           filled: true,
+//           fillColor: ConstColors.darkWhite,
+//           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+//           enabledBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8),
+//             borderSide: BorderSide(color: Colors.grey.shade400),
+//           ),
+//           focusedBorder: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8),
+//             borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+//           ),
+//           border: OutlineInputBorder(
+//             borderRadius: BorderRadius.circular(8),
+//             borderSide: BorderSide(color: Colors.grey.shade400),
+//           ),
+//         ),
+//       ),
+//       const SizedBox(height: 20),
+//     ],
+//   );
+// }
+
 Widget inputFormFieldWithIcon({
   required String label,
   required TextEditingController controller,
@@ -329,17 +379,20 @@ Widget inputFormFieldWithIcon({
   String? hint,
   String? Function(String?)? validator,
   TextInputType keyboardType = TextInputType.text,
+  List<TextInputFormatter>? inputFormatters, // إضافة هذه الخاصية
+  void Function(String)? onChanged, // إضافة على سبيل الاحتياط
 }) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      // Text(label, style: GoogleFonts.cairo(fontSize: 13)),
       const SizedBox(height: 6),
       TextFormField(
         controller: controller,
         keyboardType: keyboardType,
         textDirection: TextDirection.rtl,
         validator: validator,
+        inputFormatters: inputFormatters, // استخدام inputFormatters هنا
+        onChanged: onChanged, // استخدام onChanged إذا أضفتها
         style: const TextStyle(
           color: Colors.black,
           fontSize: 14,
@@ -370,8 +423,6 @@ Widget inputFormFieldWithIcon({
     ],
   );
 }
-
-
 
 Widget yesNoSelector({
   required String label,
@@ -680,5 +731,265 @@ Future<void> showVolunteerSelectionDialog({
         ),
       );
     },
+  );
+}
+// Widget MultiSelectDialog<T>({
+//   required BuildContext context,
+//   required String title,
+//   required String label,
+//   required Map<String, T> items,
+//   required List<T> selectedValues,
+//   required Function(List<T>) onSelectionChanged,
+//   IconData? prefixIcon,
+//   Color? chipColor,
+// }) {
+//   final selectedItems = selectedValues
+//       .map((value) => items.entries.firstWhere((e) => e.value == value).key)
+//       .toList();
+//
+//   return StatefulBuilder(
+//     builder: (context, setState) => Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Text(label, style: TextStyle(fontSize: 16)),
+//         SizedBox(height: 6),
+//         GestureDetector(
+//           onTap: () async {
+//             final result = await showDialog<List<String>>(
+//               context: context,
+//               builder: (context) {
+//                 List<String> tempSelected = List.from(selectedItems);
+//                 return StatefulBuilder(
+//                   builder: (context, setStateDialog) {
+//                     return AlertDialog(
+//                       title: Text(title),
+//                       content: SingleChildScrollView(
+//                         child: Column(
+//                           children: items.keys.map((item) {
+//                             return CheckboxListTile(
+//                               value: tempSelected.contains(item),
+//                               title: Text(item),
+//                               onChanged: (checked) {
+//                                 setStateDialog(() {
+//                                   checked == true
+//                                       ? tempSelected.add(item)
+//                                       : tempSelected.remove(item);
+//                                 });
+//                               },
+//                             );
+//                           }).toList(),
+//                         ),
+//                       ),
+//                       actions: [
+//                         Row(
+//                           children: [
+//                             customButton(
+//                               textColor: Colors.white,
+//                               iconColor: Colors.white,
+//                               text: "تأكيد",
+//                               color: ConstColors.orange,
+//                               onPressed: () => Navigator.pop(context, tempSelected),
+//                               icon: Icons.check,
+//                             ),
+//                             TextButton(
+//                               onPressed: () => Navigator.pop(context, null),
+//                               child: const Text("إلغاء"),
+//                             ),
+//                           ],
+//                         ),
+//                       ],
+//                     );
+//                   },
+//                 );
+//               },
+//             );
+//
+//             if (result != null) {
+//               final selected = result
+//                   .map((item) => items[item]!)
+//                   .toList();
+//               setState(() {
+//                 selectedValues.clear();
+//                 selectedValues.addAll(selected);
+//                 onSelectionChanged(selected);
+//               });
+//             }
+//           },
+//           child: Container(
+//             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+//             decoration: BoxDecoration(
+//               color: ConstColors.white,
+//               border: Border.all(color: ConstColors.darkBlue),
+//               borderRadius: BorderRadius.circular(8),
+//             ),
+//             child: Row(
+//               children: [
+//                 if (prefixIcon != null) ...[
+//                   Icon(prefixIcon, color: Colors.grey),
+//                   SizedBox(width: 8),
+//                 ],
+//                 Expanded(
+//                   child: Text(
+//                     selectedItems.isEmpty
+//                         ? "اختر"
+//                         : "تم اختيار ${selectedItems.length}",
+//                     style: TextStyle(fontSize: 16, color: Colors.grey),
+//                   ),
+//                 ),
+//                 Icon(Icons.arrow_drop_down, color: Colors.grey),
+//               ],
+//             ),
+//           ),
+//         ),
+//         if (selectedItems.isNotEmpty) ...[
+//           SizedBox(height: 10),
+//           Wrap(
+//             spacing: 6,
+//             children: selectedItems
+//                 .map((e) => Chip(
+//               label: Text(e, style: TextStyle(color: Colors.white)),
+//               backgroundColor: chipColor ?? ConstColors.darkBlue,
+//             ))
+//                 .toList(),
+//           ),
+//         ],
+//         SizedBox(height: 20),
+//       ],
+//     ),
+//   );
+// }
+Widget MultiSelectDialog<T>({
+  required BuildContext context,
+  required String title,
+  required String label,
+  required Map<String, T> items,
+  required List<T> selectedValues,
+  required Function(List<T>) onSelectionChanged,
+  IconData? prefixIcon,
+  Color? chipColor,
+}) {
+  final selectedItems = selectedValues
+      .map((value) => items.entries.firstWhere((e) => e.value == value).key)
+      .toList();
+
+  return StatefulBuilder(
+    builder: (context, setState) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // إزالة نص Label من هنا ونقله داخل الحقل
+        GestureDetector(
+          onTap: () async {
+            final result = await showDialog<List<String>>(
+              context: context,
+              builder: (context) {
+                List<String> tempSelected = List.from(selectedItems);
+                return StatefulBuilder(
+                  builder: (context, setStateDialog) {
+                    return AlertDialog(
+                      title: Text(title),
+                      content: SingleChildScrollView(
+                        child: Column(
+                          children: items.keys.map((item) {
+                            return CheckboxListTile(
+                              value: tempSelected.contains(item),
+                              title: Text(item),
+                              onChanged: (checked) {
+                                setStateDialog(() {
+                                  checked == true
+                                      ? tempSelected.add(item)
+                                      : tempSelected.remove(item);
+                                });
+                              },
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                      actions: [
+                        Row(
+                          children: [
+                            customButton(
+                              textColor: Colors.white,
+                              iconColor: Colors.white,
+                              text: "تأكيد",
+                              color: ConstColors.orange,
+                              onPressed: () => Navigator.pop(context, tempSelected),
+                              icon: Icons.check,
+                            ),
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, null),
+                              child: const Text("إلغاء"),
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
+                );
+              },
+            );
+
+            if (result != null) {
+              final selected = result
+                  .map((item) => items[item]!)
+                  .toList();
+              setState(() {
+                selectedValues.clear();
+                selectedValues.addAll(selected);
+                onSelectionChanged(selected);
+              });
+            }
+          },
+          child: InputDecorator(
+            decoration: InputDecoration(
+              labelText: label,
+              labelStyle: GoogleFonts.cairo(fontSize: 13),
+              prefixIcon: prefixIcon != null ? Icon(prefixIcon, color: Colors.grey) : null,
+              suffixIcon: Icon(Icons.arrow_drop_down, color: Colors.grey),
+              filled: true,
+              fillColor: ConstColors.darkWhite,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade400),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade600, width: 1.5),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+                borderSide: BorderSide(color: Colors.grey.shade400),
+              ),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    selectedItems.isEmpty ? "اختر" : selectedItems.join(", "),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: selectedItems.isEmpty ? Colors.grey : Colors.black,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (selectedItems.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            children: selectedItems
+                .map((e) => Chip(
+              label: Text(e, style: const TextStyle(color: Colors.white)),
+              backgroundColor: chipColor ?? ConstColors.darkBlue,
+            ))
+                .toList(),
+          ),
+        ],
+        const SizedBox(height: 20),
+      ],
+    ),
   );
 }

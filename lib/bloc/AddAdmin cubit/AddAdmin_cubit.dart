@@ -17,7 +17,10 @@ class AddAdminCubit extends Cubit<AddAdminState>{
 
 
   void AddAdmin({
-    required String FullName,
+    required String FirstName,
+    required String FatherName,
+    required String LastName,
+
     required String email,
     required String password,
     required int program_id,
@@ -28,7 +31,9 @@ class AddAdminCubit extends Cubit<AddAdminState>{
     DioHelper.postData(
       url: ADDADMIN,
       data:{
-        'FullName':FullName,
+        'FirstName':FirstName,
+        'FatherName':FatherName,
+        'LastName':LastName,
         'email':email,
         'password':password,
         'program_id':program_id,

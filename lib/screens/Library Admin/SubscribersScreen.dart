@@ -1,4 +1,15 @@
+import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kccd_web/bloc/showSubscribeUsersInLibrary%20cubit/showSubscribeUsersInLibrary_cubit.dart';
+import '../../Save_thing.dart';
+import '../../bloc/cancelSubscribeForUser cubit/cancelSubscribeForUser_cubit.dart';
+import '../../bloc/cancelSubscribeForUser cubit/cancelSubscribeForUser_state.dart';
+import '../../bloc/renewSubscribeForUser cubit/renewSubscribeForUser_cubit.dart';
+import '../../bloc/renewSubscribeForUser cubit/renewSubscribeForUser_state.dart';
+import '../../bloc/showSubscribeUsersInLibrary cubit/showSubscribeUsersInLibrary_state.dart';
+import '../../component/components.dart';
+import '../../component/dialog_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
 
@@ -10,118 +21,215 @@ class SubscribersScreen extends StatefulWidget {
 }
 
 class _SubscribersScreenState extends State<SubscribersScreen> {
-  final List<Map<String, String>> subscribers = [
-    {
-      'name': 'أحمد العلي',
-      'type': 'مكفول',
-      'startDate': '2024-01-01',
-      'endDate': '2024-12-31',
-    },
-    {
-      'name': 'سارة إبراهيم',
-      'type': 'متطوع',
-      'startDate': '2024-05-15',
-      'endDate': '2025-05-14',
-    },
-    {
-      'name': 'ليلى حسن',
-      'type': 'مستخدم عادي',
-      'startDate': '2023-09-01',
-      'endDate': '2024-08-31',
-    },
-  ];
 
-  void _renewSubscription(int index) {
-    setState(() {
-      subscribers[index]['startDate'] = '2025-01-01';
-      subscribers[index]['endDate'] = '2025-12-31';
-    });
-  }
-
-  void _deleteSubscriber(int index) {
-    setState(() {
-      subscribers.removeAt(index);
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            "قائمة المشتركين",
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          backgroundColor: ConstColors.darkBlue,
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Align(
-            alignment: Alignment.topRight,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                double tableWidth = constraints.maxWidth > 900 ? 900 : constraints.maxWidth;
-                return SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: tableWidth),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        buildCustomTableHeader([
-                          const CustomTableCell(text: 'اسم المشترك', textColor: ConstColors.darkBlue),
-                          const CustomTableCell(text: 'نوع المشترك', textColor: ConstColors.darkBlue),
-                          const CustomTableCell(text: 'تاريخ البداية', textColor: ConstColors.darkBlue),
-                          const CustomTableCell(text: 'تاريخ النهاية', textColor: ConstColors.darkBlue),
-                          const CustomTableCell(isIcon: true),
-                          const CustomTableCell(isIcon: true),
-                        ]),
-                        const SizedBox(height: 8),
-                        ...subscribers.asMap().entries.map(
-                              (entry) {
-                            final index = entry.key;
-                            final subscriber = entry.value;
-                            return buildCustomTableRow(
-                              cells: [
-                                CustomTableCell(text: subscriber['name'] ?? ''),
-                                CustomTableCell(text: subscriber['type'] ?? ''),
-                                CustomTableCell(text: subscriber['startDate'] ?? ''),
-                                CustomTableCell(text: subscriber['endDate'] ?? ''),
-                                CustomTableCell(
-                                  isIcon: true,
-                                  child: Tooltip(
-                                    message: 'تجديد الاشتراك',
-                                    child: IconButton(
-                                      icon: const Icon(Icons.refresh, color: Colors.orange),
-                                      onPressed: () => _renewSubscription(index),
-                                    ),
-                                  ),
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    return BlocProvider(
+      create: (context) => showSubscribeUsersInLibraryCubit()..ShowSubscribeUsersInLibrary(),
+      child: BlocConsumer<showSubscribeUsersInLibraryCubit,showSubscribeUsersInLibraryState>(
+        listener: (context, state) {},
+        builder: (context, state) {
+          return Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              appBar: AppBar(
+                title: const Text(
+                  "قائمة المشتركين",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                automaticallyImplyLeading: false,
+
+              ),
+              body: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: 16,
+                      top: 10,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              width: 950,
+                              child: buildCustomTableHeader([
+                              const CustomTableCell(text: 'اسم المشترك', textColor: ConstColors.darkBlue),
+                            const CustomTableCell(text: 'نوع المشترك', textColor: ConstColors.darkBlue),
+                            const CustomTableCell(text: 'تاريخ البداية', textColor: ConstColors.darkBlue),
+                            const CustomTableCell(text: 'تاريخ النهاية', textColor: ConstColors.darkBlue),
+                            const CustomTableCell(isIcon: true),
+                            const CustomTableCell(isIcon: true),
+                              ]),
+                            ),
+                            const SizedBox(height: 7),
+                            SizedBox(
+                              width: 950,
+                              height: screenHeight * 0.74,
+                              child:
+                              ConditionalBuilder(
+                                condition: state is! showSubscribeUsersInLibraryLoadingState,
+                                builder: (context) => ListView.builder(
+
+                                  itemCount: showSubscribeUsersInLibraryCubit.get(context).ShowSubscribeUsersInLibraryModel.subscriptions.length,
+                                  itemBuilder: (context, index) {
+                                    if (showSubscribeUsersInLibraryCubit.get(context).ShowSubscribeUsersInLibraryModel.subscriptions.isEmpty) {
+                                      return Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          Center(
+                                            child: Text(
+                                              'لا يوجد مشتركين لعرضهم ',
+                                              style: TextStyle(
+                                                fontFamily: "Cairo",
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.grey,
+                                                fontSize: 50,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    } else {
+                                      final subscriper = showSubscribeUsersInLibraryCubit.get(context).ShowSubscribeUsersInLibraryModel.subscriptions[index];
+
+                                      return buildCustomTableRow(
+
+                                        cells: [
+                                          CustomTableCell(text: subscriper.userName ?? ''),
+                                          CustomTableCell(text: subscriper.roleName ?? ''),
+                                          CustomTableCell(text: subscriper.subscriptionDate ?? ''),
+                                          CustomTableCell(text: subscriper.subscriptionEnd ?? ''),
+
+                                          BlocProvider(
+                                            create: (context) => renewSubscribeForUserCubit(),
+                                            child: BlocConsumer<renewSubscribeForUserCubit, renewSubscribeForUserState>(
+                                              listener: (context, state) {
+                                                if (state is renewSubscribeForUserSuccessState) {
+                                                  Navigator.of(context).pop(); // إغلاق النافذة
+                                                  showSubscribeUsersInLibraryCubit.get(context).ShowSubscribeUsersInLibrary();
+                                                  showTopLeftSnackbar(context, renewSubscribeForUserCubit.get(context).RenewSubscribeForUserModel!.message);
+                                                } else if (state is renewSubscribeForUserErrorState) {
+                                                  Navigator.of(context).pop(); // إغلاق النافذة
+                                                  showTopLeftSnackbar(context, state.error, isError: true);
+                                                }
+                                              },
+                                              builder: (context, state) {
+                                                return CustomTableCell(
+                                                  child: Tooltip(
+                                                    message: 'تجديد الاشتراك',
+                                                    child: IconButton(
+                                                      icon: const Icon(Icons.refresh, color: Colors.orange),
+                                                      onPressed: () {
+                                                        saveThing.user_Id =subscriper.user_id ;
+
+                                                        showCustomDialog(
+                                                          customHeight: 250,
+                                                          customWidth: 250,
+                                                          context: context,
+                                                          title: "تأكيد تجديد الاشتراك",
+                                                          contentBuilder: (_) => [
+                                                            const Text("هل أنت متأكد أنك تريد تجديد الاشتراك؟",
+                                                                style: TextStyle(fontSize: 16)),
+                                                          ],
+                                                          primaryButtonText: "تأكيد",
+                                                          primaryButtonIcon: Icons.check,
+                                                          primaryButtonAction: () {
+                                                            renewSubscribeForUserCubit.get(context).RenewSubscribeForUser();
+                                                          },
+                                                          secondaryButtonText: "تجاهل",
+                                                          secondaryButtonIcon: Icons.cancel,
+                                                          secondaryButtonAction: () {
+                                                            Navigator.of(context).pop(); // فقط أغلق النافذة
+                                                          },
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                  isIcon: true,
+                                                );
+                                              },
+                                            ),
+                                          ),
+
+                                          BlocProvider(
+                                            create: (context) => cancelSubscribeForUserCubit(),
+                                            child: BlocConsumer<cancelSubscribeForUserCubit, cancelSubscribeForUserState>(
+                                              listener: (context, state) {
+                                                if (state is cancelSubscribeForUserSuccessState) {
+                                                  Navigator.of(context).pop(); // إغلاق النافذة
+                                                  showSubscribeUsersInLibraryCubit.get(context).ShowSubscribeUsersInLibrary();
+                                                  showTopLeftSnackbar(context, cancelSubscribeForUserCubit.get(context).CancelSubscribeForUserModel!.message);
+                                                } else if (state is cancelSubscribeForUserErrorState) {
+                                                  Navigator.of(context).pop(); // إغلاق النافذة
+                                                  showTopLeftSnackbar(context, state.error, isError: true);
+                                                }
+                                              },
+                                              builder: (context, state) {
+                                                return CustomTableCell(
+                                                  child: Tooltip(
+                                                    message: 'حذف المشترك',
+                                                    child: IconButton(
+                                                      icon: const Icon(Icons.delete, color: Colors.red),
+                                                      onPressed: () {
+                                                        saveThing.user_Id = subscriper.user_id ;
+
+                                                        showCustomDialog(
+                                                          customHeight: 250,
+                                                          customWidth: 250,
+                                                          context: context,
+                                                          title: "تأكيد حذف المشترك",
+                                                          contentBuilder: (_) => [
+                                                            const Text("هل أنت متأكد أنك تريد حذف هذا المشترك؟",
+                                                                style: TextStyle(fontSize: 16)),
+                                                          ],
+                                                          primaryButtonText: "تأكيد",
+                                                          primaryButtonIcon: Icons.check,
+                                                          primaryButtonAction: () {
+                                                            cancelSubscribeForUserCubit.get(context).CancelSubscribeForUser();
+                                                          },
+                                                          secondaryButtonText: "تجاهل",
+                                                          secondaryButtonIcon: Icons.cancel,
+                                                          secondaryButtonAction: () {
+                                                            Navigator.of(context).pop(); // فقط أغلق النافذة
+                                                          },
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                  isIcon: true,
+                                                );
+                                              },
+                                            ),
+                                          ),
+
+                                        ],
+                                      );
+                                    }
+                                  },
                                 ),
-                                CustomTableCell(
-                                  isIcon: true,
-                                  child: Tooltip(
-                                    message: 'حذف المشترك',
-                                    child: IconButton(
-                                      icon: const Icon(Icons.delete, color: Colors.red),
-                                      onPressed: () => _deleteSubscriber(index),
-                                    ),
-                                  ),
+                                fallback: (context) => Center(
+                                  child: CircularProgressIndicator(color: ConstColors.darkBlue),
                                 ),
-                              ],
-                            );
-                          },
-                        ).toList(),
-                      ],
+                              ),
+
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                );
-              },
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
+
   }
 }

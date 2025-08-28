@@ -3,6 +3,10 @@ import '../../Save_thing.dart';
 
 
 const BaseUrl = 'https://kccd.bitfusiontec.com/api/';
+<<<<<<< HEAD
+=======
+
+>>>>>>> 9f5e315ee8a9d2a3b64990a7de4cd7c9fa1379fa
 const LOGIN='auth/login';
 const ADDADMIN='AddAdmin';
 const UpdateAdminInformation='UpdateAdminInformation';
@@ -32,8 +36,8 @@ const AssignTaskToVolunteers='AssignTaskToVolunteers';
 const DeleteTask='DeleteTask';
 const GetTaskByID='GetTaskByID';
 const GetVolunteerTasksForAdmin='GetVolunteerTasksForAdmin';
-const SearchByNameOrNumber='SearchByNameOrNumber';
-const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
+
+
 const String ADD_SECTION = 'library-sections/Add_Section';
 const GETALLSECTIONS = 'library-sections/Show_All_Section';
 const ShowOneBookByID='showOneBookByID';
@@ -51,5 +55,33 @@ const DeleteSection ='library-sections/deleteSection';
 
 
 /////////////// الكفالة
+const SearchByNameOrNumber='SearchByNameOrNumber';
+const CreateFamilySponsorshipRequest='CreateFamilySponsorshipRequest';
+const GetAllSponsorshipRequests='GetAllSponsorshipRequests';
+const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
+const ActivateDetection='ActivateDetection';
+const AddShop='AddShop';
+const GetAllShops='GetAllShops';
+// const GetSponsorshipRequestByID='GetSponsorshipRequestByID';
+//
+
+
 const String GetAllFamilies = "GetAllFamilies";
 const String GetFamilyByID='GetFamilyByID';
+
+
+
+
+
+
+
+
+
+/////////////////////  المكتبة
+const String ShowRequestSubscription = "subscription/requests";
+const String deleteRequestSubscription = "subscription/delete";
+const String ApproveRequestSubscription = "subscription/approve";
+
+const String showSubscribeUsersInLibrary = "subscriptions";
+const String cancelSubscribeForUser = "subscriptions/cancel";
+const String renewSubscribeForUser = "subscriptions/renew";

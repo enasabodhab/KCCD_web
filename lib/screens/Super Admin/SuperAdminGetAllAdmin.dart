@@ -16,6 +16,7 @@ import '../../component/components.dart';
 import '../../component/dialog_component.dart';
 import '../../component/tableComponents.dart';
 import '../../constant/colors.dart';
+import '../../constant/strings.dart';
 
 class AdminManagementScreen extends StatefulWidget {
 
@@ -97,7 +98,8 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                               'لا يوجد مدارء لعرضهم ',
                                               style:TextStyle(fontFamily: "Cairo",
                                                 fontWeight: FontWeight.bold,
-                                              color: Colors.grey),
+                                              color: Colors.grey,
+                                              fontSize: 50),
 
 
                                             ),
@@ -113,7 +115,6 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                         CustomTableCell(text: manager.FullName ?? ""),
                                         CustomTableCell(text: manager.email?? ""),
                                         CustomTableCell(text: manager.program.ProgramName ?? ""),
-                                        // CustomTableCell(text: manager['status'] ?? ""),
                                         BlocProvider(
                                           create: (context) => UpdateAdminInformationCubit(),
 
@@ -152,8 +153,11 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                                     icon: const Icon(Icons.edit, color: ConstColors.darkBlue),
                                                     onPressed: () {
                                                       final _formKey = GlobalKey<FormState>();
-                                                      final nameController = TextEditingController(text: manager.FullName);
-                                                      final emailController = TextEditingController(text: manager.email);
+                                                      // final nameController = TextEditingController(text: manager.FullName);
+                                                      final  firstNameController = TextEditingController();
+                                                      final  fatherNameController = TextEditingController();
+                                                      final  lastNameController = TextEditingController();
+                                                      final emailController = TextEditingController();
                                                       final passwordController = TextEditingController();
 
                                                       showCustomDialog(
@@ -176,8 +180,20 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
 
 
                                                                     buildTextFormField(
-                                                                      controller: nameController,
-                                                                      label: "الاسم الكامل",
+                                                                      controller: firstNameController,
+                                                                      label: ConstStrings.name,
+                                                                      keyboardType: TextInputType.name,
+                                                                    ),
+                                                                    const SizedBox(height: 20),
+                                                                    buildTextFormField(
+                                                                      controller: fatherNameController,
+                                                                      label: ConstStrings.fathername,
+                                                                      keyboardType: TextInputType.name,
+                                                                    ),
+                                                                    const SizedBox(height: 20),
+                                                                    buildTextFormField(
+                                                                      controller: lastNameController,
+                                                                      label: ConstStrings.lastname,
                                                                       keyboardType: TextInputType.name,
                                                                     ),
                                                                     const SizedBox(height: 20),
@@ -191,6 +207,7 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                                                       controller: passwordController,
                                                                       label: "كلمة المرور",
                                                                       obscureText: true,
+
                                                                     ),
                                                                     const SizedBox(height: 30),
                                                                   ],
@@ -208,7 +225,9 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                                           if (_formKey.currentState!.validate()) {
 
                                                             UpdateAdminInformationCubit.get(context).updateAdminInformation(
-                                                                 FullName: nameController.text,
+                                                              FirstName: firstNameController.text,
+                                                              FatherName: fatherNameController.text,
+                                                              LastName: lastNameController.text,
                                                               email: emailController.text,
                                                               password: passwordController.text,);
 
@@ -336,7 +355,9 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                               color: ConstColors.orange,
                               onPressed: () {
                                 final _formKey = GlobalKey<FormState>();
-                                final nameController = TextEditingController();
+                                final  firstNameController = TextEditingController();
+                                final  fatherNameController = TextEditingController();
+                                final  lastNameController = TextEditingController();
                                 final emailController = TextEditingController();
                                 final passwordController = TextEditingController();
                                 final programController = TextEditingController();
@@ -375,8 +396,20 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
 
                                               const SizedBox(height: 20),
                                               buildTextFormField(
-                                                controller: nameController,
-                                                label: "الاسم الكامل",
+                                                controller: firstNameController,
+                                                label: ConstStrings.name,
+                                                keyboardType: TextInputType.name,
+                                              ),
+                                              const SizedBox(height: 20),
+                                              buildTextFormField(
+                                                controller: fatherNameController,
+                                                label: ConstStrings.fathername,
+                                                keyboardType: TextInputType.name,
+                                              ),
+                                              const SizedBox(height: 20),
+                                              buildTextFormField(
+                                                controller: lastNameController,
+                                                label: ConstStrings.lastname,
                                                 keyboardType: TextInputType.name,
                                               ),
                                               const SizedBox(height: 20),
@@ -412,7 +445,9 @@ class _AdminManagementScreenState extends State<AdminManagementScreen> {
                                       final programId = allPrograms.indexOf(selectedProgram!) + 1;
 
                                       AddAdminCubit.get(context).AddAdmin(
-                                          FullName: nameController.text,
+                                          FirstName: firstNameController.text,
+                                          FatherName: fatherNameController.text,
+                                          LastName: lastNameController.text,
                                           email: emailController.text,
                                           password: passwordController.text,
                                           program_id:programId );
