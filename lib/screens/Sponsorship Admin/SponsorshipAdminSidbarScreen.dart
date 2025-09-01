@@ -66,7 +66,8 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
     ),
     MultiBlocProvider(
         providers: [
-          BlocProvider(create: (context) => getStationeryItemsCubit()..GetStationeryItems(),),
+          BlocProvider(create: (context) => getStationeryItemsCubit()..GetStationeryItems(),
+          ),
         ],
         child: SponsorshipAdminStationeryInKindDonationsScreen()),
     SponsorshipAdminClothingAndShoseDistributionsScreen(),

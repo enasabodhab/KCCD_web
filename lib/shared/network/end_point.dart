@@ -76,6 +76,8 @@ const GetAllSponsorshipTasks='GetAllSponsorshipTasks';
 const getStationeryItems='getStationeryItems';
 const addItem='addItem';
 const updateItemQuantity='updateItemQuantity';
+const String CREATE_SCHOOL_BAG = 'createSchoolBag';
+const String GETSCHOOLBAGS = "getSchoolBags";
 
 
 
