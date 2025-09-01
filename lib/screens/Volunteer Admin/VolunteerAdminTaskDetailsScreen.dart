@@ -32,6 +32,20 @@ class _VolunteerAdminTaskDetailsScreenState extends State<VolunteerAdminTaskDeta
     "مريم علي",
     "كريم صالح",
   ]; // مثال قائمة المتطوعين
+  Color _getStatusColor(String status) {
+    switch (status) {
+      case 'to_do':
+        return Colors.grey;
+      case 'in_progress':
+        return Colors.blue;
+      case 'done':
+        return Colors.green;
+      case 'not_ready':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
+  }
   String getTaskStatusText(String status) {
     switch (status) {
       case 'to_do':
@@ -206,6 +220,54 @@ class _VolunteerAdminTaskDetailsScreenState extends State<VolunteerAdminTaskDeta
                               const SizedBox(height: 20),
 
                               // عنوان المتطوعين
+                              // Align(
+                              //   alignment: Alignment.centerRight,
+                              //   child: Text(
+                              //     "أسماء المتطوعون المشاركون بالمهمة",
+                              //     style: GoogleFonts.cairo(
+                              //       fontSize: 16,
+                              //       fontWeight: FontWeight.bold,
+                              //       color: ConstColors.darkBlue,
+                              //     ),
+                              //   ),
+                              // ),
+                              // const SizedBox(height: 10),
+                              //
+                              // Container(
+                              //   decoration: BoxDecoration(
+                              //     color: Colors.grey.shade100,
+                              //     borderRadius: BorderRadius.circular(10),
+                              //     border: Border.all(color: Colors.grey.shade300),
+                              //   ),
+                              //   padding: const EdgeInsets.all(12),
+                              //   child: Column(
+                              //     children: List.generate(volunteers.length * 2 - 1, (index) {
+                              //       if (index.isEven) {
+                              //         final volunteerIndex = index ~/ 2;
+                              //         return Padding(
+                              //           padding: const EdgeInsets.symmetric(vertical: 6),
+                              //           child: Row(
+                              //             children: [
+                              //               const Icon(Icons.person, color: Colors.grey, size: 20),
+                              //               const SizedBox(width: 10),
+                              //               Text(
+                              //                 volunteers[volunteerIndex],
+                              //                 style: GoogleFonts.cairo(
+                              //                   fontSize: 16,
+                              //                   fontWeight: FontWeight.w600,
+                              //                 ),
+                              //               ),
+                              //             ],
+                              //           ),
+                              //         );
+                              //       } else {
+                              //         return const Divider(height: 5, thickness: 0.5);
+                              //       }
+                              //     }),
+                              //   ),
+                              //
+                              // ),
+                              // عنوان المتطوعين
                               Align(
                                 alignment: Alignment.centerRight,
                                 child: Text(
@@ -219,6 +281,7 @@ class _VolunteerAdminTaskDetailsScreenState extends State<VolunteerAdminTaskDeta
                               ),
                               const SizedBox(height: 10),
 
+// ⬇️ استبدلي هذا الجزء
                               Container(
                                 decoration: BoxDecoration(
                                   color: Colors.grey.shade100,
@@ -227,31 +290,66 @@ class _VolunteerAdminTaskDetailsScreenState extends State<VolunteerAdminTaskDeta
                                 ),
                                 padding: const EdgeInsets.all(12),
                                 child: Column(
-                                  children: List.generate(volunteers.length * 2 - 1, (index) {
-                                    if (index.isEven) {
-                                      final volunteerIndex = index ~/ 2;
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 6),
-                                        child: Row(
-                                          children: [
-                                            const Icon(Icons.person, color: Colors.grey, size: 20),
-                                            const SizedBox(width: 10),
-                                            Text(
-                                              volunteers[volunteerIndex],
-                                              style: GoogleFonts.cairo(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w600,
+                                  children: model.volunteers.map((volunteer) {
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 8),
+                                      child: Row(
+                                        children: [
+                                          // صورة أو أيقونة المتطوع
+                                          CircleAvatar(
+                                            backgroundColor: ConstColors.darkBlue,
+                                            child: Text(
+                                              volunteer.fullName[0], // الحرف الأول من الاسم
+                                              style: const TextStyle(color: Colors.white),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 12),
+
+                                          // معلومات المتطوع
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  volunteer.fullName,
+                                                  style: GoogleFonts.cairo(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 4),
+                                                Text(
+                                                  volunteer.sector,
+                                                  style: GoogleFonts.cairo(
+                                                    fontSize: 14,
+                                                    color: Colors.grey[600],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+
+                                          // حالة المهمة
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                            decoration: BoxDecoration(
+                                              color: _getStatusColor(volunteer.taskStatus),
+                                              borderRadius: BorderRadius.circular(20),
+                                            ),
+                                            child: Text(
+                                              getTaskStatusText(volunteer.taskStatus),
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      );
-                                    } else {
-                                      return const Divider(height: 5, thickness: 0.5);
-                                    }
-                                  }),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }).toList(),
                                 ),
-
                               ),
                             ],
                           ),

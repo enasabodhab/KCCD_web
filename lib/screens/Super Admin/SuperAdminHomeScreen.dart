@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/GetAllFamilies cubit/GetAllFamilies_cubit.dart';
+import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
+import '../../bloc/getAllTasks cubit/getAllTasks_cubit.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import '../Sponsorship Admin/SponsorshipAdminFamiliesScreen.dart';
+import '../Volunteer Admin/VolunteerAdminViewAllVolunteerScreen.dart';
 import 'AdultsCoursesTabAdmin.dart';
 import 'AlertViewScreenSuperAdmin.dart';
 import 'CoursesSidebarScreenAdmin.dart';
@@ -18,6 +24,7 @@ import 'SuperAdminGetAllAdmin.dart';
 import 'SuperAdminTasksViewScreen.dart';
 import 'SuperAdminViewAllprograms.dart';
 import 'SuperAdminVolunteersManagementScreen.dart';
+import 'TasksVolunteerScreen.dart';
 
 class Superadminhomescreen extends StatefulWidget {
   const Superadminhomescreen({Key? key}) : super(key: key);
@@ -38,9 +45,21 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
     KafalaCoursesTab(),                 // 3
     AdultsCoursesTab(),                 // 4
     KidsCoursesTab(),
-    SuperAdminVolunteersManagementScreen(),
+    // SuperAdminVolunteersManagementScreen(),
+    BlocProvider(
+        create:(context) => GetAllVolunteersCubit(),
+
+        child: VolunteerAdminViewAllVolunteerScreen()),
     TasksManagementScreen(),
     AlertViewScreen(),
+    BlocProvider(
+      create:(context) => getAllTasksCubit(),
+      child:     AdminTasksVolunteerScreen(),
+
+    ),
+    BlocProvider(
+        create: (context) => GetAllFamiliesCubit(),
+        child: SponsorshipAdminFamiliesScreen()),
   ];
 
   @override
@@ -323,53 +342,53 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                           },
                         ),
 
-                        buildSidebarExpandableMenu(
-                          title: "الدورات",
-                          icon: Icons.menu_book,
-                          isExpanded: showCourseSubmenu,
-                          isSidebarExpanded: isSidebarExpanded,
-                          selectedIndex: selectedIndex,
-                          onToggle: () {
-                            setState(() {
-                              showCourseSubmenu = !showCourseSubmenu;
-                            });
-                          },
-                          subItems: [
-                            {
-                              'label': "دورات الكفالة",
-                              'icon': Icons.bookmark,
-                              'index': 2, // أضيفي هذا
-
-                              'onTap': () {
-                                setState(() {
-                                  selectedIndex = 2;
-                                });
-                              },
-                            },
-                            {
-                              'label': "دورات الكبار",
-                              'icon': Icons.group,
-                              'index': 3, // أضيفي هذا
-
-                              'onTap': () {
-                                setState(() {
-                                  selectedIndex =3;
-                                });
-                              },
-                            },
-                            {
-                              'label': "دورات الصغار",
-                              'icon': Icons.child_care,
-                              'index': 4, // أضيفي هذا
-
-                              'onTap': () {
-                                setState(() {
-                                  selectedIndex =4;
-                                });
-                              },
-                            },
-                          ],
-                        ),
+                        // buildSidebarExpandableMenu(
+                        //   title: "الدورات",
+                        //   icon: Icons.menu_book,
+                        //   isExpanded: showCourseSubmenu,
+                        //   isSidebarExpanded: isSidebarExpanded,
+                        //   selectedIndex: selectedIndex,
+                        //   onToggle: () {
+                        //     setState(() {
+                        //       showCourseSubmenu = !showCourseSubmenu;
+                        //     });
+                        //   },
+                        //   subItems: [
+                        //     {
+                        //       'label': "دورات الكفالة",
+                        //       'icon': Icons.bookmark,
+                        //       'index': 2, // أضيفي هذا
+                        //
+                        //       'onTap': () {
+                        //         setState(() {
+                        //           selectedIndex = 2;
+                        //         });
+                        //       },
+                        //     },
+                        //     {
+                        //       'label': "دورات الكبار",
+                        //       'icon': Icons.group,
+                        //       'index': 3, // أضيفي هذا
+                        //
+                        //       'onTap': () {
+                        //         setState(() {
+                        //           selectedIndex =3;
+                        //         });
+                        //       },
+                        //     },
+                        //     {
+                        //       'label': "دورات الصغار",
+                        //       'icon': Icons.child_care,
+                        //       'index': 4, // أضيفي هذا
+                        //
+                        //       'onTap': () {
+                        //         setState(() {
+                        //           selectedIndex =4;
+                        //         });
+                        //       },
+                        //     },
+                        //   ],
+                        // ),
                         buildMenuItem(
                           title:" المتطوعين ",
                           selectedIndex: selectedIndex,
@@ -381,25 +400,47 @@ class _SuperadminhomescreenState extends State<Superadminhomescreen> {
                             });
                           },
                         ),
+                        // buildMenuItem(
+                        //   title:"  المهام ",
+                        //   selectedIndex: selectedIndex,
+                        //   index: 6,
+                        //   icon: Icons.task,
+                        //   onToggle: () {
+                        //     setState(() {
+                        //       selectedIndex =6;
+                        //     });
+                        //   },
+                        // ),
+                        // buildMenuItem(
+                        //   title:" التنبيهات ",
+                        //   selectedIndex: selectedIndex,
+                        //   index: 7,
+                        //   icon: Icons.alarm,
+                        //   onToggle: () {
+                        //     setState(() {
+                        //       selectedIndex =7;
+                        //     });
+                        //   },
+                        // ),
                         buildMenuItem(
-                          title:"  المهام ",
+                          title: ConstStrings.VolunteerTasks,
                           selectedIndex: selectedIndex,
-                          index: 6,
-                          icon: Icons.task,
+                          index: 8,
+                          icon:Icons.task_outlined ,
                           onToggle: () {
                             setState(() {
-                              selectedIndex =6;
+                              selectedIndex = 8;
                             });
                           },
                         ),
                         buildMenuItem(
-                          title:" التنبيهات ",
+                          title:  ConstStrings.theFamilies,
                           selectedIndex: selectedIndex,
-                          index: 7,
-                          icon: Icons.alarm,
+                          index: 9,
+                          icon:Icons.people ,
                           onToggle: () {
                             setState(() {
-                              selectedIndex =7;
+                              selectedIndex = 9;
                             });
                           },
                         ),

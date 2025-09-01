@@ -350,6 +350,23 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
       'متوفي': 'متوفي',
 
     };
+    final Map<String, String> GuardianHealthStatusMap = {
+      'بحالة صحية جيدة': 'سليم',
+      'ذو إعاقة حركية': 'ذو إعاقة حركية',
+      'كبير في السن': 'كبير في السن',
+      'مريض مرض خطير': 'مريض مرض خطير',
+      'مريض مرض بسيط': 'مريض مرض بسيط',
+
+    };
+    final Map<String, String> ProviderHealthStatusMap = {
+      'بحالة صحية جيدة': 'سليم',
+      'ذو إعاقة حركية': 'ذو إعاقة حركية',
+      'كبير في السن': 'كبير في السن',
+      'مريض مرض خطير': 'مريض مرض خطير',
+      'مريض مرض بسيط': 'مريض مرض بسيط',
+
+    };
+
     final List<String> sectors = [
       'الكسوة الجامع الكبير',
       'الكسوة ساحة الحكماء',
@@ -434,6 +451,12 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
     String? selectedHealthStatuOfFather;
     String? selectedCauseOfDeathOfMother;
     String? selectedCauseOfDeathOfFather;
+
+    String? selectedHealthStatuOfGuardian;
+    String? selectedHealthStatuOfProvider;
+    String? selectedCauseOfDeathOfGuardian;
+    String? selectedCauseOfDeathOfProvider;
+
     String? selectedRelationshipOfProvider;
     String? selectedRelationshipOfGuardian;
     String? selectedNumberOfChildren;
@@ -580,6 +603,22 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         style: TextStyle(color: Colors.grey[600]),
                       ),
                       const SizedBox(height: 30),
+                      // yesNoSelectorFormField(
+                      //   label: ConstStrings.IsMotherGuardian + "؟",
+                      //   selectedValue: selectedAnswerForMotherGuardian,
+                      //   onChanged: (val) {
+                      //     setStateDialog(() {
+                      //       selectedAnswerForMotherGuardian = val;
+                      //       showFatherGuardianQuestion = val != "نعم";
+                      //       showGuardianStep = val != "نعم";
+                      //       if (val == "نعم") {
+                      //         showFatherName = true;
+                      //         selectedAnswerForFatherGuardian = "";
+                      //       }
+                      //     });
+                      //   },
+                      //   validator: (val) => val == null || val.isEmpty ? "يرجى اختيار نعم أو لا" : null,
+                      // ),
                       yesNoSelectorFormField(
                         label: ConstStrings.IsMotherGuardian + "؟",
                         selectedValue: selectedAnswerForMotherGuardian,
@@ -588,6 +627,13 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                             selectedAnswerForMotherGuardian = val;
                             showFatherGuardianQuestion = val != "نعم";
                             showGuardianStep = val != "نعم";
+
+                            // إذا تم اختيار أن الأم هي الوصي وتحقق من حالتها الصحية
+                            if (val == "نعم" && selectedHealthStatuOfMother == "متوفية") {
+                              selectedHealthStatuOfMother = null; // إعادة تعيين الحالة الصحية
+                              motherCauseOfDeathController.text = ""; // مسح سبب الوفاة
+                            }
+
                             if (val == "نعم") {
                               showFatherName = true;
                               selectedAnswerForFatherGuardian = "";
@@ -614,6 +660,23 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                           return null;
                         },
                       ),
+                      // infoDropdownFormField(
+                      //   label: ConstStrings.healthStatuOfMother,
+                      //   options: motherHealthStatusMap.keys.toList(),
+                      //   selectedValue: selectedHealthStatuOfMother,
+                      //   onChanged: (val) {
+                      //     setStateDialog(() {
+                      //       selectedHealthStatuOfMother = val;
+                      //       if (val != "متوفية") {
+                      //         motherCauseOfDeathController.text = "";
+                      //       }
+                      //     });
+                      //   },
+                      //   validator: (value) {
+                      //     if (value == null || value.isEmpty) return 'يرجى اختيار الوضع الصحي';
+                      //     return null;
+                      //   },
+                      // ),
                       infoDropdownFormField(
                         label: ConstStrings.healthStatuOfMother,
                         options: motherHealthStatusMap.keys.toList(),
@@ -628,6 +691,13 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) return 'يرجى اختيار الوضع الصحي';
+
+                          // التحقق إذا كانت الأم هي الوصي أو المعيل ولا يمكن أن تكون متوفية
+                          if ((selectedAnswerForMotherGuardian == "نعم" || selectedAnswerForMotherProvider == "نعم") &&
+                              value == "متوفية") {
+                            return "لا يمكن أن تكون الأم متوفية إذا كانت هي الوصي أو المعيل";
+                          }
+
                           return null;
                         },
                       ),
@@ -652,6 +722,21 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         hint: "أدخل الرقم الوطني",
                         validator: validateNationalID,
                       ),
+                      // yesNoSelectorFormField(
+                      //   label: ConstStrings.IsMotherProvider + "؟",
+                      //   selectedValue: selectedAnswerForMotherProvider,
+                      //   onChanged: (val) {
+                      //     setStateDialog(() {
+                      //       selectedAnswerForMotherProvider = val;
+                      //       showFatherProviderQuestion = val != "نعم";
+                      //       showProviderStep = val != "نعم";
+                      //       if (val == "نعم") {
+                      //         selectedAnswerForFatherProvider = "";
+                      //       }
+                      //     });
+                      //   },
+                      //   validator: (val) => val == null || val.isEmpty ? "يرجى اختيار نعم أو لا" : null,
+                      // ),
                       yesNoSelectorFormField(
                         label: ConstStrings.IsMotherProvider + "؟",
                         selectedValue: selectedAnswerForMotherProvider,
@@ -660,6 +745,13 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                             selectedAnswerForMotherProvider = val;
                             showFatherProviderQuestion = val != "نعم";
                             showProviderStep = val != "نعم";
+
+                            // إذا تم اختيار أن الأم هي المعيل وتحقق من حالتها الصحية
+                            if (val == "نعم" && selectedHealthStatuOfMother == "متوفية") {
+                              selectedHealthStatuOfMother = null; // إعادة تعيين الحالة الصحية
+                              motherCauseOfDeathController.text = ""; // مسح سبب الوفاة
+                            }
+
                             if (val == "نعم") {
                               selectedAnswerForFatherProvider = "";
                             }
@@ -680,7 +772,9 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         style: TextStyle(color: Colors.grey[600]),
                       ),
                       const SizedBox(height: 30),
+
                       if (showFatherGuardianQuestion)
+                      // لاختيار الأب كوصي
                         yesNoSelectorFormField(
                           label: ConstStrings.IsFatherGuardian + "؟",
                           selectedValue: selectedAnswerForFatherGuardian,
@@ -689,6 +783,12 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                               selectedAnswerForFatherGuardian = val;
                               showFatherName = val != 'نعم';
                               showGuardianStep = val != 'نعم';
+
+                              // إذا تم اختيار أن الأب هو الوصي وتحقق من حالته الصحية
+                              if (val == "نعم" && selectedHealthStatuOfFather == "متوفي") {
+                                selectedHealthStatuOfFather = null; // إعادة تعيين الحالة الصحية
+                                fatherCauseOfDeathController.text = ""; // مسح سبب الوفاة
+                              }
                             });
                           },
                           validator: (val) {
@@ -698,6 +798,25 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                             return null;
                           },
                         ),
+
+
+                        // yesNoSelectorFormField(
+                        //   label: ConstStrings.IsFatherGuardian + "؟",
+                        //   selectedValue: selectedAnswerForFatherGuardian,
+                        //   onChanged: (val) {
+                        //     setStateDialog(() {
+                        //       selectedAnswerForFatherGuardian = val;
+                        //       showFatherName = val != 'نعم';
+                        //       showGuardianStep = val != 'نعم';
+                        //     });
+                        //   },
+                        //   validator: (val) {
+                        //     if (showFatherGuardianQuestion && (val == null || val.isEmpty)) {
+                        //       return "يرجى اختيار نعم أو لا";
+                        //     }
+                        //     return null;
+                        //   },
+                        // ),
                       if (showFatherName)
                         inputFormFieldWithIcon(
                           label: ConstStrings.EnterInformationOfFather,
@@ -711,6 +830,23 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                             return null;
                           },
                         ),
+                      // infoDropdownFormField(
+                      //   label: ConstStrings.healthStatuOfFather,
+                      //   options: fatherHealthStatusMap.keys.toList(),
+                      //   selectedValue: selectedHealthStatuOfFather,
+                      //   onChanged: (val) {
+                      //     setStateDialog(() {
+                      //       selectedHealthStatuOfFather = val;
+                      //       if (val != "متوفي") {
+                      //         fatherCauseOfDeathController.text = "";
+                      //       }
+                      //     });
+                      //   },
+                      //   validator: (value) {
+                      //     if (value == null || value.isEmpty) return 'يرجى اختيار الوضع الصحي';
+                      //     return null;
+                      //   },
+                      // ),
                       infoDropdownFormField(
                         label: ConstStrings.healthStatuOfFather,
                         options: fatherHealthStatusMap.keys.toList(),
@@ -725,6 +861,13 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) return 'يرجى اختيار الوضع الصحي';
+
+                          // التحقق إذا كان الأب هو الوصي أو المعيل ولا يمكن أن يكون متوفياً
+                          if ((selectedAnswerForFatherGuardian == "نعم" || selectedAnswerForFatherProvider == "نعم") &&
+                              value == "متوفي") {
+                            return "لا يمكن أن يكون الأب متوفياً إذا كان هو الوصي أو المعيل";
+                          }
+
                           return null;
                         },
                       ),
@@ -750,6 +893,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                         validator: validateNationalID,
                       ),
                       if (showFatherProviderQuestion )
+                      // لاختيار الأب كمعيل
                         yesNoSelectorFormField(
                           label: ConstStrings.IsFatherProvider + "؟",
                           selectedValue: selectedAnswerForFatherProvider,
@@ -757,6 +901,12 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                             setStateDialog(() {
                               selectedAnswerForFatherProvider = val;
                               showProviderStep = val != "نعم";
+
+                              // إذا تم اختيار أن الأب هو المعيل وتحقق من حالته الصحية
+                              if (val == "نعم" && selectedHealthStatuOfFather == "متوفي") {
+                                selectedHealthStatuOfFather = null; // إعادة تعيين الحالة الصحية
+                                fatherCauseOfDeathController.text = ""; // مسح سبب الوفاة
+                              }
                             });
                           },
                           validator: (val) {
@@ -766,6 +916,22 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                             return null;
                           },
                         ),
+                        // yesNoSelectorFormField(
+                        //   label: ConstStrings.IsFatherProvider + "؟",
+                        //   selectedValue: selectedAnswerForFatherProvider,
+                        //   onChanged: (val) {
+                        //     setStateDialog(() {
+                        //       selectedAnswerForFatherProvider = val;
+                        //       showProviderStep = val != "نعم";
+                        //     });
+                        //   },
+                        //   validator: (val) {
+                        //     if (showFatherProviderQuestion && (val == null || val.isEmpty)) {
+                        //       return "يرجى اختيار نعم أو لا";
+                        //     }
+                        //     return null;
+                        //   },
+                        // ),
                     ],
                   ),
 
@@ -790,6 +956,21 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                           onChanged: (val) => setStateDialog(() => selectedRelationshipOfGuardian = val),
                           validator: (value) {
                             if (value == null || value.isEmpty) return 'يرجى اختيار صلة القرابة';
+                            return null;
+                          },
+                        ),
+                        infoDropdownFormField(
+                          label: 'الحالة الصحية للوصي',
+                          options: GuardianHealthStatusMap.keys.toList(),
+                          selectedValue: selectedHealthStatuOfGuardian,
+                          onChanged: (val) {
+                            setStateDialog(() {
+                              selectedHealthStatuOfGuardian = val;
+
+                            });
+                          },
+                          validator: (value) {
+                            if (value == null || value.isEmpty) return 'يرجى اختيار الوضع الصحي';
                             return null;
                           },
                         ),
@@ -865,6 +1046,21 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                 onChanged: (val) => setStateDialog(() => selectedRelationshipOfProvider = val),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) return 'يرجى اختيار صلة القرابة';
+                                  return null;
+                                },
+                              ),
+                              infoDropdownFormField(
+                                label: 'الحالة الصحية للمعيل',
+                                options: ProviderHealthStatusMap.keys.toList(),
+                                selectedValue: selectedHealthStatuOfProvider,
+                                onChanged: (val) {
+                                  setStateDialog(() {
+                                    selectedHealthStatuOfProvider = val;
+
+                                  });
+                                },
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) return 'يرجى اختيار الوضع الصحي';
                                   return null;
                                 },
                               ),
@@ -1056,6 +1252,18 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                     }
 
                                     if (isLastStep) {
+                                      // التحقق النهائي من تناقض البيانات
+                                      if ((selectedAnswerForMotherGuardian == "نعم" || selectedAnswerForMotherProvider == "نعم") &&
+                                          selectedHealthStatuOfMother == "متوفية") {
+                                        showTopLeftSnackbar(context, "خطأ: لا يمكن أن تكون الأم متوفية إذا كانت هي الوصي أو المعيل", isError: true);
+                                        return;
+                                      }
+
+                                      if ((selectedAnswerForFatherGuardian == "نعم" || selectedAnswerForFatherProvider == "نعم") &&
+                                          selectedHealthStatuOfFather == "متوفي") {
+                                        showTopLeftSnackbar(context, "خطأ: لا يمكن أن يكون الأب متوفياً إذا كان هو الوصي أو المعيل", isError: true);
+                                        return;
+                                      }
                                       // بناء مصفوفة العائلة
                                       List<Map<String, dynamic>> familyMembers = [];
 
@@ -1094,7 +1302,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                           "NationalID": nationalIDforGuardianController.text,
                                           "Trustee": true,
                                           "Sponsor": selectedAnswerForGuardianProvider == "نعم",
-                                          "HealthStatus": null,
+                                          "HealthStatus":GuardianHealthStatusMap[selectedHealthStatuOfGuardian] ?? selectedHealthStatuOfGuardian,
                                           "MaritalStatus": null,
                                           "CauseOfDeath": null
                                         });
@@ -1112,7 +1320,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                                           "NationalID": nationalIDforProviderController.text,
                                           "Trustee": false,
                                           "Sponsor": true,
-                                          "HealthStatus": null,
+                                          "HealthStatus": ProviderHealthStatusMap[selectedHealthStatuOfProvider] ?? selectedHealthStatuOfProvider,
                                           "MaritalStatus": null,
                                           "CauseOfDeath": null
                                         });
@@ -1395,8 +1603,8 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
       'طلب كفالة'
     ];
     final Map<String, int> rejectionReasons = {
-      'لا يوجد معيل': 1,
-      'دخل غير كافٍ': 2,
+      'الحالة المادية للعائلة جيدة ولا تحتاج للكفالة': 1,
+      'العائلة مرفوضة لأن جميع أطفالها مرفوضين': 2,
     };
 
     // نقل المتغيرات هنا لتكون متاحة لكل الأجزاء
@@ -1448,6 +1656,7 @@ class _SponsorshipAdminGuaranteeRequestsScreenState extends State<SponsorshipAdm
                     primaryButtonIcon: Icons.cancel_outlined,
                     primaryButtonAction: () {
                       Navigator.of(context).pop();
+
                     },
                   );
 

@@ -220,9 +220,9 @@ class _SponsorshipAdminTasksInspectionRequestsScreenState
 
                             return buildCustomTableRow(
                               cells: [
-                                CustomTableCell(text: task.trusteeName),
+                                CustomTableCell(text: task.trusteeInformation.threePartName),
                                 CustomTableCell(text: task.sectorName),
-                                CustomTableCell(text: task.volunteersCount.toString()),
+                                CustomTableCell(text: task.volunteerTeamCount.toString()),
                                 if(task.status=="assigned")
                                 CustomTableCell(
                                   child: Container(

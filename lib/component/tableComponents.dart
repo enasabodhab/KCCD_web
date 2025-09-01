@@ -2,6 +2,46 @@ import 'package:flutter/material.dart';
 import 'package:kccd_web/constant/colors.dart';
 
 /// جدول أطفال عام وقابل لإعادة الاستخدام
+// Widget buildDynamicChildrenTable({
+//   required List<Widget> headers,
+//   required List<Widget> Function(Map<String, String>) rowBuilder,
+//   required List<Map<String, String>> data,
+// }) {
+//   return SingleChildScrollView(
+//     scrollDirection: Axis.horizontal,
+//     child: Column(
+//       children: [
+//         //  الترويسة
+//         Container(
+//           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+//           color: Colors.grey.shade200,
+//           child: Row(
+//             children: headers,
+//           ),
+//
+//         ),
+//
+//         const SizedBox(height: 12),
+//
+//         //  الصفوف
+//         Column(
+//           children: data.map((row) {
+//             return Container(
+//               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+//               margin: const EdgeInsets.only(bottom: 8),
+//               decoration: BoxDecoration(
+//                 color: Colors.white,
+//                 border: Border.all(color: Colors.grey.shade300),
+//                 borderRadius: BorderRadius.circular(8),
+//               ),
+//               child: Row(children: rowBuilder(row)),
+//             );
+//           }).toList(),
+//         )
+//       ],
+//     ),
+//   );
+// }
 Widget buildDynamicChildrenTable({
   required List<Widget> headers,
   required List<Widget> Function(Map<String, String>) rowBuilder,
@@ -11,19 +51,18 @@ Widget buildDynamicChildrenTable({
     scrollDirection: Axis.horizontal,
     child: Column(
       children: [
-        //  الترويسة
+        // الترويسة
         Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
           color: Colors.grey.shade200,
           child: Row(
             children: headers,
           ),
-
         ),
 
         const SizedBox(height: 12),
 
-        //  الصفوف
+        // الصفوف
         Column(
           children: data.map((row) {
             return Container(
@@ -34,7 +73,9 @@ Widget buildDynamicChildrenTable({
                 border: Border.all(color: Colors.grey.shade300),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Row(children: rowBuilder(row)),
+              child: Row(
+                children: rowBuilder(row),
+              ),
             );
           }).toList(),
         )

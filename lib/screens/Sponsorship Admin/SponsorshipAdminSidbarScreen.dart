@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kccd_web/bloc/GetAllFamilies%20cubit/GetAllFamilies_cubit.dart';
 import 'package:kccd_web/bloc/getStationeryItems%20cubit/getStationeryItems_cubit.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminPrioritiesScreen.dart';
 import 'package:kccd_web/screens/Sponsorship%20Admin/SponsorshipAdminSosScreen.dart';
@@ -11,6 +12,7 @@ import '../../bloc/GetAllShops cubit/GetAllShops_cubit.dart';
 import '../../bloc/GetAllSponsorshipRequests cubit/GetAllSponsorshipRequests_cubit.dart';
 import '../../bloc/GetAllSponsorshipTasks cubit/GetAllSponsorshipTasks_cubit.dart';
 import '../../bloc/GetAllVolunteers cubit/GetAllVolunteers_cubit.dart';
+import '../../bloc/GetCheckList cubit/GetCheckList_cubit.dart';
 import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_cubit.dart';
 import '../../component/components.dart';
 
@@ -48,10 +50,14 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
   bool showDistributionRecordsSubmenu = false;
 
   final List<Widget> screens = [
-    SponsorshipAdminFamiliesScreen(),
+    BlocProvider(
+        create: (context) => GetAllFamiliesCubit(),
+        child: SponsorshipAdminFamiliesScreen()),
     SponsorshipAdminPrioritiesScreen(),
     SponsorshipAdminSOS_Screen(),
-    SponsorshipAdminChecklistScreen(),
+    BlocProvider(
+        create: (context) => GetCheckListCubit(),
+        child: SponsorshipAdminChecklistScreen()),
     BlocProvider(
         create: (context) => GetAllSponsorshipRequestsCubit(),
         child: SponsorshipAdminGuaranteeRequestsScreen()),
@@ -126,57 +132,68 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                     child: ListView(
                       children: [
 
-                        buildSidebarExpandableMenu(
-                          title: ConstStrings.theFamilies,
-                          icon: Icons.people,
-                          isExpanded: showFamilySubmenu,
-                          isSidebarExpanded: isSidebarExpanded,
+                        // buildSidebarExpandableMenu(
+                        //   title: ConstStrings.theFamilies,
+                        //   icon: Icons.people,
+                        //   isExpanded: showFamilySubmenu,
+                        //   isSidebarExpanded: isSidebarExpanded,
+                        //   selectedIndex: selectedIndex,
+                        //   onToggle: () {
+                        //     setState(() {
+                        //       showFamilySubmenu = !showFamilySubmenu;
+                        //       // selectedIndex = 0;
+                        //     });
+                        //   },
+                        //   subItems: [
+                        //     {
+                        //       'label': ConstStrings.categories,
+                        //       'icon': Icons.people_outline,
+                        //       'index': 0, // أضيفي هذا
+                        //
+                        //       'onTap': () {
+                        //         print('التصنيفات');
+                        //         setState(() {
+                        //           selectedIndex = 0;
+                        //         });
+                        //       },
+                        //     },
+                        //     {
+                        //       'label':ConstStrings.priorities,
+                        //       'icon': Icons.people_outline,
+                        //       'index': 1, // أضيفي هذا
+                        //
+                        //       'onTap': () {
+                        //         print('الأولويات');
+                        //         setState(() {
+                        //           selectedIndex = 1;
+                        //
+                        //         });
+                        //       },
+                        //     },
+                        //     {
+                        //       'label': ConstStrings.SOS,
+                        //       'icon': Icons.people_outline,
+                        //       'index': 2, // أضيفي هذا
+                        //
+                        //       'onTap': () {
+                        //         print('SOS');
+                        //         setState(() {
+                        //           selectedIndex = 2;
+                        //         });
+                        //       },
+                        //     },
+                        //   ],
+                        // ),
+                        buildMenuItem(
+                          title:  ConstStrings.theFamilies,
                           selectedIndex: selectedIndex,
+                          index: 0,
+                          icon:Icons.people ,
                           onToggle: () {
                             setState(() {
-                              showFamilySubmenu = !showFamilySubmenu;
-                              // selectedIndex = 0;
+                              selectedIndex = 0;
                             });
                           },
-                          subItems: [
-                            {
-                              'label': ConstStrings.categories,
-                              'icon': Icons.people_outline,
-                              'index': 0, // أضيفي هذا
-
-                              'onTap': () {
-                                print('التصنيفات');
-                                setState(() {
-                                  selectedIndex = 0;
-                                });
-                              },
-                            },
-                            {
-                              'label':ConstStrings.priorities,
-                              'icon': Icons.people_outline,
-                              'index': 1, // أضيفي هذا
-
-                              'onTap': () {
-                                print('الأولويات');
-                                setState(() {
-                                  selectedIndex = 1;
-
-                                });
-                              },
-                            },
-                            {
-                              'label': ConstStrings.SOS,
-                              'icon': Icons.people_outline,
-                              'index': 2, // أضيفي هذا
-
-                              'onTap': () {
-                                print('SOS');
-                                setState(() {
-                                  selectedIndex = 2;
-                                });
-                              },
-                            },
-                          ],
                         ),
                         buildMenuItem(
                           title:  ConstStrings.waitingList,
@@ -379,18 +396,18 @@ class _SponsorshipAdminSidebarScreenState extends State<SponsorshipAdminSidebarS
                           },
                           // ConstStrings.guaranteeRequests, 2, Icons.people
                         ),
-                        buildMenuItem(
-                          title: 'التنبيهات',
-                          selectedIndex: selectedIndex,
-                          index: 16,
-                          icon:Icons.alarm_on ,
-                          onToggle: () {
-                            setState(() {
-                              selectedIndex = 16;
-                            });
-                          },
-                          // ConstStrings.guaranteeRequests, 2, Icons.people
-                        ),
+                        // buildMenuItem(
+                        //   title: 'التنبيهات',
+                        //   selectedIndex: selectedIndex,
+                        //   index: 16,
+                        //   icon:Icons.alarm_on ,
+                        //   onToggle: () {
+                        //     setState(() {
+                        //       selectedIndex = 16;
+                        //     });
+                        //   },
+                        //   // ConstStrings.guaranteeRequests, 2, Icons.people
+                        // ),
                       ],
                     ),
                   ),

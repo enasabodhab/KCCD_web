@@ -364,69 +364,69 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     );
   }
 
-  Widget _buildBudgetSection(BuildContext context, GetProgrambyIDModel model, GetProgrambyIDCubit getCubit) {
-    return BlocBuilder<UpdateBudgetCubit, UpdateBudgetState>(
-      builder: (context, state) {
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade100,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.grey.shade300),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.monetization_on, color: ConstColors.darkBlue, size: 22),
-                        const SizedBox(width: 8),
-                        const Text("الميزانية", style: TextStyle(fontWeight: FontWeight.w600)),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text("الميزانية الداخلية: ${model.data.budget ?? "لم يتم التعيين"}"),
-                    Text(" التبرعات خارجية: ${model.data.externalBudget ?? "لم يتم التعيين"}"),
-                    Text("قرطاسية: ${model.data.stationeryBudget ?? "لم يتم التعيين"}"),
-                    Text("كوبونات: ${model.data.couponBudget ?? "لم يتم التعيين"}"),
-                    Text(" تبرعات أخرى: ${model.data.otherBudget ?? "لم يتم التعيين"}"),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 16),
-            SizedBox(
-              width: 100,
-              child: ElevatedButton(
-                onPressed: () => _showEditBudgetDialog(context, getCubit, model),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: ConstColors.orange,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.edit, size: 18),
-                    const SizedBox(width: 6),
-                    Text(
-                      model.data.budget == null ? 'تعيين' : 'تعديل',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
+  // Widget _buildBudgetSection(BuildContext context, GetProgrambyIDModel model, GetProgrambyIDCubit getCubit) {
+  //   return BlocBuilder<UpdateBudgetCubit, UpdateBudgetState>(
+  //     builder: (context, state) {
+  //       return Row(
+  //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //         children: [
+  //           Expanded(
+  //             child: Container(
+  //               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  //               decoration: BoxDecoration(
+  //                 color: Colors.grey.shade100,
+  //                 borderRadius: BorderRadius.circular(10),
+  //                 border: Border.all(color: Colors.grey.shade300),
+  //               ),
+  //               child: Column(
+  //                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                 children: [
+  //                   Row(
+  //                     children: [
+  //                       Icon(Icons.monetization_on, color: ConstColors.darkBlue, size: 22),
+  //                       const SizedBox(width: 8),
+  //                       const Text("الميزانية", style: TextStyle(fontWeight: FontWeight.w600)),
+  //                     ],
+  //                   ),
+  //                   const SizedBox(height: 10),
+  //                   Text("الميزانية الداخلية: ${model.data.budget ?? "لم يتم التعيين"}"),
+  //                   Text(" التبرعات خارجية: ${model.data.externalBudget ?? "لم يتم التعيين"}"),
+  //                   Text("قرطاسية: ${model.data.stationeryBudget ?? "لم يتم التعيين"}"),
+  //                   Text("كوبونات: ${model.data.couponBudget ?? "لم يتم التعيين"}"),
+  //                   Text(" تبرعات أخرى: ${model.data.otherBudget ?? "لم يتم التعيين"}"),
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //           const SizedBox(width: 16),
+  //           SizedBox(
+  //             width: 100,
+  //             child: ElevatedButton(
+  //               onPressed: () => _showEditBudgetDialog(context, getCubit, model),
+  //               style: ElevatedButton.styleFrom(
+  //                 backgroundColor: ConstColors.orange,
+  //                 foregroundColor: Colors.white,
+  //                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+  //                 padding: const EdgeInsets.symmetric(vertical: 14),
+  //               ),
+  //               child: Row(
+  //                 mainAxisAlignment: MainAxisAlignment.center,
+  //                 children: [
+  //                   const Icon(Icons.edit, size: 18),
+  //                   const SizedBox(width: 6),
+  //                   Text(
+  //                     model.data.budget == null ? 'تعيين' : 'تعديل',
+  //                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+  //                   ),
+  //                 ],
+  //               ),
+  //             ),
+  //           ),
+  //         ],
+  //       );
+  //     },
+  //   );
+  // }
 
   Future<void> _showAddTimeDialog(GetProgrambyIDCubit getCubit) async {
 
@@ -899,7 +899,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   const SizedBox(height: 20),
                                   _buildWorkTimesSection (model,getCubit),
                                   const SizedBox(height: 20),
-                                  _buildBudgetSection(context, model, getCubit),
+                                  // _buildBudgetSection(context, model, getCubit),
                                   // إضافة قسم الميزانية
                                 ],
                               ),

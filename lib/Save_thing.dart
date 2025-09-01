@@ -12,6 +12,10 @@ class saveThing{
   static dynamic? couponId ;
   static dynamic? sponsorshipTask_Id;
   static dynamic? Item_Id;
+  static dynamic? FamilyDetectionID;
+  static dynamic? familyId;
+
+
 
 
 

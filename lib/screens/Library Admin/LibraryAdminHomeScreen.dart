@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/GetMyCreatedTasks cubit/GetMyCreatedTasks_cubit.dart';
 import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
+import '../Volunteer Admin/VolunteerAdminTasksVolunteerScreen.dart';
 import 'AlertsScreenLibrary.dart';
 import 'BookingRequestsScreen.dart';
 import 'LibraryAdminLibrarySections.dart';
 import 'SubscribersScreen.dart';
 import 'SubscriptionRequestsScreen.dart';
+import 'ViewVolunteerScreen.dart';
 
 
 class LibraryAdminhomescreen extends StatefulWidget {
@@ -29,7 +33,13 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
     SubscriptionRequestsScreen(),
     SubscribersScreen(),
     BookingRequestsScreen(),
-    AlertsScreen()
+    AlertsScreen(),
+   ViewVolunteerScreen(),
+    BlocProvider(
+      create:(context) => GetMyCreatedTasksCubit(),
+      child:     VolunteerAdminTasksVolunteerScreen(),
+
+    ),
   ];
 
 
@@ -131,57 +141,41 @@ class _LibraryAdminhomescreenState extends State<LibraryAdminhomescreen> {
                             });
                           },
                         ),
-                        buildMenuItem(
-                          title:" التنبيهات ",
-                          selectedIndex: selectedIndex,
-                          index: 4,
-                          icon: Icons.alarm,
-                          onToggle: () {
-                            setState(() {
-                              selectedIndex = 4;
-                            });
-                          },
-                        ),
-                        // buildSidebarExpandableMenu(
-                        //   title: "الدورات",
-                        //   icon: Icons.menu_book,
-                        //   isExpanded: showCourseSubmenu,
-                        //   isSidebarExpanded: isSidebarExpanded,
+                        // buildMenuItem(
+                        //   title:" التنبيهات ",
+                        //   selectedIndex: selectedIndex,
+                        //   index: 4,
+                        //   icon: Icons.alarm,
                         //   onToggle: () {
                         //     setState(() {
-                        //       showCourseSubmenu = !showCourseSubmenu;
+                        //       selectedIndex = 4;
                         //     });
                         //   },
-                        //   // subItems: [
-                        //   //   {
-                        //   //     'label': "دورات الكفالة",
-                        //   //     'icon': Icons.bookmark,
-                        //   //     'onTap': () {
-                        //   //       setState(() {
-                        //   //         selectedIndex = 3;
-                        //   //       });
-                        //   //     },
-                        //   //   },
-                        //   //   {
-                        //   //     'label': "دورات الكبار",
-                        //   //     'icon': Icons.group,
-                        //   //     'onTap': () {
-                        //   //       setState(() {
-                        //   //         selectedIndex = 4;
-                        //   //       });
-                        //   //     },
-                        //   //   },
-                        //   //   {
-                        //   //     'label': "دورات الصغار",
-                        //   //     'icon': Icons.child_care,
-                        //   //     'onTap': () {
-                        //   //       setState(() {
-                        //   //         selectedIndex = 5;
-                        //   //       });
-                        //   //     },
-                        //   //   },
-                        //   // ],
                         // ),
+                        buildMenuItem(
+                          title: ConstStrings.volunteers,
+                          selectedIndex: selectedIndex,
+                          index: 5,
+                          icon:Icons.people_alt ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 5;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
+                        ),
+                        buildMenuItem(
+                          title: ConstStrings.VolunteerTasks,
+                          selectedIndex: selectedIndex,
+                          index: 6,
+                          icon:Icons.task_outlined ,
+                          onToggle: () {
+                            setState(() {
+                              selectedIndex = 6;
+                            });
+                          },
+                          // ConstStrings.guaranteeRequests, 2, Icons.people
+                        ),
 
 
                       ],

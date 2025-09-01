@@ -13,6 +13,7 @@ import '../../component/components.dart';
 import '../../constant/colors.dart';
 import '../../constant/strings.dart';
 import '../Volunteer Admin/VolunteersAdminProfailVolunteerScreen.dart';
+import 'SponsorshipAdminProfailVolunteerScreen.dart';
 
 class SponsorshipAdminViewVolunteerScreen extends StatefulWidget {
   @override
@@ -151,7 +152,7 @@ class _SponsorshipAdminViewVolunteerScreenState
                                         context,
                                         MaterialPageRoute(
                                           builder: (_) =>
-                                              VolunteerAdminProfailVolunteerScreen(
+                                              SponsorshipAdminProfailVolunteerScreen(
                                                 onBack: () {
                                                   GetAllVolunteersCubit.get(context)
                                                       .getAllVolunteers(

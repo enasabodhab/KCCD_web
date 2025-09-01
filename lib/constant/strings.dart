@@ -17,7 +17,7 @@ class ConstStrings {
   static const String priorities = 'الأولويات';
   static const String SOS = 'SOS';
 
-  static const String  waitingList = 'قائمة الانتظار';
+  static const String  waitingList = 'قائمة التحقق';
   static const String guaranteeRequests = 'طلبات الكفالة';
   static const String submitSponsorshipRequest = 'إضافة طلب كفالة';
 

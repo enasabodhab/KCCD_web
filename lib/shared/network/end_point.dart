@@ -18,6 +18,8 @@ const SetMaxProgramVolunteers='SetMaxProgramVolunteers';
 const UpdateMaxProgramVolunteers='UpdateMaxProgramVolunteers';
 const DeleteAdmin='DeleteAdmin';
 const ClearKCCDProgramWorkTimes='ClearKCCDProgramWorkTimes';
+const GetAllTasks='super-admin/all-tasks';
+
 
 
 
@@ -83,6 +85,11 @@ const updateItemQuantity='updateItemQuantity';
 
 const String GetAllFamilies = "GetAllFamilies";
 const String GetFamilyByID='GetFamilyByID';
+const GetCheckList='GetCheckList';
+const GetCheckListByID='GetCheckListByID';
+const SubmitCheckList='SubmitCheckList';
+
+
 
 
 

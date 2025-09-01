@@ -90,6 +90,8 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                                   if(model.data.taskStatus=="completed")
 
                                     buildInfoRow(Icons.date_range_outlined, 'تاريخ اكتمال تنفيذ المهمة', model.data.completedAt??'-'),
+                                  buildInfoRow(Icons.note_alt_outlined, 'ملاحظات', model.data.notes??'-'),
+
 
 
                                 ],
@@ -102,12 +104,19 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                                 title: ConstStrings.FamilyInformation,
                                 icon: Icons.family_restroom,
                                 children: [
-                                  buildInfoRow(Icons.people, 'تصنيف العائلة', model.data.familyClassification??'طلب كفالة'),
+                                  buildInfoRow(Icons.people, 'نوع المهمة', model.data.taskType),
+
+                                  if(model.data.classification!=null)
+                                    buildInfoRow(Icons.people, 'تصنيف العائلة', model.data.classification??''),
                                   buildInfoRow(Icons.location_on, ConstStrings.sector, model.data.sectorName??'-'),
 
-                                  buildInfoRow(Icons.person, ConstStrings.Guardian, model.data.trusteeInformation.trusteeName),
-                                  // buildInfoRow(Icons.numbers, 'الرقم الوطني للوصي',model.data.trusteeInformation.nationalNumber),
-                                  const SizedBox(height: 55),
+                                  buildInfoRow(Icons.person, ConstStrings.Guardian, model.data.trusteeInformation.threePartName),
+                                  buildInfoRow(Icons.numbers, 'صلة القرابة',model.data.trusteeInformation.relationshipType),
+                                  const Divider(),
+                                  buildInfoRow(Icons.person, ConstStrings.Provider, model.data.sponsorInformation.threePartName),
+                                  buildInfoRow(Icons.numbers, 'صلة القرابة',model.data.sponsorInformation.relationshipType),
+
+                                  // const SizedBox(height: 55),
 
                                 ],
                               ),
@@ -144,6 +153,84 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
 
                         const SizedBox(height: 20),
 
+                        //
+                        // // buildInfoCard(
+                        // //   title: 'المتطوعين لهذه المهمة',
+                        // //   icon: Icons.people,
+                        // //   children: [
+                        // //     Table(
+                        // //       border: TableBorder.all(color: Colors.grey.shade300),
+                        // //       columnWidths: const {
+                        // //         0: FlexColumnWidth(3),
+                        // //         1: FlexColumnWidth(3),
+                        // //         2: FlexColumnWidth(2),
+                        // //         3: FlexColumnWidth(1),
+                        // //       },
+                        // //       children: [
+                        // //         TableRow(
+                        // //           decoration: BoxDecoration(color: ConstColors.darkBlue.withOpacity(0.1)),
+                        // //           children: const [
+                        // //             Padding(
+                        // //               padding: EdgeInsets.all(8),
+                        // //               child: Text('اسم المتطوع', style: TextStyle(fontWeight: FontWeight.bold)),
+                        // //             ),
+                        // //             Padding(
+                        // //               padding: EdgeInsets.all(8),
+                        // //               child: Text('القطاع', style: TextStyle(fontWeight: FontWeight.bold)),
+                        // //             ),
+                        // //             Padding(
+                        // //               padding: EdgeInsets.all(8),
+                        // //               child: Text('الجنس', style: TextStyle(fontWeight: FontWeight.bold)),
+                        // //             ),
+                        // //
+                        // //           ],
+                        // //         ),
+                        // //         // استخدام بيانات المتطوعين من API
+                        // //         if (model.data.volunteers.isEmpty)
+                        // //           TableRow(
+                        // //             children: [
+                        // //               Padding(
+                        // //                 padding: const EdgeInsets.all(16.0),
+                        // //                 child: Text('لا يوجد متطوعين', style: TextStyle(color: Colors.grey[600])),
+                        // //               ),
+                        // //               Padding(
+                        // //                 padding: const EdgeInsets.all(16.0),
+                        // //                 child: Text('', style: TextStyle(color: Colors.grey[600])),
+                        // //               ),
+                        // //               Padding(
+                        // //                 padding: const EdgeInsets.all(16.0),
+                        // //                 child: Text('', style: TextStyle(color: Colors.grey[600])),
+                        // //               ),
+                        // //
+                        // //             ],
+                        // //           )
+                        // //         else
+                        // //           ...model.data.volunteers.asMap().entries.map((entry) {
+                        // //             int idx = entry.key;
+                        // //             VolunteerInfo volunteer = entry.value;
+                        // //             return TableRow(
+                        // //               decoration: idx.isEven ? BoxDecoration(color: Colors.grey[50]) : null,
+                        // //               children: [
+                        // //                 Padding(
+                        // //                   padding: const EdgeInsets.all(8.0),
+                        // //                   child: Text(volunteer.volunteerName),
+                        // //                 ),
+                        // //                 Padding(
+                        // //                   padding: const EdgeInsets.all(8.0),
+                        // //                   child: Text(volunteer.volunteerSector),
+                        // //                 ),
+                        // //                 Padding(
+                        // //                   padding: const EdgeInsets.all(8.0),
+                        // //                   child: Text(volunteer.volunteerGender),
+                        // //                 ),
+                        // //               ],
+                        // //             );
+                        // //           }).toList(),
+                        // //       ],
+                        // //     ),
+                        // //   ],
+                        // // ),
+                        //
                         // buildInfoCard(
                         //   title: 'المتطوعين لهذه المهمة',
                         //   icon: Icons.people,
@@ -154,7 +241,7 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                         //         0: FlexColumnWidth(3),
                         //         1: FlexColumnWidth(3),
                         //         2: FlexColumnWidth(2),
-                        //         3: FlexColumnWidth(1),
+                        //         3: FlexColumnWidth(2), // عمود جديد للدور
                         //       },
                         //       children: [
                         //         TableRow(
@@ -172,45 +259,93 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                         //               padding: EdgeInsets.all(8),
                         //               child: Text('الجنس', style: TextStyle(fontWeight: FontWeight.bold)),
                         //             ),
-                        //             // Padding(
-                        //             //   padding: EdgeInsets.all(8),
-                        //             //   child: Text('حذف', style: TextStyle(fontWeight: FontWeight.bold)),
-                        //             // ),
+                        //             Padding(
+                        //               padding: EdgeInsets.all(8),
+                        //               child: Text('الدور', style: TextStyle(fontWeight: FontWeight.bold)),
+                        //             ),
                         //           ],
                         //         ),
-                        //         ...model.data.volunteers.asMap().entries.map((entry) {
-                        //           int idx = entry.key;
-                        //           VolunteerInfo volunteer = entry.value;
-                        //           return TableRow(
+                        //
+                        //         // أولاً: إضافة المتطوع المسؤول عن الكشف
+                        //         TableRow(
+                        //           decoration: BoxDecoration(color: Colors.amber[50]), // لون مميز للمسؤول
+                        //           children: [
+                        //             Padding(
+                        //               padding: const EdgeInsets.all(8.0),
+                        //               child: Text(model.data.detectionResponsibleVolunteer.threePartName),
+                        //             ),
+                        //             Padding(
+                        //               padding: const EdgeInsets.all(8.0),
+                        //               child: Text(model.data.detectionResponsibleVolunteer.sector),
+                        //             ),
+                        //             Padding(
+                        //               padding: const EdgeInsets.all(8.0),
+                        //               child: Text(model.data.detectionResponsibleVolunteer.gender),
+                        //             ),
+                        //             Padding(
+                        //               padding: const EdgeInsets.all(8.0),
+                        //               child: Row(
+                        //                 children: [
+                        //                   Icon(Icons.star, color: Colors.amber, size: 16),
+                        //                   SizedBox(width: 4),
+                        //                   Text('مسؤول الكشف', style: TextStyle(color: Colors.amber[700])),
+                        //                 ],
+                        //               ),
+                        //             ),
+                        //           ],
+                        //         ),
+                        //
+                        //         // ثانياً: إضافة باقي المتطوعين
+                        //         if (model.data.theRestOfVolunteerTeamMembers.isEmpty)
+                        //           TableRow(
                         //             children: [
                         //               Padding(
-                        //                 padding: const EdgeInsets.all(8.0),
-                        //                 child: Text(volunteer.volunteerName),
+                        //                 padding: const EdgeInsets.all(16.0),
+                        //                 child: Text('لا يوجد متطوعين آخرين', style: TextStyle(color: Colors.grey[600])),
                         //               ),
                         //               Padding(
-                        //                 padding: const EdgeInsets.all(8.0),
-                        //                 child: Text(volunteer.volunteerSector),
+                        //                 padding: const EdgeInsets.all(16.0),
+                        //                 child: Text('', style: TextStyle(color: Colors.grey[600])),
                         //               ),
                         //               Padding(
-                        //                 padding: const EdgeInsets.all(8.0),
-                        //                 child: Text(volunteer.volunteerGender),
+                        //                 padding: const EdgeInsets.all(16.0),
+                        //                 child: Text('', style: TextStyle(color: Colors.grey[600])),
                         //               ),
-                        //               // Padding(
-                        //               //   padding: const EdgeInsets.all(4.0),
-                        //               //   child: IconButton(
-                        //               //     icon: const Icon(Icons.delete, color: Colors.red),
-                        //               //     tooltip: 'حذف المتطوع',
-                        //               //     onPressed: () => deleteVolunteer(idx),
-                        //               //   ),
-                        //               // ),
+                        //               Padding(
+                        //                 padding: const EdgeInsets.all(16.0),
+                        //                 child: Text('', style: TextStyle(color: Colors.grey[600])),
+                        //               ),
                         //             ],
-                        //           );
-                        //         }).toList(),
+                        //           )
+                        //         else
+                        //           ...model.data.theRestOfVolunteerTeamMembers.entries.map((entry) {
+                        //             VolunteerInfo volunteer = entry.value;
+                        //             return TableRow(
+                        //               decoration: BoxDecoration(color: Colors.grey[50]),
+                        //               children: [
+                        //                 Padding(
+                        //                   padding: const EdgeInsets.all(8.0),
+                        //                   child: Text(volunteer.threePartName),
+                        //                 ),
+                        //                 Padding(
+                        //                   padding: const EdgeInsets.all(8.0),
+                        //                   child: Text(volunteer.sector),
+                        //                 ),
+                        //                 Padding(
+                        //                   padding: const EdgeInsets.all(8.0),
+                        //                   child: Text(volunteer.gender),
+                        //                 ),
+                        //                 Padding(
+                        //                   padding: const EdgeInsets.all(8.0),
+                        //                   child: Text('عضو في الفريق', style: TextStyle(color: Colors.grey[600])),
+                        //                 ),
+                        //               ],
+                        //             );
+                        //           }).toList(),
                         //       ],
                         //     ),
                         //   ],
                         // ),
-
                         buildInfoCard(
                           title: 'المتطوعين لهذه المهمة',
                           icon: Icons.people,
@@ -221,7 +356,7 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                                 0: FlexColumnWidth(3),
                                 1: FlexColumnWidth(3),
                                 2: FlexColumnWidth(2),
-                                3: FlexColumnWidth(1),
+                                3: FlexColumnWidth(2), // عمود جديد للدور
                               },
                               children: [
                                 TableRow(
@@ -239,16 +374,49 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                                       padding: EdgeInsets.all(8),
                                       child: Text('الجنس', style: TextStyle(fontWeight: FontWeight.bold)),
                                     ),
-
+                                    Padding(
+                                      padding: EdgeInsets.all(8),
+                                      child: Text('الدور', style: TextStyle(fontWeight: FontWeight.bold)),
+                                    ),
                                   ],
                                 ),
-                                // استخدام بيانات المتطوعين من API
-                                if (model.data.volunteers.isEmpty)
+
+                                // أولاً: إضافة المتطوع المسؤول عن الكشف
+                                TableRow(
+                                  decoration: BoxDecoration(color: Colors.amber[50]), // لون مميز للمسؤول
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(model.data.detectionResponsibleVolunteer.threePartName),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(model.data.detectionResponsibleVolunteer.sector),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text(model.data.detectionResponsibleVolunteer.gender),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.star, color: Colors.amber, size: 16),
+                                          SizedBox(width: 4),
+                                          Text('مسؤول الكشف', style: TextStyle(color: Colors.amber[700])),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+
+                                // ثانياً: إضافة باقي المتطوعين
+                                if (model.data.theRestOfVolunteerTeamMembers.isEmpty)
                                   TableRow(
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.all(16.0),
-                                        child: Text('لا يوجد متطوعين', style: TextStyle(color: Colors.grey[600])),
+                                        child: Text('لا يوجد متطوعين آخرين', style: TextStyle(color: Colors.grey[600])),
                                       ),
                                       Padding(
                                         padding: const EdgeInsets.all(16.0),
@@ -258,27 +426,34 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                                         padding: const EdgeInsets.all(16.0),
                                         child: Text('', style: TextStyle(color: Colors.grey[600])),
                                       ),
-
+                                      Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Text('', style: TextStyle(color: Colors.grey[600])),
+                                      ),
                                     ],
                                   )
                                 else
-                                  ...model.data.volunteers.asMap().entries.map((entry) {
-                                    int idx = entry.key;
+                                  ...model.data.theRestOfVolunteerTeamMembers.asMap().entries.map((entry) {
+                                    int index = entry.key;
                                     VolunteerInfo volunteer = entry.value;
                                     return TableRow(
-                                      decoration: idx.isEven ? BoxDecoration(color: Colors.grey[50]) : null,
+                                      decoration: index.isEven ? BoxDecoration(color: Colors.grey[50]) : null,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
-                                          child: Text(volunteer.volunteerName),
+                                          child: Text(volunteer.threePartName),
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
-                                          child: Text(volunteer.volunteerSector),
+                                          child: Text(volunteer.sector),
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
-                                          child: Text(volunteer.volunteerGender),
+                                          child: Text(volunteer.gender),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Text('عضو في الفريق', style: TextStyle(color: Colors.grey[600])),
                                         ),
                                       ],
                                     );
@@ -287,27 +462,8 @@ class _FamilyFileScreenState extends State<FamilyFileScreen> {
                             ),
                           ],
                         ),
-
-                        // const SizedBox(height: 12),
-                        //
-                        // // ✅ زر تم التحقق خارج بطاقة المتطوعين
-                        // Align(
-                        //   alignment: Alignment.centerLeft,
-                        //   child: ElevatedButton(
-                        //     style: ElevatedButton.styleFrom(
-                        //       backgroundColor: ConstColors.orange,
-                        //       foregroundColor: Colors.white,
-                        //       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                        //       textStyle: const TextStyle(fontSize: 14),
-                        //     ),
-                        //     onPressed: () {
-                        //       // وظيفة التحقق هنا
-                        //     },
-                        //     child: const Text('تم التحقق'),
-                        //   ),
-                        // ),
-
                         const SizedBox(height: 80),
+
                       ],
                     ),
                   ),
