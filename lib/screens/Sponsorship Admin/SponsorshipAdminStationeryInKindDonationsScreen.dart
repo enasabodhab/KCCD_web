@@ -38,19 +38,19 @@ class SponsorshipAdminStationeryInKindDonationsScreen extends StatelessWidget {
           appBar: AppBar(
             title: const Text(ConstStrings.TheStationery),
             automaticallyImplyLeading: false,
-            actions: const [
-
-
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Center(
-                  child: Text(
-                    ConstStrings.TotalNumberOfBags + ": 300",
-                    style: TextStyle(fontSize: 16, color: Colors.white),
-                  ),
-                ),
-              )
-            ],
+            // actions: const [
+            //
+            //
+            //   Padding(
+            //     padding: EdgeInsets.symmetric(horizontal: 16),
+            //     child: Center(
+            //       child: Text(
+            //         ConstStrings.TotalNumberOfBags + ": 300",
+            //         style: TextStyle(fontSize: 16, color: Colors.white),
+            //       ),
+            //     ),
+            //   )
+            // ],
           ),
           body: MultiBlocProvider(
             providers: [
